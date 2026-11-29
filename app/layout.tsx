@@ -110,6 +110,7 @@ export default function RootLayout({
       <head>
         {/* Google Search Console Verification */}
         <meta name="google-site-verification" content="sG23QnRZt0jwlqElmdDi6H0SfVOqBFkGJllZlzgBFtk" />
+        <meta name="p:domain_verify" content="18e2ff4974203b115e51beb966aded3b" />
         
       </head>
       <body className={jakarta.className}>
