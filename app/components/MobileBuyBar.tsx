@@ -38,7 +38,7 @@ export default function MobileBuyBar({ name, price }: { name: string; price: str
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-gray-900">{name}</p>
           <p className="text-xs text-gray-500">
-            <span className="font-black text-gray-900 text-base">{price}</span> · instant email delivery
+            <span className="font-black text-gray-900 text-base">{price}</span> · emailed in minutes
           </p>
         </div>
         <a
