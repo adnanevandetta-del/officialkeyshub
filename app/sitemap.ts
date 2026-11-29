@@ -71,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/microsoft-end-of-support`,
-      lastModified: new Date('2026-11-23'),
+      lastModified: new Date('2026-11-29'),
       changeFrequency: 'weekly',
       priority: 0.8,
     },

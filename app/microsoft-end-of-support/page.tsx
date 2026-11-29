@@ -22,13 +22,13 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Microsoft End of Support & End of Life Dates (2026)",
   description:
-    "Every Microsoft end of support and end of life date in one table: Windows 10 and 11, Office 2016 to 2024, Windows Server, SQL Server and more. Updated daily.",
+    "Microsoft end of support and end of life dates in one table: Windows 7 to 11, Office 2013 to 2024, Windows Server, SQL Server, Visio and Project.",
   keywords:
     "microsoft end of support dates, microsoft end of life dates, windows 10 end of life, office 2021 end of life, windows server 2016 end of life, sql server 2016 end of life, microsoft end of support list, windows end of support, office end of support, windows server end of life, sql server end of support, microsoft lifecycle dates, office 2021 end of support, windows 11 24h2 end of support",
   alternates: { canonical: URL },
   openGraph: {
     title: "Microsoft End of Support & End of Life Dates (Windows, Office, Server)",
-    description: "One table with every Microsoft end of support date, days left, and what to upgrade to. Updated daily.",
+    description: "End of support and end of life dates for Windows, Office, Windows Server and SQL Server, with days left and what to upgrade to. Updated daily.",
     url: URL,
     type: "website",
     images: [{ url: "https://www.officialkeyshub.com/og-image.jpg", width: 1200, height: 630, alt: "Microsoft end of support dates" }],
@@ -132,7 +132,7 @@ export default function EndOfSupportPage() {
               Microsoft End of Support &amp; End of Life Dates
             </h1>
             <p className="text-lg text-gray-600 max-w-3xl">
-              Every Windows, Office, Windows Server, SQL Server, Visio, Project and Visual Studio end of support (end of life) date in
+              Windows, Office, Windows Server, SQL Server, Visio, Project and Visual Studio end of support (end of life) dates in
               one place, with days left and what to move to. Dates come from Microsoft&apos;s official lifecycle pages.
             </p>
 
