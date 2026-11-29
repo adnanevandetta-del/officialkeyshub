@@ -221,6 +221,8 @@ export default async function ProductPage({
           price: numericPrice(p.price),
           priceCurrency: "USD",
           availability: p.outOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+          // Date the current catalog prices took effect (last price change).
+          validFrom: "2026-10-28",
           priceValidUntil: "2027-12-31",
           itemCondition: "https://schema.org/NewCondition",
           seller: { "@type": "Organization", name: "Official Keys Hub" },

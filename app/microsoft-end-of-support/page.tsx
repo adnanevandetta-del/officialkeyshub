@@ -20,14 +20,14 @@ const URL = "https://www.officialkeyshub.com/microsoft-end-of-support";
 export const revalidate = 86400;
 
 export const metadata: Metadata = {
-  title: "Microsoft End of Support Dates: Windows, Office, Server",
+  title: "Microsoft End of Support & End of Life Dates (2026)",
   description:
-    "Every Microsoft end of support date in one table: Windows 10 and 11, Office 2016 to 2024, Windows Server, SQL Server, Visio, Project and Visual Studio. Updated daily.",
+    "Every Microsoft end of support and end of life date in one table: Windows 10 and 11, Office 2016 to 2024, Windows Server, SQL Server and more. Updated daily.",
   keywords:
-    "microsoft end of support dates, windows end of support, office end of support, windows server end of life, sql server end of support, microsoft lifecycle dates, office 2021 end of support, windows 11 24h2 end of support",
+    "microsoft end of support dates, microsoft end of life dates, windows 10 end of life, office 2021 end of life, windows server 2016 end of life, sql server 2016 end of life, microsoft end of support list, windows end of support, office end of support, windows server end of life, sql server end of support, microsoft lifecycle dates, office 2021 end of support, windows 11 24h2 end of support",
   alternates: { canonical: URL },
   openGraph: {
-    title: "Microsoft End of Support Dates (Windows, Office, Server)",
+    title: "Microsoft End of Support & End of Life Dates (Windows, Office, Server)",
     description: "One table with every Microsoft end of support date, days left, and what to upgrade to. Updated daily.",
     url: URL,
     type: "website",
@@ -48,7 +48,7 @@ const faqs = [
     a: "It keeps working, but Microsoft stops releasing security updates, bug fixes and technical support for it. New vulnerabilities stay unpatched, so it becomes riskier to use online over time.",
   },
   {
-    q: "When does Windows 10 support end?",
+    q: "When is Windows 10 end of life?",
     a: "Windows 10 support ended on 14 October 2025. Home and Pro PCs enrolled in the free consumer Extended Security Updates (ESU) program keep getting security updates until 12 October 2027.",
   },
   {
@@ -60,7 +60,7 @@ const faqs = [
     a: "Office 2021 reached end of support on 13 October 2026. Office 2024 is supported until 9 October 2029, and Microsoft 365 stays supported while the subscription is active.",
   },
   {
-    q: "When does Windows Server 2016 support end?",
+    q: "When is Windows Server 2016 end of life?",
     a: "Extended support for Windows Server 2016 ends on 12 January 2027. Paid Extended Security Updates are available for up to three more years.",
   },
 ];
@@ -129,10 +129,10 @@ export default function EndOfSupportPage() {
               Updated daily · dates checked {checkedLabel}
             </span>
             <h1 className="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4 leading-tight">
-              Microsoft End of Support Dates
+              Microsoft End of Support &amp; End of Life Dates
             </h1>
             <p className="text-lg text-gray-600 max-w-3xl">
-              Every Windows, Office, Windows Server, SQL Server, Visio, Project and Visual Studio end of support date in
+              Every Windows, Office, Windows Server, SQL Server, Visio, Project and Visual Studio end of support (end of life) date in
               one place, with days left and what to move to. Dates come from Microsoft&apos;s official lifecycle pages.
             </p>
 

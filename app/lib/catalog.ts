@@ -64,6 +64,8 @@ export const catalog: Record<CatalogCategory, CatalogProduct[]> = {
         features: ["Lifetime License", "1 PC", "Instant Delivery", "Remote Desktop", "BitLocker Encryption"],
         popular: true,
         image: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=800&h=600&fit=crop&q=80",
+        overview:
+          "Windows 11 Pro has everything in Home plus the tools work laptops and power users rely on: BitLocker drive encryption, Remote Desktop hosting, Hyper-V virtual machines, Windows Sandbox, Group Policy and joining a work domain or Microsoft Entra ID. It gets the same free yearly feature updates as Home, and each version is supported for 24 months, so installing the latest one through Windows Update keeps the PC covered. Already on Windows 11 Home? Enter this key under Settings > System > Activation to upgrade without reinstalling.",
       },
       {
         name: "Windows 11 Pro - Online Key",
@@ -93,6 +95,8 @@ export const catalog: Record<CatalogCategory, CatalogProduct[]> = {
         features: ["Lifetime License", "1 PC", "Instant Delivery", "Gaming Optimized", "Security Updates"],
         popular: false,
         image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&h=600&fit=crop&q=80",
+        overview:
+          "Windows 11 Home is the everyday edition of Windows 11 for home users, students and gamers. It includes Snap layouts, Windows Hello sign-in, the Microsoft Store and the Xbox app, plus gaming features such as DirectStorage and Auto HDR on supported hardware. Setup asks for a Microsoft account and an internet connection. Home doesn't include BitLocker, Remote Desktop hosting, Hyper-V or Group Policy; if you need those later, you can upgrade to Pro in place with a Pro key without reinstalling.",
       },
       {
         name: "Windows 10 Pro",
@@ -102,6 +106,8 @@ export const catalog: Record<CatalogCategory, CatalogProduct[]> = {
         features: ["Lifetime License", "1 PC", "Instant Delivery", "Tested & Trusted", "Long-term Support"],
         popular: false,
         image: "https://images.unsplash.com/photo-1593642532400-2682810df593?w=800&h=600&fit=crop&q=80",
+        overview:
+          "Windows 10 Pro is for PCs that can't run Windows 11 or setups that need to stay on Windows 10 for now. Microsoft ended support for Windows 10 on 14 October 2025; personal devices enrolled in consumer Extended Security Updates (ESU) keep getting security fixes until 12 October 2027. If your PC passes Microsoft's PC Health Check, Windows 11 Pro is the better long-term choice, and an activated Windows 10 Pro PC can upgrade to it for free.",
       },
       {
         name: "Windows 10 Pro - Online Key",
@@ -256,6 +262,8 @@ export const catalog: Record<CatalogCategory, CatalogProduct[]> = {
         features: ["Word, Excel, PowerPoint", "Outlook, Access, Publisher", "Lifetime License", "1 PC", "Instant Delivery"],
         popular: true,
         image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&h=600&fit=crop&q=80",
+        overview:
+          "Office 2021 Professional Plus includes Word, Excel, PowerPoint, Outlook, OneNote, Access and Publisher for one Windows PC. Note that Microsoft ended support for Office 2021 on 13 October 2026, so it no longer receives security updates. It keeps working, and it can make sense for an older PC or to match machines already on 2021, but for most buyers Office 2024 Professional Plus, supported until 9 October 2029, is the better pick.",
       },
       {
         name: "Office 2021 Pro Plus - Online Key",
