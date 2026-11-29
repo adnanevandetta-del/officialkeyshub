@@ -36,7 +36,7 @@ const CHIPS: Chip[] = [
   {
     icon: "fas fa-credit-card",
     label: "Which payment methods?",
-    answer: "PayPal (with buyer protection), Visa/Mastercard via Stripe, and USDT crypto. All checkouts are encrypted.",
+    answer: "PayPal (with buyer protection), Visa/Mastercard through PayPal's checkout (no PayPal account needed in most countries), and USDT crypto. You can also order on WhatsApp.",
   },
   {
     icon: "fas fa-compass",

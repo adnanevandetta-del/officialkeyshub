@@ -310,7 +310,7 @@ export default function IsItLegalPage() {
                 <li>✅ <strong>Instant digital delivery:</strong> Automated system sends key within minutes</li>
                 <li>✅ <strong>Money-back guarantee:</strong> 30-day refund if key doesn't work</li>
                 <li>✅ <strong>Business registration:</strong> Company name, tax ID, physical address listed</li>
-                <li>✅ <strong>Secure payment:</strong> PayPal, Stripe, credit card (buyer protection)</li>
+                <li>✅ <strong>Secure payment:</strong> PayPal, or a credit card through PayPal (buyer protection)</li>
                 <li>✅ <strong>Responsive support:</strong> Email/chat support responds within 24 hours</li>
                 <li>✅ <strong>Real reviews:</strong> Mixed reviews (4-4.5 stars) with specific details</li>
                 <li>✅ <strong>Clear key type:</strong> States "OEM", "Retail", or "FPP" (not vague "enterprise")</li>

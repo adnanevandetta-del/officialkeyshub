@@ -1,6 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { saveLead, type Lead } from "../../lib/leads";
 import { allProducts } from "../../lib/catalog";
+import { notifyCheckout } from "../../lib/notify";
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : undefined);
@@ -68,6 +69,9 @@ export async function POST(req: Request) {
     page: clip(body.page, 200),
     at: new Date().toISOString(),
   };
+
+  // Ping the owner's phone about a new checkout, after the response is sent.
+  if (type === "checkout") after(() => notifyCheckout(lead));
 
   try {
     const stored = await saveLead(lead);

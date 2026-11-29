@@ -42,7 +42,7 @@ export default function FAQPage() {
         },
         {
           q: "What payment methods do you accept?",
-          a: "We accept PayPal, Stripe, Visa, Mastercard, American Express, and other major payment methods. All transactions are secured with 256-bit SSL encryption for your safety."
+          a: "We accept PayPal, credit and debit cards (Visa, Mastercard, American Express) through PayPal's secure checkout, and USDT cryptocurrency. You can also order on WhatsApp. All payments are encrypted."
         },
         {
           q: "Do you offer refunds?",

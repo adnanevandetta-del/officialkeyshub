@@ -6,8 +6,8 @@ import Breadcrumb from "../components/Breadcrumb";
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.officialkeyshub.com/payment-methods" },
   title: "Payment Methods - Official Keys Hub",
-  description: "Multiple secure payment options available: PayPal, Stripe, Credit Cards (Visa, Mastercard), and Cryptocurrency (USDT). Safe and encrypted transactions.",
-  keywords: "payment methods, paypal, stripe, visa, mastercard, usdt payment, cryptocurrency, secure payment, buy software keys",
+  description: "Secure payment options: PayPal, credit and debit cards (Visa, Mastercard) through PayPal's checkout, USDT cryptocurrency, or ordering on WhatsApp.",
+  keywords: "payment methods, paypal, pay by card, visa, mastercard, usdt payment, cryptocurrency, secure payment, buy software keys",
 };
 
 export default function PaymentMethodsPage() {
@@ -34,47 +34,26 @@ export default function PaymentMethodsPage() {
       ]
     },
     {
-      id: "stripe",
-      name: "Stripe",
-      description: "Credit & debit card payments powered by Stripe",
-      icon: "fab fa-stripe",
-      color: "purple",
-      features: [
-        "Accepts all major credit cards",
-        "Bank-level security (PCI compliant)",
-        "3D Secure authentication",
-        "Instant payment confirmation",
-        "Encrypted transaction processing"
-      ],
-      howTo: [
-        "Add products to your cart",
-        "Proceed to secure checkout",
-        "Enter your card details (Visa, Mastercard, etc.)",
-        "Complete 3D Secure verification if required",
-        "Get instant email with your license key"
-      ],
-      cards: ["Visa", "Mastercard", "American Express", "Discover"]
-    },
-    {
       id: "cards",
-      name: "Credit & Debit Cards",
-      description: "Visa, Mastercard, and other major cards accepted",
+      name: "Credit & Debit Cards (via PayPal)",
+      description: "Pay by card on PayPal's secure checkout, no PayPal account needed in most countries",
       icon: "fas fa-credit-card",
       color: "sky",
       features: [
-        "Visa and Mastercard accepted",
-        "Secure SSL encryption",
-        "No additional fees",
-        "Instant authorization",
-        "Safe and reliable processing"
+        "Visa, Mastercard and other major cards",
+        "Processed by PayPal: we never see your card details",
+        "Buyer protection through PayPal",
+        "No PayPal account needed in most countries",
+        "Encrypted, PCI-compliant checkout"
       ],
       howTo: [
-        "Select your desired product",
-        "Click 'Buy Now' or 'Add to Cart'",
-        "Enter your card information securely",
-        "Verify the transaction with your bank",
-        "Receive your key immediately after payment"
-      ]
+        "Add your products and go to checkout",
+        "Choose PayPal as your payment method",
+        "On PayPal's page, choose \"Pay with Debit or Credit Card\"",
+        "Enter your card details and confirm",
+        "Your key is emailed once payment is confirmed"
+      ],
+      cards: ["Visa", "Mastercard", "American Express", "Discover"]
     },
     {
       id: "usdt",
@@ -217,7 +196,7 @@ export default function PaymentMethodsPage() {
                   </div>
 
                   <div className="p-8">
-                    {/* Card Logos for Stripe/Cards */}
+                    {/* Card logos */}
                     {method.cards && (
                       <div className="mb-6 pb-6 border-b border-gray-200">
                         <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Accepted Cards</h3>
@@ -301,7 +280,7 @@ export default function PaymentMethodsPage() {
                 <div>
                   <h3 className="font-bold text-gray-900 text-lg mb-2">How long does payment processing take?</h3>
                   <p className="text-gray-600">
-                    Most payments are processed instantly. Credit card and PayPal payments are immediate. 
+                    Most payments are processed instantly. PayPal and card payments are immediate. 
                     USDT payments require 2-5 minutes for blockchain confirmation.
                   </p>
                 </div>
