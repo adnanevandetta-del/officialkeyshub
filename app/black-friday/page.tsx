@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import WhatsAppButton from "../components/WhatsAppButton";
 import LineIcon from "../components/LineIcon";
 import CopyCode from "./CopyCode";
 import BlackFridayBundles from "../components/BlackFridayBundles";
@@ -230,7 +229,7 @@ export default function BlackFridayPage() {
             <ol className="mt-8 grid md:grid-cols-3 gap-6">
               {[
                 ["Pick your keys", "Add anything to your cart. The discount covers the whole order."],
-                ["Check out", `${BF_CODE} is applied at checkout. Pay with PayPal, card, USDT or WhatsApp.`],
+                ["Check out", `${BF_CODE} is applied at checkout. Pay with PayPal, card or USDT.`],
                 ["Activate", "Your key is emailed after payment. Activate it in Settings or File → Account."],
               ].map(([t, d], i) => (
                 <li key={t} className="rounded-2xl bg-white border border-[#dcecfb] p-6">
@@ -271,7 +270,6 @@ export default function BlackFridayPage() {
         </section>
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }

@@ -146,8 +146,8 @@ export default function TermsOfService() {
                   Email: officialkeyshub@gmail.com
                 </li>
                 <li>
-                  <i className="fab fa-whatsapp text-[#4ade80] mr-2"></i>
-                  WhatsApp: Available via floating button
+                  <i className="fas fa-robot text-[#4ade80] mr-2"></i>
+                  AI assistant: the KEYS button on every page
                 </li>
               </ul>
             </section>

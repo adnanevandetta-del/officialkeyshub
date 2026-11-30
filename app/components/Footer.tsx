@@ -199,23 +199,12 @@ export default function Footer() {
                 </a>
               </li>
               <li className="flex items-center gap-2">
-                <i className="fas fa-phone text-sky-500 text-sm"></i>
+                <i className="fas fa-robot text-sky-500 text-sm"></i>
                 <a
-                  href="tel:+16019756129"
+                  href="#ask-keys"
                   className="inline-block py-1.5 text-slate-400 hover:text-sky-500 transition-colors text-sm"
                 >
-                  +1 (601) 975-6129
-                </a>
-              </li>
-              <li className="flex items-center gap-2">
-                <i className="fab fa-whatsapp text-sky-500 text-sm"></i>
-                <a
-                  href="https://wa.me/16019756129"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block py-1.5 text-slate-400 hover:text-sky-500 transition-colors text-sm"
-                >
-                  WhatsApp Support
+                  AI Assistant (24/7)
                 </a>
               </li>
             </ul>

@@ -156,15 +156,13 @@ export default function ShippingPage() {
                   </a>
                 </li>
                 <li>
-                  <i className="fab fa-whatsapp text-sky-600 mr-2"></i>
-                  WhatsApp:{" "}
+                  <i className="fas fa-robot text-sky-600 mr-2"></i>
+                  AI assistant:{" "}
                   <a
-                    href="https://wa.me/16019756129"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#ask-keys"
                     className="text-sky-600 hover:underline"
                   >
-                    Click the floating button for instant chat
+                    Ask KEYS, any time
                   </a>
                 </li>
               </ul>

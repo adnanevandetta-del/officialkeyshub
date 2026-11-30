@@ -64,7 +64,7 @@ const products: Product[] = [
           'Enter the installation ID when prompted and type in the confirmation ID you receive',
         ],
         note:
-          'Phone activation is fully automated and free. Our support team can walk you through it on WhatsApp if you get stuck.',
+          'Phone activation is fully automated and free. Our support team can walk you through it by email if you get stuck.',
       },
     ],
   },
@@ -164,8 +164,8 @@ export default function SetupGuide() {
               <span className="text-sm font-semibold text-gray-700">No tech skills needed</span>
             </div>
             <div className="flex items-center gap-2">
-              <i className="fab fa-whatsapp text-[#4ade80]"></i>
-              <span className="text-sm font-semibold text-gray-700">24/7 WhatsApp help</span>
+              <i className="fas fa-robot text-[#4ade80]"></i>
+              <span className="text-sm font-semibold text-gray-700">Email & AI assistant help</span>
             </div>
           </div>
         </div>
@@ -252,12 +252,12 @@ export default function SetupGuide() {
           {/* Support callout */}
           <div className="bg-white border-2 border-gray-200 rounded-xl p-8">
             <div className="flex items-center gap-4 mb-4">
-              <i className="fab fa-whatsapp text-[#4ade80] text-3xl"></i>
+              <i className="fas fa-robot text-[#4ade80] text-3xl"></i>
               <h3 className="text-2xl font-bold text-gray-900">Need a hand?</h3>
             </div>
             <p className="text-gray-700">
               If you run into any activation error or need help finding your key, our support team is
-              available 24/7. Reach us via the WhatsApp button on this page or email{' '}
+              available 24/7. Ask KEYS, our AI assistant on this page, or email{' '}
               <a href="mailto:officialkeyshub@gmail.com" className="text-[#4ade80] hover:underline">
                 officialkeyshub@gmail.com
               </a>{' '}

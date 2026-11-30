@@ -181,7 +181,7 @@ export default function WhatYouGetPage() {
                     Premium 24/7 Support
                   </h3>
                   <p className="text-gray-700 leading-relaxed mb-4">
-                    Get expert assistance anytime via <strong>WhatsApp, email, or live chat</strong>. Our support team helps with 
+                    Get expert assistance anytime via <strong>email or our AI assistant</strong>. Our support team helps with 
                     installation, activation issues, and any technical questions - completely free.
                   </p>
                   <ul className="space-y-2 text-sm text-gray-600">
@@ -325,12 +325,12 @@ export default function WhatYouGetPage() {
                   <div className="flex-1">
                     <h3 className="text-2xl font-bold text-gray-900 mb-3">Secure Checkout</h3>
                     <p className="text-gray-700 leading-relaxed mb-4">
-                      Complete your order using <strong>PayPal, USDT crypto, or WhatsApp payment</strong>. All transactions 
+                      Complete your order using <strong>PayPal or USDT crypto</strong>. All transactions 
                       are secure and encrypted. Enter your email address to receive your license.
                     </p>
                     <div className="bg-green-50 rounded-lg p-4 border border-green-200">
                       <p className="text-sm text-gray-700">
-                        <strong>Payment methods:</strong> PayPal (instant), USDT (crypto), WhatsApp direct payment. 
+                        <strong>Payment methods:</strong> PayPal (incl. cards) and USDT (crypto). 
                         SSL encrypted checkout for maximum security.
                       </p>
                     </div>
@@ -405,7 +405,7 @@ export default function WhatYouGetPage() {
                   <div className="flex-1">
                     <h3 className="text-2xl font-bold text-gray-900 mb-3">Get Support Anytime</h3>
                     <p className="text-gray-700 leading-relaxed mb-4">
-                      Need help? Contact us via <strong>WhatsApp (+1 601-975-6129), email, or live chat</strong>. 
+                      Need help? Contact us via <strong>email or our AI assistant</strong>. 
                       Our team provides free activation support, troubleshooting, and technical assistance.
                     </p>
                     <div className="bg-teal-50 rounded-lg p-4 border border-teal-200">
@@ -515,7 +515,7 @@ export default function WhatYouGetPage() {
                   <div className="mt-4 pl-8 text-gray-700 leading-relaxed">
                     Product keys are delivered via email within 5-15 minutes after payment confirmation. Most orders are 
                     processed instantly. If you don't receive your key within 30 minutes, check your spam folder or contact 
-                    our support team on WhatsApp.
+                    our support team by email.
                   </div>
                 </details>
 
@@ -537,7 +537,7 @@ export default function WhatYouGetPage() {
                     What if my key doesn't activate?
                   </summary>
                   <div className="mt-4 pl-8 text-gray-700 leading-relaxed">
-                    If your key doesn't activate, contact us immediately via WhatsApp or email. We'll troubleshoot the 
+                    If your key doesn't activate, contact us immediately via email. We'll troubleshoot the 
                     issue or provide a replacement key within 24 hours. We also offer a full refund if you're not satisfied. 
                     Our activation success rate is 98%.
                   </div>
@@ -602,12 +602,10 @@ export default function WhatYouGetPage() {
                   Browse Products
                 </Link>
                 <a
-                  href="https://wa.me/16019756129?text=Hi! I have questions about purchasing a license"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:officialkeyshub@gmail.com?body=Hi! I have questions about purchasing a license"
                   className="inline-flex items-center gap-2 bg-green-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-green-600 transition-colors shadow-xl"
                 >
-                  <i className="fab fa-whatsapp text-xl"></i>
+                  <i className="fas fa-envelope text-xl"></i>
                   Chat with Support
                 </a>
               </div>

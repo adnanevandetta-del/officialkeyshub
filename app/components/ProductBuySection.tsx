@@ -33,8 +33,6 @@ export default function ProductBuySection({
     setTimeout(() => setAdded(false), 2000);
   };
 
-  const waText = encodeURIComponent(`Hi! I want to buy ${name} for ${price}`);
-
   return (
     <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-lg">
       <div className="flex items-baseline gap-3 mb-1">
@@ -71,7 +69,7 @@ export default function ProductBuySection({
           {added ? "Added to Cart" : "Add to Cart"}
         </button>
 
-        <div className="grid grid-cols-2 gap-2.5 pt-1">
+        <div className="grid grid-cols-1 gap-2.5 pt-1">
           <button
             type="button"
             onClick={() => setUsdtOrderId(recordQuickOrder(name, price, "usdt").id)}
@@ -79,15 +77,6 @@ export default function ProductBuySection({
           >
             <i className="fab fa-bitcoin text-[#26a17b]"></i> USDT
           </button>
-          <a
-            href={`https://wa.me/16019756129?text=${waText}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => recordQuickOrder(name, price, "whatsapp")}
-            className="py-2.5 rounded-lg font-semibold text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 transition-all inline-flex items-center justify-center gap-2 text-sm"
-          >
-            <i className="fab fa-whatsapp text-[#25D366]"></i> WhatsApp
-          </a>
         </div>
       </div>
 

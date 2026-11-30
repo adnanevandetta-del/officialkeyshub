@@ -85,7 +85,7 @@ export default function RefundPolicy() {
                   <strong>Contact Support:</strong> Reach out to our support team via:
                   <ul className="list-disc pl-6 mt-2">
                     <li>Email: officialkeyshub@gmail.com</li>
-                    <li>WhatsApp: Click the floating WhatsApp button</li>
+                    <li>AI assistant: the KEYS button on every page</li>
                   </ul>
                 </li>
                 <li className="mb-2">
@@ -201,8 +201,8 @@ export default function RefundPolicy() {
                   Email: officialkeyshub@gmail.com
                 </li>
                 <li>
-                  <i className="fab fa-whatsapp text-[#4ade80] mr-2"></i>
-                  WhatsApp: Click the floating button for instant chat
+                  <i className="fas fa-robot text-[#4ade80] mr-2"></i>
+                  AI assistant: the KEYS button on every page
                 </li>
               </ul>
               <p className="text-gray-700 mt-4">

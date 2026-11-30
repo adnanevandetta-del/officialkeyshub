@@ -135,12 +135,10 @@ export default function OrderList({ orders, emptyText }: { orders: Order[]; empt
                   </button>
                 )}
                 <a
-                  href={`https://wa.me/16019756129?text=${supportText}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:officialkeyshub@gmail.com?body=${supportText}`}
                   className="min-h-[44px] inline-flex items-center px-4 py-2 bg-sky-700 text-white rounded-lg font-semibold hover:bg-sky-800 transition-colors text-sm"
                 >
-                  <i className="fab fa-whatsapp mr-2"></i>Get Support
+                  <i className="fas fa-envelope mr-2"></i>Get Support
                 </a>
               </div>
             </div>

@@ -6,7 +6,7 @@ import Breadcrumb from "../components/Breadcrumb";
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.officialkeyshub.com/payment-methods" },
   title: "Payment Methods - Official Keys Hub",
-  description: "Secure payment options: PayPal, credit and debit cards (Visa, Mastercard) through PayPal's checkout, USDT cryptocurrency, or ordering on WhatsApp.",
+  description: "Secure payment options: PayPal, credit and debit cards (Visa, Mastercard) through PayPal's checkout or USDT cryptocurrency.",
   keywords: "payment methods, paypal, pay by card, visa, mastercard, usdt payment, cryptocurrency, secure payment, buy software keys",
 };
 
@@ -288,7 +288,7 @@ export default function PaymentMethodsPage() {
                   <h3 className="font-bold text-gray-900 text-lg mb-2">What if my payment fails?</h3>
                   <p className="text-gray-600">
                     If your payment fails, please check your payment details and try again. If the issue 
-                    persists, contact your bank or our support team via WhatsApp for immediate assistance.
+                    persists, contact your bank or our support team by email for immediate assistance.
                   </p>
                 </div>
                 <div>
@@ -311,12 +311,10 @@ export default function PaymentMethodsPage() {
                 Our support team is available 24/7 to assist you with any payment-related questions or issues.
               </p>
               <a
-                href="https://wa.me/16019756129"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:officialkeyshub@gmail.com"
                 className="inline-flex items-center gap-3 px-10 py-5 bg-white text-blue-600 font-bold rounded-xl text-lg hover:bg-gray-100 transition-all shadow-lg"
               >
-                <i className="fab fa-whatsapp text-2xl"></i>
+                <i className="fas fa-envelope text-2xl"></i>
                 Contact Support Now
               </a>
             </div>

@@ -10,7 +10,7 @@ import { getAllBlogListItems } from "./blog-mdx";
 const SITE = "https://www.officialkeyshub.com";
 
 const SUMMARY =
-  "Official Keys Hub (officialkeyshub.com) is an independent online reseller of genuine Microsoft software licenses — Windows, Office, Windows Server, Visio, Project, SQL Server and Visual Studio product keys — at discounted prices. Keys activate directly on Microsoft's own servers, are delivered by email (usually within minutes of payment), and are backed by a 30-day money-back guarantee. Payment: PayPal (PayPal balance or debit/credit card), USDT, or assisted checkout on WhatsApp.";
+  "Official Keys Hub (officialkeyshub.com) is an independent online reseller of genuine Microsoft software licenses — Windows, Office, Windows Server, Visio, Project, SQL Server and Visual Studio product keys — at discounted prices. Keys activate directly on Microsoft's own servers, are delivered by email (usually within minutes of payment), and are backed by a 30-day money-back guarantee. Payment: PayPal (PayPal balance or debit/credit card), USDT.";
 
 const DISCLAIMER =
   'Official Keys Hub is an independent startup founded in 2025 and based in the United States. It is not affiliated with, authorized by, or endorsed by Microsoft Corporation; "Microsoft", "Windows" and "Office" are trademarks of Microsoft Corporation, used only to describe the products resold.';
@@ -22,7 +22,7 @@ const PAGES: [string, string, string][] = [
   ["Activation guide", "/activation-guide", "Step-by-step activation for Windows and Office, including phone activation."],
   ["What you get", "/what-you-get", "What is included with every order."],
   ["FAQ", "/faq", "Genuine keys, key types (online / phone / bind), delivery and refunds."],
-  ["Payment methods", "/payment-methods", "PayPal, cards via PayPal, USDT and WhatsApp."],
+  ["Payment methods", "/payment-methods", "PayPal, cards via PayPal and USDT."],
   ["Shipping & delivery", "/shipping", "Digital email delivery, no physical shipping."],
   ["Refund policy", "/refund-policy", "30-day money-back guarantee terms."],
   ["About", "/about", "Who runs the store."],
@@ -31,7 +31,6 @@ const PAGES: [string, string, string][] = [
 ];
 
 const CONTACT = [
-  "- WhatsApp: https://wa.me/16019756129 (+1 601 975 6129)",
   "- Email: officialkeyshub@gmail.com",
   "- Location: United States",
 ];
@@ -88,11 +87,11 @@ export function buildLlmsFullTxt(): string {
     "- Guarantee: 30-day money-back; a key that fails to activate is replaced or refunded.",
     "- Key types: Online Key (activates over the internet), Phone Key (activates via Microsoft's phone line, PC can stay offline), Bind Key (redeemed to your Microsoft account for easy reinstall). All are genuine single-PC licenses.",
     "- Verify a license yourself: Windows → Settings → System → Activation (or run `slmgr /xpr`); Office → File → Account.",
-    "- Support: WhatsApp and email.",
+    "- Support: email.",
     ""
   );
 
-  lines.push("## How buying works", "1. Choose a product and click Buy Now (or add several to the cart).", "2. Pay with PayPal (balance or debit/credit card), USDT, or via WhatsApp.", "3. Receive the key by email and activate it in Windows/Office settings.", "");
+  lines.push("## How buying works", "1. Choose a product and click Buy Now (or add several to the cart).", "2. Pay with PayPal (balance or debit/credit card), USDT.", "3. Receive the key by email and activate it in Windows/Office settings.", "");
 
   lines.push("## Full catalog");
   for (const [cat, list] of byCategory(allProducts)) {

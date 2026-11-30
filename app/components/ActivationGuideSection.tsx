@@ -259,17 +259,15 @@ export default function ActivationGuideSection() {
               <i className="fas fa-headset text-3xl md:text-4xl mb-3"></i>
               <h4 className="text-xl md:text-2xl font-bold mb-2">Need Help with Activation?</h4>
               <p className="text-white/90 text-sm md:text-base mb-5 md:mb-6 max-w-xl mx-auto">
-                Our support team is available 24/7 on WhatsApp and email.
+                Our support team is available 24/7 by email.
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
                 <a
-                  href="https://wa.me/16019756129?text=Hi! I need help with activation"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:officialkeyshub@gmail.com?body=Hi! I need help with activation"
                   className="inline-flex items-center gap-2 bg-white text-emerald-800 px-6 py-3 rounded-lg font-bold hover:bg-emerald-50 transition-all shadow-lg"
                 >
-                  <i className="fab fa-whatsapp text-xl"></i>
-                  WhatsApp Support
+                  <i className="fas fa-envelope text-xl"></i>
+                  Email Support
                 </a>
                 <a
                   href="mailto:officialkeyshub@gmail.com"

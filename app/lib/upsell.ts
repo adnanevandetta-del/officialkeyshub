@@ -2,7 +2,7 @@ import { allProducts, type FlatProduct } from "./catalog";
 import { VOLUME_CATEGORIES, VOLUME_MIN, VOLUME_PERCENT } from "./promo";
 
 // Checkout upsells and the business volume discount. Pure functions over the
-// cart so the checkout page, the cart modal and the WhatsApp message agree.
+// cart so the checkout page, and the cart modal agree.
 
 export interface CartLine {
   id: string;

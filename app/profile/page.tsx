@@ -333,7 +333,7 @@ export default function ProfilePage() {
                 <div>
                   <h2 className="text-2xl font-black text-gray-900 mb-2">My Licenses</h2>
                   <p className="text-gray-600 mb-6">
-                    Products from orders you marked as delivered. Keys are sent to your email or WhatsApp and are not
+                    Products from orders you marked as delivered. Keys are sent to your email and are not
                     stored on this site.
                   </p>
                   {delivered.length === 0 ? (
@@ -364,12 +364,10 @@ export default function ProfilePage() {
                               </p>
                             </div>
                             <a
-                              href={`https://wa.me/16019756129?text=${encodeURIComponent(`Hi! I need help activating ${item.name} (order ${o.id})`)}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                              href={`mailto:officialkeyshub@gmail.com?body=${encodeURIComponent(`Hi! I need help activating ${item.name} (order ${o.id})`)}`}
                               className="min-h-[44px] inline-flex items-center justify-center px-5 py-2 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-colors text-sm"
                             >
-                              <i className="fab fa-whatsapp mr-2"></i>
+                              <i className="fas fa-envelope mr-2"></i>
                               Activation help
                             </a>
                           </div>
@@ -385,7 +383,7 @@ export default function ProfilePage() {
                 <div>
                   <h2 className="text-2xl font-black text-gray-900 mb-2">My Reviews</h2>
                   <p className="text-gray-600 mb-6">
-                    Reviews you wrote about Official Keys Hub. They are saved on this device and sent to us on WhatsApp so
+                    Reviews you wrote about Official Keys Hub. They are saved on this device and sent to us by email so
                     we can verify them before they are published.
                   </p>
                   {reviews.length === 0 ? (

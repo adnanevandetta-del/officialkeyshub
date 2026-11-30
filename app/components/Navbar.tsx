@@ -211,13 +211,11 @@ export default function Navbar() {
                     Partner Program
                   </Link>
                   <a
-                    href="https://wa.me/16019756129"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="mailto:officialkeyshub@gmail.com"
                     onClick={() => setIsDeskMenuOpen(false)}
                     className="flex items-center gap-3 px-4 py-2.5 text-slate-700 hover:bg-slate-50 hover:text-[#005A9E] transition-colors text-sm font-semibold"
                   >
-                    <i className="fab fa-whatsapp text-[#25D366] w-4"></i>
+                    <i className="fas fa-envelope text-sky-600 w-4"></i>
                     Contact Us
                   </a>
                 </div>
@@ -357,13 +355,11 @@ export default function Navbar() {
                 Activation Guide
               </Link>
               <a
-                href="https://wa.me/16019756129"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:officialkeyshub@gmail.com"
                 className="text-slate-800 hover:text-[#005A9E] font-semibold transition-colors text-sm flex items-center gap-2"
                 onClick={() => setIsMenuOpen(false)}
               >
-                <i className="fab fa-whatsapp text-[#25D366]"></i>
+                <i className="fas fa-envelope text-sky-600"></i>
                 Contact Us
               </a>
             </div>

@@ -226,7 +226,7 @@ export default function ActivationGuidePage() {
         },
         {
           title: "Contact Support",
-          description: "If issues persist, contact our 24/7 support via WhatsApp",
+          description: "If issues persist, contact our 24/7 support by email",
           icon: "fas fa-headset"
         }
       ],
@@ -418,15 +418,13 @@ export default function ActivationGuidePage() {
               <h2 className="text-3xl font-black mb-4">Need Help with Activation?</h2>
               <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
                 Our support team is available 24/7 to help you with any activation issues. 
-                Contact us via WhatsApp for instant assistance.
+                Contact us by email for instant assistance.
               </p>
               <a
-                href="https://wa.me/16019756129"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:officialkeyshub@gmail.com"
                 className="inline-flex items-center gap-3 px-10 py-5 bg-white text-emerald-800 font-bold rounded-xl text-lg hover:bg-emerald-50 transition-all shadow-lg"
               >
-                <i className="fab fa-whatsapp text-2xl"></i>
+                <i className="fas fa-envelope text-2xl"></i>
                 Contact Support Now
               </a>
             </div>

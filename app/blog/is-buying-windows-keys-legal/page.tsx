@@ -458,7 +458,7 @@ export default function IsItLegalPage() {
               <ul className="list-disc pl-6 space-y-2 mb-4 text-green-800">
                 <li>✅ Instant digital delivery (within 5 minutes)</li>
                 <li>✅ 30-day money-back guarantee (if key doesn't work)</li>
-                <li>✅ 24/7 customer support (email/WhatsApp)</li>
+                <li>✅ 24/7 customer support (email)</li>
                 <li>✅ Activation guide included</li>
                 <li>✅ Secure payment (PayPal, USDT, card)</li>
               </ul>

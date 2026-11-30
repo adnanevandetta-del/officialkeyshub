@@ -40,12 +40,10 @@ export default function BlogPage() {
               Our support team is available 24/7 to help you with Windows and Office activation, installation, and any technical questions.
             </p>
             <a
-              href="https://wa.me/16019756129"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:officialkeyshub@gmail.com"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white text-blue-600 font-bold rounded-lg hover:bg-blue-50 transition-all"
             >
-              <i className="fab fa-whatsapp text-xl"></i>
+              <i className="fas fa-envelope text-xl"></i>
               Contact Support
             </a>
           </div>

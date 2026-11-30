@@ -38,11 +38,11 @@ export default function FAQPage() {
         },
         {
           q: "How quickly will I receive my product key?",
-          a: "Instant delivery! Most orders are processed within 5 minutes. You'll receive your product key via email and WhatsApp immediately after payment confirmation. Our automated system ensures the fastest possible delivery."
+          a: "Instant delivery! Most orders are processed within 5 minutes. You'll receive your product key via email immediately after payment confirmation. Our automated system ensures the fastest possible delivery."
         },
         {
           q: "What payment methods do you accept?",
-          a: "We accept PayPal, credit and debit cards (Visa, Mastercard, American Express) through PayPal's secure checkout, and USDT cryptocurrency. You can also order on WhatsApp. All payments are encrypted."
+          a: "We accept PayPal, credit and debit cards (Visa, Mastercard, American Express) through PayPal's secure checkout, and USDT cryptocurrency. You can also order by email. All payments are encrypted."
         },
         {
           q: "Do you offer refunds?",
@@ -68,7 +68,7 @@ export default function FAQPage() {
         },
         {
           q: "My key says 'already activated' - what should I do?",
-          a: "Contact us immediately via WhatsApp or email. This rarely happens, but we'll replace your key within minutes at no extra cost. We guarantee all keys work on first activation."
+          a: "Contact us immediately via email. This rarely happens, but we'll replace your key within minutes at no extra cost. We guarantee all keys work on first activation."
         },
         {
           q: "Can I activate offline?",
@@ -108,11 +108,11 @@ export default function FAQPage() {
       questions: [
         {
           q: "What if my key doesn't work?",
-          a: "Contact us immediately! We provide 24/7 support via WhatsApp and email. We'll troubleshoot with you, and if the key truly doesn't work, we'll replace it instantly or refund you fully."
+          a: "Contact us immediately! We provide 24/7 support by email. We'll troubleshoot with you, and if the key truly doesn't work, we'll replace it instantly or refund you fully."
         },
         {
           q: "Do you provide installation help?",
-          a: "Yes! We include detailed PDF guides with screenshots. If you need personal assistance, our support team is available 24/7 via WhatsApp to guide you through the process step-by-step."
+          a: "Yes! We include detailed PDF guides with screenshots. If you need personal assistance, our support team is available 24/7 by email to guide you through the process step-by-step."
         },
         {
           q: "How long is support available?",
@@ -186,11 +186,11 @@ export default function FAQPage() {
       questions: [
         {
           q: "How will I receive my product key?",
-          a: "Via email and WhatsApp! After payment, you'll instantly receive: 1) Product key, 2) Download link to official Microsoft ISO, 3) Installation guide PDF, 4) Activation instructions. Check spam folder if not in inbox."
+          a: "Via email! After payment, you'll instantly receive: 1) Product key, 2) Download link to official Microsoft ISO, 3) Installation guide PDF, 4) Activation instructions. Check spam folder if not in inbox."
         },
         {
           q: "I didn't receive my key, what should I do?",
-          a: "First check your spam/junk folder. If still not found, contact us immediately on WhatsApp (+1 601 975-6129) with your order email. We'll resend instantly."
+          a: "First check your spam/junk folder. If still not found, contact us immediately by email  with your order email. We'll resend instantly."
         },
         {
           q: "Can I change my order after purchase?",
@@ -202,7 +202,7 @@ export default function FAQPage() {
         },
         {
           q: "Can I buy in bulk for my business?",
-          a: "Yes! We offer volume discounts for businesses. Contact us via WhatsApp or email with your requirements and we'll provide a custom quote with special pricing."
+          a: "Yes! We offer volume discounts for businesses. Contact us via email with your requirements and we'll provide a custom quote with special pricing."
         }
       ]
     }
@@ -293,13 +293,11 @@ export default function FAQPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
-                  href="https://wa.me/16019756129"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:officialkeyshub@gmail.com"
                   className="px-8 py-4 text-white font-bold rounded-lg transition-all shadow-lg inline-flex items-center justify-center bg-sky-700 hover:bg-sky-800"
                 >
-                  <i className="fab fa-whatsapp mr-2 text-xl"></i>
-                  Chat on WhatsApp
+                  <i className="fas fa-envelope mr-2 text-xl"></i>
+                  Email Us
                 </a>
                 <a
                   href="mailto:officialkeyshub@gmail.com"

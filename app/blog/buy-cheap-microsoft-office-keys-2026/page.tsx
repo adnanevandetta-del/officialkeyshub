@@ -170,7 +170,7 @@ export default function BuyCheapMicrosoftOfficeKeys() {
                 <li>✅ 24/7 customer support</li>
                 <li>✅ Money-back guarantee</li>
                 <li>✅ Hundreds of satisfied customers</li>
-                <li>✅ Secure payment (PayPal, USDT, WhatsApp)</li>
+                <li>✅ Secure payment (PayPal, USDT)</li>
               </ul>
               <Link 
                 href="/#products" 

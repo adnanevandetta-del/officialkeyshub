@@ -359,7 +359,7 @@ export default async function ProductPage({
                 <li>Complete your purchase and receive the key by email (usually within minutes).</li>
                 <li>Open the product&rsquo;s activation settings and enter your key.</li>
                 <li>The key validates directly with {vendorOf(p)} and activates your license.</li>
-                <li>Need help? Message our 24/7 support on WhatsApp for step-by-step assistance.</li>
+                <li>Need help? Message our 24/7 support by email for step-by-step assistance.</li>
               </ol>
             </div>
 
@@ -372,7 +372,7 @@ export default async function ProductPage({
                   <li className="flex items-start gap-2"><i className="fas fa-bolt text-blue-600 mt-0.5"></i> Instant email delivery</li>
                   <li className="flex items-start gap-2"><i className="fas fa-scale-balanced text-blue-600 mt-0.5"></i> Activates on Microsoft&apos;s servers</li>
                   <li className="flex items-start gap-2"><i className="fas fa-rotate-left text-blue-600 mt-0.5"></i> 30-day money-back guarantee</li>
-                  <li className="flex items-start gap-2"><i className="fas fa-headset text-blue-600 mt-0.5"></i> 24/7 WhatsApp &amp; email support</li>
+                  <li className="flex items-start gap-2"><i className="fas fa-headset text-blue-600 mt-0.5"></i> 24/7 email support</li>
                 </ul>
               </div>
             </aside>

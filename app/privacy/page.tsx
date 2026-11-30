@@ -42,7 +42,6 @@ export default function PrivacyPolicy() {
               <p className="text-gray-700 mb-4">We collect the following personal information:</p>
               <ul className="list-disc pl-6 text-gray-700 mb-4">
                 <li>Email address</li>
-                <li>WhatsApp phone number (if you contact us via WhatsApp)</li>
                 <li>Payment information (processed securely by third-party payment processors)</li>
                 <li>Username and password</li>
               </ul>
@@ -197,8 +196,8 @@ export default function PrivacyPolicy() {
                   Email: officialkeyshub@gmail.com
                 </li>
                 <li>
-                  <i className="fab fa-whatsapp text-[#4ade80] mr-2"></i>
-                  WhatsApp: Available via floating button
+                  <i className="fas fa-robot text-[#4ade80] mr-2"></i>
+                  AI assistant: the KEYS button on every page
                 </li>
               </ul>
             </section>

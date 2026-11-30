@@ -17,7 +17,7 @@ import { trackEvent } from '../lib/analytics';
 export default function CheckoutPage() {
   const { cart, cartTotal, addToCart, removeFromCart, updateQuantity } = useCart();
   const [usdtOrderId, setUsdtOrderId] = useState<string | null>(null);
-  const [paymentMethod, setPaymentMethod] = useState<'paypal' | 'usdt' | 'whatsapp' | null>(null);
+  const [paymentMethod, setPaymentMethod] = useState<'paypal' | 'usdt' | null>(null);
   const [promoInput, setPromoInput] = useState('');
   const [appliedPercent, setAppliedPercent] = useState(0);
   const [appliedCode, setAppliedCode] = useState('');
@@ -88,15 +88,6 @@ export default function CheckoutPage() {
   };
 
   const handleCheckout = () => {
-    const orderDetails = cart.map(item => `${item.quantity}x ${item.name} - ${item.price}`).join('%0D%0A');
-    const promoLine = appliedPercent > 0
-      ? `%0D%0APromo Code: ${appliedCode} (-${appliedPercent}%25, -$${discountAmount.toFixed(2)})`
-      : '';
-    const volumeLine = volumeAmount > 0
-      ? `%0D%0AVolume discount (${volume.units} business keys, -${VOLUME_PERCENT}%25): -$${volumeAmount.toFixed(2)}`
-      : '';
-    const total = discountedTotal.toFixed(2);
-
     // Record the order in the customer's history (status: pending until delivered).
     let recordedId = '';
     if (paymentMethod) {
@@ -110,10 +101,7 @@ export default function CheckoutPage() {
       recordedId = order.id;
     }
 
-    if (paymentMethod === 'whatsapp') {
-      const whatsappMessage = `Hi! I want to complete my order:%0D%0A%0D%0A${orderDetails}${promoLine}${volumeLine}%0D%0A%0D%0ATotal: $${total}%0D%0A%0D%0ADelivery Email: ${formData.email}`;
-      window.open(`https://wa.me/16019756129?text=${whatsappMessage}`, '_blank');
-    } else if (paymentMethod === 'paypal') {
+    if (paymentMethod === 'paypal') {
       // Pay the store's PayPal account (officialkeyshub@gmail.com) directly.
       const itemName = cart.map((i) => `${i.quantity}x ${i.name}`).join(', ');
       window.location.href = paypalPaymentUrl(`Official Keys Hub — ${itemName}`, discountedTotal, formData.email);
@@ -288,27 +276,6 @@ export default function CheckoutPage() {
                       deliveryEmail={formData.email}
                     />
                   )}
-
-                  {/* WhatsApp */}
-                  <button
-                    onClick={() => setPaymentMethod('whatsapp')}
-                    className={`w-full p-5 rounded-xl border-2 transition-all flex items-center justify-between ${
-                      paymentMethod === 'whatsapp'
-                        ? 'border-sky-600 bg-sky-50'
-                        : 'border-gray-200 hover:border-sky-400'
-                    }`}
-                  >
-                    <div className="flex items-center gap-4">
-                      <i className="fab fa-whatsapp text-sky-700 text-3xl"></i>
-                      <div className="text-left">
-                        <p className="font-bold text-gray-900">WhatsApp</p>
-                        <p className="text-sm text-gray-600">Chat & pay via WhatsApp</p>
-                      </div>
-                    </div>
-                    {paymentMethod === 'whatsapp' && (
-                      <i className="fas fa-check-circle text-sky-700 text-2xl"></i>
-                    )}
-                  </button>
                 </div>
               </div>
             </div>

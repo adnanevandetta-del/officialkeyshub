@@ -23,13 +23,13 @@ const promises = [
     icon: "fas fa-headset",
     color: "bg-orange-600",
     title: "Help When You Need It",
-    text: "Step-by-step activation guides, plus support on WhatsApp and email.",
+    text: "Step-by-step activation guides, plus support by email.",
   },
   {
     icon: "fas fa-envelope-open-text",
     color: "bg-purple-600",
     title: "Simple Delivery",
-    text: "Your key and instructions are sent to your email or WhatsApp after payment is confirmed.",
+    text: "Your key and instructions are sent to your email after payment is confirmed.",
   },
 ];
 
@@ -68,7 +68,7 @@ export default function ReviewsPage() {
       `Name: ${name || "Anonymous"}\n` +
       `Rating: ${stars} (${rating || 5}/5)\n` +
       `Review: ${text}`;
-    window.open(`https://wa.me/16019756129?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    window.location.href = `mailto:officialkeyshub@gmail.com?subject=${encodeURIComponent("New review")}&body=${encodeURIComponent(msg)}`;
   };
 
   return (
@@ -216,11 +216,11 @@ export default function ReviewsPage() {
               disabled={!text.trim()}
               className="w-full py-3 rounded-lg font-bold text-white transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700"
             >
-              <i className="fab fa-whatsapp text-lg"></i>
+              <i className="fas fa-envelope text-lg"></i>
               Submit Review
             </button>
             <p className="text-slate-500 text-xs text-center mt-3">
-              Your review opens in WhatsApp so we can verify and publish it.
+              Your review opens in your email app so we can verify and publish it.
             </p>
             {sent && (
               <div className="mt-4 rounded-lg bg-emerald-500/10 border border-emerald-400/40 p-3 text-sm text-emerald-200 text-center">

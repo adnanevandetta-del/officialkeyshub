@@ -39,15 +39,13 @@ export default function UsdtPay({ orderId, amount, itemName, deliveryEmail, vari
       <div className={`rounded-xl border p-4 ${box}`}>
         <p className={`font-bold ${strong} mb-1`}>Pay with USDT</p>
         <p className={`text-sm ${text} mb-3`}>
-          Message us and we&apos;ll send you our USDT wallet address for order <span className="font-mono">{orderId}</span>.
+          Email us and we&apos;ll send you our USDT wallet address for order <span className="font-mono">{orderId}</span>.
         </p>
         <a
-          href={`https://wa.me/16019756129?text=${encodeURIComponent(`Hi! I want to pay ${amountText} USDT for ${itemName} (order ${orderId}). Please send your USDT address.`)}`}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={`mailto:officialkeyshub@gmail.com?body=${encodeURIComponent(`Hi! I want to pay ${amountText} USDT for ${itemName} (order ${orderId}). Please send your USDT address.`)}`}
           className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700 transition-colors"
         >
-          <i className="fab fa-whatsapp mr-2"></i>Get USDT address
+          <i className="fas fa-envelope mr-2"></i>Email us for the USDT address
         </a>
       </div>
     );

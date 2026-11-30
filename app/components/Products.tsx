@@ -385,23 +385,6 @@ export default function Products() {
                     </button>
                   )}
 
-                  {/* WhatsApp */}
-                  <a
-                    href={`https://wa.me/16019756129?text=Hi! I want to buy ${selectedProduct.name} for ${selectedProduct.price}`}
-                    onClick={() => recordQuickOrder(selectedProduct.name, selectedProduct.price, 'whatsapp')}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between min-h-[56px] px-4 py-3 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-all group shadow-lg"
-                  >
-                    <div className="flex items-center gap-3">
-                      <i className="fab fa-whatsapp text-2xl"></i>
-                      <div>
-                        <p className="font-bold leading-tight">Chat on WhatsApp</p>
-                        <p className="text-xs text-white/90">Instant support &amp; payment</p>
-                      </div>
-                    </div>
-                    <i className="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
-                  </a>
                 </div>
                 <p className="text-xs text-slate-400 mt-3 text-center">Your key is sent to your email after payment.</p>
               </div>

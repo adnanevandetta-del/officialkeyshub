@@ -2,13 +2,14 @@
 // (localStorage). Nothing here is sample data: the account holds what the
 // customer typed at sign-in, and orders are recorded when they start a
 // checkout. Keys are never stored or shown on the site — they are delivered
-// by email / WhatsApp after payment is confirmed.
+// by email after payment is confirmed.
 
 import { useEffect, useState } from "react";
 import { getStoredPromo, savePromoForEmail, clearStoredPromo } from "./promo";
 import { trackEvent } from "./analytics";
 
 export type OrderStatus = "pending" | "delivered" | "cancelled";
+// "whatsapp" stays only so older saved orders still display.
 export type PaymentMethod = "paypal" | "usdt" | "whatsapp";
 
 export interface Account {
@@ -87,7 +88,7 @@ export function getAccount(): Account | null {
 }
 
 // Sends a lead (sign-up or started checkout) to the store owner. keepalive lets
-// it finish even when checkout immediately redirects to PayPal or WhatsApp.
+// it finish even when checkout immediately redirects to PayPal.
 function sendLead(data: Record<string, unknown>) {
   try {
     void fetch("/api/lead", {
@@ -199,7 +200,7 @@ export function addOrder(input: {
       orderId: order.id,
     });
   }
-  // Every checkout path (Buy Now, cart, USDT, WhatsApp) goes through here, so this
+  // Every checkout path (Buy Now, cart, USDT) goes through here, so this
   // is the one place GA4 learns that someone started paying, and with which method.
   trackEvent("begin_checkout", {
     currency: "USD",
@@ -227,7 +228,7 @@ export function removeOrder(id: string) {
 
 // ---------------------------------------------------------------- reviews
 // A review is saved in the customer's own browser so it shows on their profile.
-// It is also sent to the store (via WhatsApp) to be verified before it is
+// It is also sent to the store (by email) to be verified before it is
 // published on the site.
 
 export function getReviews(): Review[] {

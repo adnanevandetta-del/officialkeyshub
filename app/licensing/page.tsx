@@ -159,7 +159,7 @@ export default function LicensingPage() {
                 you through activation or issue a replacement — by email at{" "}
                 <a href="mailto:officialkeyshub@gmail.com" className="text-[#16a34a] font-semibold hover:underline">officialkeyshub@gmail.com</a>{" "}
                 or on{" "}
-                <a href="https://wa.me/16019756129" target="_blank" rel="noopener noreferrer" className="text-[#16a34a] font-semibold hover:underline">WhatsApp</a>.
+                <a href="mailto:officialkeyshub@gmail.com" className="text-[#16a34a] font-semibold hover:underline">Email</a>.
               </p>
             </section>
 

@@ -134,7 +134,7 @@ export default function AboutPage() {
                   <ol className="space-y-2 text-gray-700 list-decimal list-inside">
                     <li>You choose your license and pay with PayPal or USDT.</li>
                     <li>We confirm your payment. For USDT, you email us a screenshot of the transfer.</li>
-                    <li>Your key is sent to your email or WhatsApp with clear activation steps.</li>
+                    <li>Your key is sent to your email with clear activation steps.</li>
                     <li>You activate directly on Microsoft&rsquo;s own servers. If it fails, we fix it or refund you.</li>
                   </ol>
                 </div>
@@ -146,7 +146,7 @@ export default function AboutPage() {
                   <h3 className="text-xl font-bold text-gray-900 mb-3">How we earn your trust</h3>
                   <ul className="space-y-2 text-gray-700">
                     <li><i className="fas fa-check text-emerald-600 mr-2"></i>A clear <Link href="/refund-policy" className="text-sky-700 font-semibold hover:underline">30-day money-back guarantee</Link></li>
-                    <li><i className="fas fa-check text-emerald-600 mr-2"></i>Real people on WhatsApp and email, not a ticket queue</li>
+                    <li><i className="fas fa-check text-emerald-600 mr-2"></i>Real people by email, not a ticket queue</li>
                     <li><i className="fas fa-check text-emerald-600 mr-2"></i>We are independent and say so &mdash; not affiliated with Microsoft</li>
                     <li><i className="fas fa-check text-emerald-600 mr-2"></i>We never ask for your card details on our site &mdash; PayPal handles card payments</li>
                     <li><i className="fas fa-check text-emerald-600 mr-2"></i>Your order history only shows real order status, nothing invented</li>
@@ -172,7 +172,7 @@ export default function AboutPage() {
                   Customer trust is our first priority. Have a question before you buy? Read our{" "}
                   <Link href="/faq" className="text-sky-700 font-semibold hover:underline">FAQ</Link>
                   {" "}and <Link href="/licensing" className="text-sky-700 font-semibold hover:underline">licensing information</Link>, or message us on{" "}
-                  <a href="https://wa.me/16019756129" target="_blank" rel="noopener noreferrer" className="text-sky-700 font-semibold hover:underline">WhatsApp</a>
+                  <a href="mailto:officialkeyshub@gmail.com" className="text-sky-700 font-semibold hover:underline">Email</a>
                   {" "}or at <a href="mailto:officialkeyshub@gmail.com" className="text-sky-700 font-semibold hover:underline">officialkeyshub@gmail.com</a>.
                 </p>
               </div>
@@ -405,7 +405,7 @@ export default function AboutPage() {
                   </div>
                   <h3 className="text-xl font-bold text-gray-900 mb-3">24/7 Support</h3>
                   <p className="text-gray-600 leading-relaxed">
-                    Expert support team available around the clock via WhatsApp and email. We&rsquo;re here whenever you need help.
+                    Expert support team available around the clock by email. We&rsquo;re here whenever you need help.
                   </p>
                 </div>
 
@@ -525,7 +525,6 @@ export default function AboutPage() {
                   <div className="space-y-3 text-gray-700">
                     <p><strong>Email:</strong> officialkeyshub@gmail.com</p>
                     <p><strong>Location:</strong> United States</p>
-                    <p><strong>WhatsApp:</strong> +1 (601) 975-6129</p>
                     <p><strong>Support Hours:</strong> 24/7 Available</p>
                     <p><strong>Response Time:</strong> As quickly as we can</p>
                     <p><strong>Website:</strong> officialkeyshub.com</p>

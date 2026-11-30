@@ -24,11 +24,11 @@ export default function FAQ() {
     },
     {
       question: "What payment methods do you accept?",
-      answer: "We accept all major payment methods including credit/debit cards, PayPal, cryptocurrency, and other secure payment options. Contact us via WhatsApp to arrange payment.",
+      answer: "We accept all major payment methods including credit/debit cards, PayPal, cryptocurrency, and other secure payment options. Questions about paying? Email officialkeyshub@gmail.com.",
     },
     {
       question: "Is lifetime support really included?",
-      answer: "Absolutely! We provide lifetime technical support for all our products. If you have any activation issues or questions, our support team is available 24/7 via WhatsApp and email.",
+      answer: "Absolutely! We provide lifetime technical support for all our products. If you have any activation issues or questions, our support team is available 24/7 by email.",
     },
     {
       question: "What if my license key doesn't work?",
@@ -99,13 +99,11 @@ export default function FAQ() {
             Still have questions? We're here to help!
           </p>
           <a
-            href="https://wa.me/16019756129"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:officialkeyshub@gmail.com"
             className="inline-flex items-center gap-2 px-8 py-4 text-white font-bold rounded-xl transition-all shadow-lg bg-sky-700 hover:bg-sky-800"
           >
-            <i className="fab fa-whatsapp text-2xl"></i>
-            <span>Chat with Us on WhatsApp</span>
+            <i className="fas fa-envelope text-2xl"></i>
+            <span>Email Us</span>
           </a>
         </div>
       </div>

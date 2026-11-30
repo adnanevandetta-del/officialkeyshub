@@ -1,7 +1,6 @@
 import Navbar from "../components/Navbar";
 import SetupGuide from "../components/SetupGuide";
 import Footer from "../components/Footer";
-import WhatsAppButton from "../components/WhatsAppButton";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -27,7 +26,6 @@ export default function SetupGuidePage() {
       <Navbar />
       <SetupGuide />
       <Footer />
-      <WhatsAppButton />
     </>
   );
 }

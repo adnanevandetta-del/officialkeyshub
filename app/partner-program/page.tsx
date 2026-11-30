@@ -13,13 +13,13 @@ export const metadata: Metadata = {
 // Programme terms shown on this page and summarised on the homepage
 // (app/components/PartnerProgramPromo.tsx) — keep the two in sync.
 const tiers = [
-  { name: "Starter", sales: "1–10 referred sales / month", pct: "10%", perks: ["Personal referral code", "Monthly payouts", "Email & WhatsApp support"] },
+  { name: "Starter", sales: "1–10 referred sales / month", pct: "10%", perks: ["Personal referral code", "Monthly payouts", "Email support"] },
   { name: "Pro", sales: "11–50 referred sales / month", pct: "15%", perks: ["Everything in Starter", "Priority support", "Ready-made product images & copy"], featured: true },
   { name: "Elite", sales: "51+ referred sales / month", pct: "20%", perks: ["Everything in Pro", "Payouts every two weeks", "Early access to new products"] },
 ];
 
 const steps = [
-  { t: "Apply", d: "Message us on WhatsApp or email with where you'll promote (site, channel or shop). We reply within 1–2 business days." },
+  { t: "Apply", d: "Message us on email with where you'll promote (site, channel or shop). We reply within 1–2 business days." },
   { t: "Share your code", d: "You get a personal referral code. Customers enter it at checkout, and every order with your code is credited to you." },
   { t: "Get paid", d: "Commission is earned on completed orders once the 30-day money-back window has passed, then paid out monthly." },
 ];
@@ -51,7 +51,7 @@ const faqs = [
   },
 ];
 
-const JOIN_WA = "https://wa.me/16019756129?text=" + encodeURIComponent("Hi! I'd like to apply for the Partner Program.");
+const JOIN_WA = "mailto:officialkeyshub@gmail.com?subject=" + encodeURIComponent("Partner Program application");
 const JOIN_MAIL = "mailto:officialkeyshub@gmail.com?subject=" + encodeURIComponent("Partner Program application");
 
 export default function PartnerProgramPage() {
@@ -79,7 +79,7 @@ export default function PartnerProgramPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#005A9E] font-bold rounded-xl hover:bg-blue-50 transition"
             >
-              <i className="fab fa-whatsapp text-lg"></i> Apply on WhatsApp
+              <i className="fas fa-envelope text-lg"></i> Apply by email
             </a>
             <a
               href={JOIN_MAIL}
@@ -178,7 +178,7 @@ export default function PartnerProgramPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-white text-[#005A9E] font-bold rounded-xl hover:bg-blue-50 transition"
             >
-              <i className="fab fa-whatsapp text-lg"></i> Apply on WhatsApp
+              <i className="fas fa-envelope text-lg"></i> Apply by email
             </a>
             <a
               href={JOIN_MAIL}

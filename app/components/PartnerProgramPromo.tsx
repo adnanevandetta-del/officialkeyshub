@@ -9,7 +9,7 @@ const tiers = [
   { name: "Elite", sales: "51+ sales / month", pct: "20%" },
 ];
 
-const WHATSAPP_JOIN = "https://wa.me/16019756129?text=" + encodeURIComponent("Hi! I'd like to apply for the Partner Program.");
+const JOIN_MAIL = "mailto:officialkeyshub@gmail.com?subject=" + encodeURIComponent("Partner Program application");
 
 export default function PartnerProgramPromo() {
   return (
@@ -33,12 +33,10 @@ export default function PartnerProgramPromo() {
           </ul>
           <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
             <a
-              href={WHATSAPP_JOIN}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={JOIN_MAIL}
               className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#005A9E] text-white font-bold rounded-xl hover:bg-[#004578] transition"
             >
-              <i className="fab fa-whatsapp text-lg"></i> Apply to join
+              <i className="fas fa-envelope text-lg"></i> Apply to join
             </a>
             <Link
               href="/partner-program"

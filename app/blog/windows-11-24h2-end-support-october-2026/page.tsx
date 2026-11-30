@@ -711,12 +711,10 @@ export default function Windows1124H2EndSupport() {
                         <i className="fas fa-arrow-right"></i>
                       </Link>
                       <a
-                        href="https://wa.me/16019756129?text=Hi! I need help upgrading Windows 11"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href="mailto:officialkeyshub@gmail.com?body=Hi! I need help upgrading Windows 11"
                         className="inline-flex items-center gap-2 bg-green-500 text-white px-8 py-4 rounded-xl font-bold hover:bg-green-600 transition-colors shadow-xl"
                       >
-                        <i className="fab fa-whatsapp text-xl"></i>
+                        <i className="fas fa-envelope text-xl"></i>
                         Chat with Support
                       </a>
                     </div>

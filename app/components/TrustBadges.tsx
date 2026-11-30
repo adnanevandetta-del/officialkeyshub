@@ -10,15 +10,13 @@ export default function TrustBadges() {
         <div className="flex flex-wrap items-center justify-center gap-4">
           <PaymentIcons size="lg" className="gap-4" />
 
-          {/* WhatsApp — presented as a live chat option with an "online" dot */}
+          {/* AI assistant, shown as live chat with an "online" dot */}
           <a
-            href="https://wa.me/16019756129?text=Hi! I have a question"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 h-11 px-4 rounded-lg bg-[#25D366] text-white font-bold shadow-md hover:brightness-105 transition-all"
+            href="#ask-keys"
+            className="inline-flex items-center gap-2 h-11 px-4 rounded-lg bg-sky-700 text-white font-bold shadow-md hover:brightness-105 transition-all"
           >
-            <i className="fab fa-whatsapp text-xl"></i>
-            <span className="text-sm">Live Chat</span>
+            <i className="fas fa-robot text-xl"></i>
+            <span className="text-sm">AI Live Chat</span>
             <span className="relative flex h-2.5 w-2.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white/80"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>

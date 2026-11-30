@@ -408,24 +408,6 @@ export default function ProductBillboard() {
                   </button>
                 )}
 
-                <a
-                  href={`https://wa.me/16019756129?text=Hi! I want to buy ${encodeURIComponent(selectedProduct.name)} for ${selectedProduct.price}`}
-                  onClick={() => recordQuickOrder(selectedProduct.name, selectedProduct.price, "whatsapp")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-5 bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition-all shadow-lg hover:shadow-xl"
-                >
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                      <i className="fab fa-whatsapp text-white text-2xl"></i>
-                    </div>
-                    <div>
-                      <p className="font-bold text-white">WhatsApp</p>
-                      <p className="text-white/90 text-sm">Instant Support & Payment</p>
-                    </div>
-                  </div>
-                  <i className="fas fa-arrow-right text-white text-xl"></i>
-                </a>
               </div>
             </div>
           </div>

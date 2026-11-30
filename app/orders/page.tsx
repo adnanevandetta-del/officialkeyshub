@@ -59,7 +59,7 @@ export default function OrdersPage() {
           <p className="mt-6 text-sm text-gray-500">
             <i className="fas fa-info-circle mr-2"></i>
             Orders are recorded when you start a checkout and are saved in this browser. Status changes you make here
-            only update this history. Keys are sent to your email or WhatsApp after payment is confirmed. See{' '}
+            only update this history. Keys are sent to your email after payment is confirmed. See{' '}
             <Link href="/profile" className="text-sky-700 font-semibold hover:underline">your profile</Link> to manage or
             export your data.
           </p>
@@ -77,13 +77,11 @@ export default function OrdersPage() {
               </div>
               <div className="flex flex-wrap justify-center gap-3">
                 <a
-                  href="https://wa.me/16019756129"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:officialkeyshub@gmail.com"
                   className="px-6 py-3 bg-white text-blue-600 rounded-lg font-bold hover:bg-blue-50 transition-colors"
                 >
-                  <i className="fab fa-whatsapp mr-2"></i>
-                  WhatsApp
+                  <i className="fas fa-envelope mr-2"></i>
+                  Email
                 </a>
                 <a
                   href="mailto:officialkeyshub@gmail.com"

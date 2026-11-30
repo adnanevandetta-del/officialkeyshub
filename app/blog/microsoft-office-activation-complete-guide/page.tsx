@@ -746,7 +746,7 @@ export default function MicrosoftOfficeActivationGuide() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-bold">2.</span>
-                    <span>Contact us via WhatsApp: +1 (601) 975-6129</span>
+                    <span>Contact us by email: officialkeyshub@gmail.com</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="font-bold">3.</span>
@@ -964,15 +964,13 @@ export default function MicrosoftOfficeActivationGuide() {
                   </div>
                 </a>
                 <a
-                  href="https://wa.me/16019756129?text=Hi! I need help with Office activation"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-10 py-5 bg-[#25D366] text-white font-bold text-lg rounded-xl hover:brightness-110 transition-all shadow-2xl inline-flex items-center justify-center hover:scale-105 transform"
+                  href="mailto:officialkeyshub@gmail.com?body=Hi! I need help with Office activation"
+                  className="px-10 py-5 bg-sky-700 text-white font-bold text-lg rounded-xl hover:brightness-110 transition-all shadow-2xl inline-flex items-center justify-center hover:scale-105 transform"
                 >
-                  <i className="fab fa-whatsapp mr-3 text-2xl"></i>
+                  <i className="fas fa-envelope mr-3 text-2xl"></i>
                   <div className="text-left">
                     <div className="text-sm font-normal opacity-90">Need Help?</div>
-                    <div className="text-xl font-bold">Chat on WhatsApp</div>
+                    <div className="text-xl font-bold">Email Us</div>
                   </div>
                 </a>
               </div>

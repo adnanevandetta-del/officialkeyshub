@@ -39,18 +39,16 @@ export default function Contact() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-[#25D366]/20 rounded-xl flex items-center justify-center flex-shrink-0">
-                <i className="fab fa-whatsapp text-xl text-[#25D366]"></i>
+              <div className="w-12 h-12 bg-sky-600/15 rounded-xl flex items-center justify-center flex-shrink-0">
+                <i className="fas fa-robot text-xl text-sky-600"></i>
               </div>
               <div>
-                <h4 className="text-sm font-bold uppercase tracking-wider text-gray-600 mb-1">WhatsApp</h4>
+                <h4 className="text-sm font-bold uppercase tracking-wider text-gray-600 mb-1">AI Assistant</h4>
                 <a
-                  href="https://wa.me/16019756129"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-900 text-[0.95rem] hover:text-[#25D366]"
+                  href="#ask-keys"
+                  className="text-gray-900 text-[0.95rem] hover:text-sky-600"
                 >
-                  +1 (601) 975-6129
+                  Ask KEYS, available 24/7
                 </a>
               </div>
             </div>

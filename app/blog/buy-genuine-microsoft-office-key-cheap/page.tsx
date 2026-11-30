@@ -299,8 +299,8 @@ export default function BuyGenuineOfficeCheap() {
                 <i className="fas fa-file-word mr-3"></i>
                 Shop Office Keys
               </a>
-              <a href="https://wa.me/16019756129" target="_blank" rel="noopener noreferrer" className="px-10 py-5 bg-white text-sky-700 font-bold text-lg rounded-xl hover:bg-gray-100 transition-all shadow-xl inline-flex items-center justify-center">
-                <i className="fab fa-whatsapp mr-3"></i>
+              <a href="mailto:officialkeyshub@gmail.com" className="px-10 py-5 bg-white text-sky-700 font-bold text-lg rounded-xl hover:bg-gray-100 transition-all shadow-xl inline-flex items-center justify-center">
+                <i className="fas fa-envelope mr-3"></i>
                 Ask a Question
               </a>
             </div>

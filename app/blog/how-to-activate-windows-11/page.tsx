@@ -419,17 +419,15 @@ export default function HowToActivateWindows11() {
                 Buy Windows 11 Pro - $16.99
               </a>
               <a
-                href="https://wa.me/16019756129"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:officialkeyshub@gmail.com"
                 className="px-10 py-5 bg-white text-blue-600 font-bold text-lg rounded-xl hover:bg-gray-100 transition-all shadow-xl inline-flex items-center justify-center"
               >
-                <i className="fab fa-whatsapp mr-3"></i>
+                <i className="fas fa-envelope mr-3"></i>
                 Chat Support
               </a>
             </div>
             <p className="text-blue-100 mt-6 text-sm">
-              📞 Support 24/7: +1 (601) 975-6129 | 📧 Email: officialkeyshub@gmail.com
+              📧 Email: officialkeyshub@gmail.com
             </p>
           </div>
         </section>

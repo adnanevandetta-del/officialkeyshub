@@ -44,7 +44,7 @@ export default async function LeadsPage() {
               <Stat label="Checkout value" value={`$${value.toFixed(2)}`} />
             </div>
             <p className="text-sm text-gray-600 mb-4">
-              A started checkout is not a paid order. Compare against PayPal/USDT/WhatsApp, then follow up with the
+              A started checkout is not a paid order. Compare against PayPal/USDT, then follow up with the
               people who didn&apos;t finish. Times are US Eastern.
             </p>
             <div className="overflow-x-auto bg-white rounded-xl border border-gray-200">

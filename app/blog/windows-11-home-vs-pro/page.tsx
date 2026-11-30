@@ -554,7 +554,7 @@ export default function Windows11HomeVsPro() {
               </a>
             </div>
             <p className="text-purple-100 mt-6 text-sm">
-              📞 Support 24/7: +1 (601) 975-6129 | 📧 Email: officialkeyshub@gmail.com
+              📧 Email: officialkeyshub@gmail.com
             </p>
           </div>
         </section>

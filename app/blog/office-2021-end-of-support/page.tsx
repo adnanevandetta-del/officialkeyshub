@@ -619,7 +619,7 @@ export default function Office2021EndOfSupport() {
             <p className="mb-5">
               Screenshots and troubleshooting are in our{" "}
               <Link href="/activation-guide" className="text-blue-700 underline-offset-2 hover:underline">activation guide</Link>,
-              and our team can help on WhatsApp if you get stuck.
+              and our team can help by email if you get stuck.
             </p>
 
             <H2 id="discussion">Questions Worth Discussing</H2>
@@ -648,7 +648,7 @@ export default function Office2021EndOfSupport() {
               </div>
               <p className="text-sm text-gray-500 mt-5">
                 Want a second opinion on your setup?{" "}
-                <a href="https://wa.me/16019756129" target="_blank" rel="noopener noreferrer" className="text-blue-700 font-semibold">Message us on WhatsApp</a>.
+                <a href="mailto:officialkeyshub@gmail.com" className="text-blue-700 font-semibold">Email us</a>.
               </p>
             </div>
 

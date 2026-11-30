@@ -17,7 +17,7 @@ const promises = [
     icon: "fas fa-headset",
     color: "bg-orange-600",
     title: "Help When You Need It",
-    text: "Clear step-by-step activation guides, plus support on WhatsApp and email if you ever get stuck.",
+    text: "Clear step-by-step activation guides, plus support by email if you ever get stuck.",
   },
 ];
 

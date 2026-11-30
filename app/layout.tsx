@@ -6,6 +6,7 @@ import "./fa-swap.css";
 import Script from "next/script";
 import { CartProvider } from "./components/CartContext";
 import BlackFridayBar from "./components/BlackFridayBar";
+import Assistant from "./components/Assistant";
 import { blackFridayActive } from "./lib/promo";
 
 // Plus Jakarta Sans — one elegant, modern sans for headings and body text,
@@ -143,15 +144,11 @@ export default function RootLayout({
               "image": "https://www.officialkeyshub.com/og-image.jpg",
               "foundingDate": "2025",
               "priceRange": "$$",
-              "telephone": "+1-601-975-6129",
               "email": "officialkeyshub@gmail.com",
               "address": {
                 "@type": "PostalAddress",
                 "addressCountry": "US"
-              },
-              "sameAs": [
-                "https://wa.me/16019756129"
-              ]
+              }
             }),
           }}
         />
@@ -169,6 +166,7 @@ export default function RootLayout({
         />
 
         {blackFridayActive() && <BlackFridayBar />}
+        <Assistant />
         {children}
         </CartProvider>
       </body>

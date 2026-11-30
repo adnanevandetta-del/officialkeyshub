@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useCart } from "../components/CartContext";
 import { trackEvent } from "../lib/analytics";
 
-const WHATSAPP = "https://wa.me/16019756129";
+const SUPPORT_MAIL = "mailto:officialkeyshub@gmail.com";
 const SUPPORT_EMAIL = "officialkeyshub@gmail.com";
 
 export default function ThankYouContent() {
@@ -46,19 +46,17 @@ export default function ThankYouContent() {
         <h1 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-3">Payment not completed</h1>
         <p className="text-gray-600 mb-8">
           You left PayPal before paying, so nothing was charged. Had a problem at checkout? Message us and
-          we&apos;ll help you finish your order — or pay with USDT or WhatsApp instead.
+          we&apos;ll help you finish your order — or pay with USDT instead.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link href="/products" className="px-6 py-3 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors">
             Back to products
           </Link>
           <a
-            href={`${WHATSAPP}?text=${encodeURIComponent("Hi! I had trouble paying with PayPal. Can you help?")}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`${SUPPORT_MAIL}?body=${encodeURIComponent("Hi! I had trouble paying with PayPal. Can you help?")}`}
             className="px-6 py-3 rounded-xl font-bold text-gray-800 bg-gray-100 hover:bg-gray-200 transition-colors"
           >
-            <i className="fab fa-whatsapp text-[#25D366] mr-2"></i>Get help on WhatsApp
+            <i className="fas fa-envelope text-sky-600 mr-2"></i>Get help by email
           </a>
         </div>
       </div>
@@ -131,12 +129,10 @@ export default function ThankYouContent() {
 
       <div className="flex flex-col sm:flex-row gap-3">
         <a
-          href={`${WHATSAPP}?text=${encodeURIComponent(`Hi! I just paid with PayPal for ${item || "a key"}. Can you confirm my order?`)}`}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={`${SUPPORT_MAIL}?body=${encodeURIComponent(`Hi! I just paid with PayPal for ${item || "a key"}. Can you confirm my order?`)}`}
           className="flex-1 text-center px-6 py-3 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors"
         >
-          <i className="fab fa-whatsapp mr-2"></i>Message us on WhatsApp
+          <i className="fas fa-envelope mr-2"></i>Email us to confirm
         </a>
         <a
           href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("PayPal order: " + (item || "license key"))}`}
