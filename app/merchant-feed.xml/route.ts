@@ -3,9 +3,10 @@
 // scheduled-fetch data source to get free Shopping listings. Built from the
 // catalog, so prices and stock always match the product pages.
 //
-// Only real everyday prices are sent (no "was" price); the Black Friday code is
-// a checkout code, not a listed sale price.
+// g:price is the real everyday price. While the Black Friday sale runs, the
+// product pages show and charge the sale price, so it is sent as g:sale_price.
 
+import { bfPrice, blackFridayActive } from "../lib/promo";
 import { canonicalProducts, categoryLabel, type FlatProduct } from "../lib/catalog";
 
 const SITE = "https://www.officialkeyshub.com";
@@ -40,7 +41,7 @@ function item(p: FlatProduct): string {
       <g:link>${SITE}/products/${p.slug}</g:link>
       <g:image_link>${SITE}/og/${p.slug}.jpg</g:image_link>
       <g:availability>${p.outOfStock ? "out_of_stock" : "in_stock"}</g:availability>
-      <g:price>${price(p.price)}</g:price>
+      <g:price>${price(p.price)}</g:price>${blackFridayActive() ? `\n      <g:sale_price>${price(bfPrice(p.price))}</g:sale_price>` : ""}
       <g:brand>${esc(brandOf(p))}</g:brand>
       <g:condition>new</g:condition>
       <g:identifier_exists>no</g:identifier_exists>

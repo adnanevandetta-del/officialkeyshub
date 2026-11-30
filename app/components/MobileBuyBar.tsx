@@ -3,13 +3,16 @@
 import { useEffect, useState } from "react";
 import { paypalPaymentUrl } from "../lib/payment";
 import { recordQuickOrder, priceToNumber } from "../lib/account";
+import { bfPrice, blackFridayActive } from "../lib/promo";
 import { trackEvent } from "../lib/analytics";
 
 // Product pages: a sticky "Buy Now" bar on phones and tablets once the main buy
 // box has scrolled out of view, so the buy button is always one tap away while
 // people read the details and FAQ. Also sends GA4's view_item, the first step
 // of the view → add_to_cart → begin_checkout → purchase funnel.
-export default function MobileBuyBar({ name, price }: { name: string; price: string }) {
+export default function MobileBuyBar({ name, price: listPrice }: { name: string; price: string }) {
+  // During the sale, charge the sale price (the code can't be entered on PayPal).
+  const price = blackFridayActive() ? bfPrice(listPrice) : listPrice;
   const [show, setShow] = useState(false);
 
   useEffect(() => {

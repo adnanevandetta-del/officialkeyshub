@@ -1,3 +1,4 @@
+import { bfPrice, blackFridayActive } from "../../lib/promo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -218,7 +219,8 @@ export default async function ProductPage({
         offers: {
           "@type": "Offer",
           url,
-          price: numericPrice(p.price),
+          // Same price the buy button charges (sale price while the Black Friday sale runs).
+          price: numericPrice(blackFridayActive() ? bfPrice(p.price) : p.price),
           priceCurrency: "USD",
           availability: p.outOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
           // Date the current catalog prices took effect (last price change).

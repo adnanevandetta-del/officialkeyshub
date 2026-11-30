@@ -7,6 +7,7 @@ import { paypalPaymentUrl } from "../lib/payment";
 import { recordQuickOrder, priceToNumber } from "../lib/account";
 import UsdtPay from "./UsdtPay";
 import PaymentIcons from "./PaymentIcons";
+import { BF_CODE, bfPrice, blackFridayActive } from "../lib/promo";
 
 export default function ProductBuySection({
   name,
@@ -20,6 +21,9 @@ export default function ProductBuySection({
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
   const [usdtOrderId, setUsdtOrderId] = useState<string | null>(null);
+  // During the sale, Buy Now charges the sale price (BF20 can't be typed in on PayPal).
+  const onSale = blackFridayActive();
+  const pay = onSale ? bfPrice(price) : price;
 
   const add = () => {
     addToCart({
@@ -36,26 +40,28 @@ export default function ProductBuySection({
   return (
     <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-lg">
       <div className="flex items-baseline gap-3 mb-1">
-        <span className="text-4xl font-black text-gray-900">{price}</span>
-        {originalPrice && <span className="text-xl text-gray-400" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{originalPrice}</span></span>}
+        <span className="text-4xl font-black text-gray-900">{pay}</span>
+        {onSale && <span className="text-xl text-gray-400 line-through">{price}</span>}
+        {!onSale && originalPrice && <span className="text-xl text-gray-400" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{originalPrice}</span></span>}
       </div>
+      {onSale && <p className="text-sm font-bold text-emerald-700">Black Friday price · {BF_CODE} applied, no code needed</p>}
 
       {/* Reassurance */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-gray-600 mt-3 mb-5">
-        <span className="flex items-center gap-1.5"><i className="fas fa-bolt text-blue-600"></i> Instant delivery</span>
+        <span className="flex items-center gap-1.5"><i className="fas fa-envelope text-blue-600"></i> Emailed in minutes</span>
         <span className="flex items-center gap-1.5"><i className="fas fa-shield-halved text-blue-600"></i> Genuine license</span>
         <span className="flex items-center gap-1.5"><i className="fas fa-rotate-left text-blue-600"></i> 30-day money back</span>
       </div>
 
       <div className="space-y-2.5">
         <a
-          href={paypalPaymentUrl(name, price)}
-          onClick={() => recordQuickOrder(name, price, "paypal")}
+          href={paypalPaymentUrl(name, pay)}
+          onClick={() => recordQuickOrder(name, pay, "paypal")}
           target="_blank"
           rel="noopener noreferrer"
           className="press-3d w-full py-3 rounded-lg font-black text-white transition-all shadow-lg inline-flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800"
         >
-          <i className="fab fa-paypal"></i> Buy Now — {price}
+          <i className="fab fa-paypal"></i> Buy Now — {pay}
         </a>
         <p className="text-center text-xs text-gray-500 -mt-1">
           Secure checkout on PayPal · PayPal balance or debit/credit card · key emailed after payment
@@ -72,7 +78,7 @@ export default function ProductBuySection({
         <div className="grid grid-cols-1 gap-2.5 pt-1">
           <button
             type="button"
-            onClick={() => setUsdtOrderId(recordQuickOrder(name, price, "usdt").id)}
+            onClick={() => setUsdtOrderId(recordQuickOrder(name, pay, "usdt").id)}
             className="py-2.5 rounded-lg font-semibold text-gray-700 bg-gray-50 border border-gray-200 hover:bg-gray-100 transition-all inline-flex items-center justify-center gap-2 text-sm"
           >
             <i className="fab fa-bitcoin text-[#26a17b]"></i> USDT
@@ -82,7 +88,7 @@ export default function ProductBuySection({
 
       {usdtOrderId && (
         <div className="mt-4">
-          <UsdtPay orderId={usdtOrderId} amount={priceToNumber(price)} itemName={name} />
+          <UsdtPay orderId={usdtOrderId} amount={priceToNumber(pay)} itemName={name} />
         </div>
       )}
 
