@@ -30,7 +30,7 @@ export default function FAQPage() {
       questions: [
         {
           q: "What is Official Keys Hub?",
-          a: "Official Keys Hub is a trusted provider of genuine Microsoft software licenses including Windows, Office, Server, and other Microsoft products. We offer authentic product keys at competitive prices with instant delivery and lifetime support."
+          a: "Official Keys Hub is a trusted provider of genuine Microsoft software licenses including Windows, Office, Server, and other Microsoft products. We offer authentic product keys at competitive prices with delivery in minutes and lifetime support."
         },
         {
           q: "Are your product keys genuine?",
@@ -38,7 +38,7 @@ export default function FAQPage() {
         },
         {
           q: "How quickly will I receive my product key?",
-          a: "Instant delivery! Most orders are processed within 5 minutes. You'll receive your product key via email immediately after payment confirmation. Our automated system ensures the fastest possible delivery."
+          a: "Delivered in minutes! Most orders are processed within 5 minutes. You'll receive your product key via email immediately after payment confirmation. Our automated system ensures the fastest possible delivery."
         },
         {
           q: "What payment methods do you accept?",
@@ -108,7 +108,7 @@ export default function FAQPage() {
       questions: [
         {
           q: "What if my key doesn't work?",
-          a: "Contact us immediately! We provide 24/7 support by email. We'll troubleshoot with you, and if the key truly doesn't work, we'll replace it instantly or refund you fully."
+          a: "Contact us immediately! We provide 24/7 support by email. We'll troubleshoot with you, and if the key truly doesn't work, we'll replace it quickly or refund you fully."
         },
         {
           q: "Do you provide installation help?",
@@ -186,11 +186,11 @@ export default function FAQPage() {
       questions: [
         {
           q: "How will I receive my product key?",
-          a: "Via email! After payment, you'll instantly receive: 1) Product key, 2) Download link to official Microsoft ISO, 3) Installation guide PDF, 4) Activation instructions. Check spam folder if not in inbox."
+          a: "Via email! After payment, you'll receive within minutes: 1) Product key, 2) Download link to official Microsoft ISO, 3) Installation guide PDF, 4) Activation instructions. Check spam folder if not in inbox."
         },
         {
           q: "I didn't receive my key, what should I do?",
-          a: "First check your spam/junk folder. If still not found, contact us immediately by email  with your order email. We'll resend instantly."
+          a: "First check your spam/junk folder. If still not found, contact us immediately by email  with your order email. We'll resend it right away."
         },
         {
           q: "Can I change my order after purchase?",

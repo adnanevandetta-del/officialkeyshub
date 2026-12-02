@@ -154,7 +154,7 @@ export default function RefundPolicy() {
                 We encourage you to contact us directly before filing a chargeback with your bank or payment provider:
               </p>
               <ul className="list-disc pl-6 text-gray-700 mb-4">
-                <li>Most issues can be resolved instantly with a replacement key</li>
+                <li>Most issues can be resolved quickly with a replacement key</li>
                 <li>We will work with you to resolve any billing disputes</li>
                 <li>Fraudulent chargebacks on delivered, working keys may result in legal action</li>
                 <li>Future purchases may be restricted after a fraudulent chargeback</li>

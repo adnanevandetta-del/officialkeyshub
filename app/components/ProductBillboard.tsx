@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { paypalPaymentUrl } from "../lib/payment";
+import { payPrice } from "../lib/promo";
 import { recordQuickOrder, priceToNumber } from "../lib/account";
 import UsdtPay from "./UsdtPay";
 import PaymentIcons from "./PaymentIcons";
@@ -32,43 +33,43 @@ export default function ProductBillboard() {
     {
       name: "Office 2024 Pro Plus",
       tagline: "The Newest Office · Supported to 2029",
-      price: "$34.99",
+      price: "$54.99",
       originalPrice: "$439.99",
       image: "/products/office-2024-professional-plus.jpg",
       badge: "Hot Now",
       icon: "fas fa-file-word",
       features: ["Word", "Excel", "PowerPoint", "Outlook"],
       description: "The newest one-time-purchase Office, supported until 2029",
-      productFeatures: ["All Office 2024 Apps", "Lifetime License", "1 PC", "Instant Delivery", "Genuine Microsoft"],
+      productFeatures: ["All Office 2024 Apps", "Lifetime License", "1 PC", "Delivered in Minutes", "Genuine Microsoft"],
     },
     {
       name: "Windows 11 Pro",
       tagline: "Professional Edition",
-      price: "$16.99",
+      price: "$29.99",
       originalPrice: "$199.99",
       image: "/products/windows-11-pro.jpg",
       badge: "Best Seller",
       icon: "fab fa-windows",
       features: ["Remote Desktop", "BitLocker", "Hyper-V"],
       description: "Latest Windows OS with professional features",
-      productFeatures: ["Lifetime License", "1 PC", "Instant Delivery", "24/7 Support", "Money Back Guarantee"],
+      productFeatures: ["Lifetime License", "1 PC", "Delivered in Minutes", "24/7 Support", "Money Back Guarantee"],
     },
     {
       name: "Office 2021 Pro Plus",
       tagline: "Complete Productivity Suite",
-      price: "$24.99",
+      price: "$39.99",
       originalPrice: "$439.99",
       image: "/products/office-2021-professional-plus.jpg",
       badge: "Most Popular",
       icon: "fas fa-file-word",
       features: ["Word", "Excel", "PowerPoint"],
       description: "Complete Office suite with all applications",
-      productFeatures: ["All Office Apps", "Lifetime License", "1 PC", "Instant Delivery", "Genuine Microsoft"],
+      productFeatures: ["All Office Apps", "Lifetime License", "1 PC", "Delivered in Minutes", "Genuine Microsoft"],
     },
     {
       name: "Office 365 Personal",
       tagline: "Cloud-Powered",
-      price: "$29.99",
+      price: "$39.99",
       originalPrice: "$99.99",
       image: "/products/office-365-1-year.jpg",
       badge: "Featured",
@@ -80,7 +81,7 @@ export default function ProductBillboard() {
     {
       name: "Windows Server 2022",
       tagline: "Enterprise Platform",
-      price: "$34.99",
+      price: "$74.99",
       originalPrice: "$1,069.00",
       image: "/products/windows-server-2022-standard.jpg",
       badge: "Enterprise",
@@ -349,13 +350,13 @@ export default function ProductBillboard() {
 
               {/* Price */}
               <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="text-4xl md:text-5xl font-black text-white">{selectedProduct.price}</span>
+                <span className="text-4xl md:text-5xl font-black text-white">{payPrice(selectedProduct.price)}</span>
                 <span className="text-2xl text-slate-500" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{selectedProduct.originalPrice}</span></span>
               </div>
 
               {/* Reassurance strip — keeps the buyer at ease */}
               <div className="mt-4 mb-6 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-slate-300">
-                <span className="flex items-center gap-1.5"><i className="fas fa-bolt text-sky-400"></i> Instant delivery</span>
+                <span className="flex items-center gap-1.5"><i className="fas fa-bolt text-sky-400"></i> Delivered in minutes</span>
                 <span className="flex items-center gap-1.5"><i className="fas fa-shield-halved text-sky-400"></i> Genuine license</span>
                 <span className="flex items-center gap-1.5"><i className="fas fa-rotate-left text-sky-400"></i> Money-back guarantee</span>
               </div>
@@ -365,19 +366,19 @@ export default function ProductBillboard() {
                 <h3 className="text-base font-semibold text-slate-300 mb-3">Choose how to pay</h3>
 
                 <a
-                  href={paypalPaymentUrl(selectedProduct.name, selectedProduct.price)}
-                  onClick={() => recordQuickOrder(selectedProduct.name, selectedProduct.price, "paypal")}
+                  href={paypalPaymentUrl(selectedProduct.name, payPrice(selectedProduct.price))}
+                  onClick={() => recordQuickOrder(selectedProduct.name, payPrice(selectedProduct.price), "paypal")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center justify-between p-5 bg-white/[0.04] border border-blue-400/40 rounded-xl hover:bg-blue-500/10 transition-all"
                 >
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 bg-blue-500/15 rounded-lg flex items-center justify-center">
-                      <i className="fab fa-paypal text-blue-400 text-2xl"></i>
+                      <i className="fas fa-credit-card text-blue-400 text-2xl"></i>
                     </div>
                     <div>
-                      <p className="font-bold text-white">PayPal</p>
-                      <p className="text-slate-400 text-sm">Secure & Fast Payment</p>
+                      <p className="font-bold text-white">Card or PayPal</p>
+                      <p className="text-slate-400 text-sm">Visa, Mastercard, Amex · no PayPal account needed</p>
                     </div>
                   </div>
                   <i className="fas fa-arrow-right text-blue-400 text-xl"></i>
@@ -386,13 +387,13 @@ export default function ProductBillboard() {
                 {usdtOrderId ? (
                   <UsdtPay
                     orderId={usdtOrderId}
-                    amount={priceToNumber(selectedProduct.price)}
+                    amount={priceToNumber(payPrice(selectedProduct.price))}
                     itemName={selectedProduct.name}
                   />
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setUsdtOrderId(recordQuickOrder(selectedProduct.name, selectedProduct.price, "usdt").id)}
+                    onClick={() => setUsdtOrderId(recordQuickOrder(selectedProduct.name, payPrice(selectedProduct.price), "usdt").id)}
                     className="w-full text-left flex items-center justify-between p-5 bg-white/[0.04] border border-green-400/40 rounded-xl hover:bg-green-500/10 transition-all"
                   >
                     <div className="flex items-center gap-4">

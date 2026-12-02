@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
-  title: "Shipping & Delivery — Instant Email Delivery",
+  title: "Shipping & Delivery — Delivered in Minutes",
   description:
     "Every order is delivered digitally to your email inbox, usually within minutes of payment. No physical shipping, no shipping fees, no waiting for a courier.",
   alternates: { canonical: "https://www.officialkeyshub.com/shipping" },
@@ -84,8 +84,8 @@ export default function ShippingPage() {
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Delivery time</h2>
               <ul className="list-disc pl-6 text-gray-700 mb-4">
                 <li>
-                  <strong>Most orders: instant</strong> — delivered automatically
-                  within minutes of a confirmed payment.
+                  <strong>Most orders: within minutes</strong> — emailed by our team
+                  shortly after the payment is confirmed.
                 </li>
                 <li>
                   <strong>Occasionally up to a few hours</strong> — a small number

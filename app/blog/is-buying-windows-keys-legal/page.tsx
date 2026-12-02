@@ -254,7 +254,7 @@ export default function IsItLegalPage() {
                   <li><strong>Licensed Software Brokers:</strong> Companies in EU legally reselling used licenses</li>
                 </ul>
                 <p className="text-xs text-green-800 mt-3">
-                  <strong>Verification:</strong> Check for business registration, customer reviews, money-back guarantee, instant delivery.
+                  <strong>Verification:</strong> Check for business registration, customer reviews, money-back guarantee, delivery in minutes.
                 </p>
               </div>
 
@@ -307,7 +307,7 @@ export default function IsItLegalPage() {
               <h3 className="font-bold text-lg mb-4 text-green-900">✅ Green Flags (Trustworthy Sellers):</h3>
               <ul className="space-y-3">
                 <li>✅ <strong>Realistic pricing:</strong> $35-40 for OEM keys (about 80% off Microsoft, but not suspiciously cheap)</li>
-                <li>✅ <strong>Instant digital delivery:</strong> Automated system sends key within minutes</li>
+                <li>✅ <strong>Fast digital delivery:</strong> key emailed within minutes of payment</li>
                 <li>✅ <strong>Money-back guarantee:</strong> 30-day refund if key doesn't work</li>
                 <li>✅ <strong>Business registration:</strong> Company name, tax ID, physical address listed</li>
                 <li>✅ <strong>Secure payment:</strong> PayPal, or a credit card through PayPal (buyer protection)</li>
@@ -456,14 +456,14 @@ export default function IsItLegalPage() {
                 We sell genuine OEM Windows keys legally sourced from authorized partners. Every key comes with:
               </p>
               <ul className="list-disc pl-6 space-y-2 mb-4 text-green-800">
-                <li>✅ Instant digital delivery (within 5 minutes)</li>
+                <li>✅ Digital delivery by email, usually within minutes</li>
                 <li>✅ 30-day money-back guarantee (if key doesn't work)</li>
                 <li>✅ 24/7 customer support (email)</li>
                 <li>✅ Activation guide included</li>
                 <li>✅ Secure payment (PayPal, USDT, card)</li>
               </ul>
               <a href="/products/windows-11-pro" className="inline-block bg-green-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-green-700 transition">
-                🛒 Buy Windows 11 Pro - $16.99 →
+                🛒 Buy Windows 11 Pro - $29.99 →
               </a>
             </div>
 
@@ -471,9 +471,9 @@ export default function IsItLegalPage() {
             <div className="rounded-2xl p-8 text-center my-12 bg-[#22c55e]">
               <h2 className="text-3xl font-bold text-black mb-4">Get Genuine Windows 11 Pro Legally</h2>
               <p className="text-black text-lg mb-6">
-                Save up to 80% with legal OEM keys. Instant delivery, money-back guarantee.
+                Save up to 80% with legal OEM keys. Delivered in minutes, money-back guarantee.
               </p>
-              <p className="text-black text-3xl font-bold mb-6">From $12.99</p>
+              <p className="text-black text-3xl font-bold mb-6">From $24.99</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a 
                   href="/" 

@@ -355,12 +355,12 @@ export default function CheapKeysSafePage() {
                 <ul className="text-sm space-y-1 mb-3">
                   <li>✅ Hundreds of completed orders</li>
                   <li>✅ Genuine OEM keys from authorized partners</li>
-                  <li>✅ Instant automated delivery (5 minutes)</li>
+                  <li>✅ Emailed within minutes of payment</li>
                   <li>✅ Money-back guarantee</li>
                   <li>✅ Activation guide included</li>
                 </ul>
                 <a href="/products/windows-11-pro" className="inline-block bg-green-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-green-700 transition text-sm">
-                  🛒 Buy Windows 11 Pro - $16.99
+                  🛒 Buy Windows 11 Pro - $29.99
                 </a>
               </div>
 
@@ -464,7 +464,7 @@ export default function CheapKeysSafePage() {
               <p className="text-black text-lg mb-6">
                 Genuine OEM keys with 30-day money-back guarantee. 100% safe and secure.
               </p>
-              <p className="text-black text-3xl font-bold mb-6">From $12.99</p>
+              <p className="text-black text-3xl font-bold mb-6">From $24.99</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a 
                   href="/" 

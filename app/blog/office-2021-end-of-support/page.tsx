@@ -523,7 +523,7 @@ export default function Office2021EndOfSupport() {
                   <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">Apps</td><td className="p-4">Word, Excel, PowerPoint, Outlook, Access, Publisher, OneNote</td><td className="p-4 bg-blue-50/60">Word, Excel, PowerPoint, Outlook, Access, OneNote</td></tr>
                   <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">New in 2024</td><td className="p-4">—</td><td className="p-4 bg-blue-50/60">Refreshed design, Excel IMAGE function, dynamic charts, OpenDocument 1.4<Cite n={7} /></td></tr>
                   <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">License</td><td className="p-4">One-time purchase</td><td className="p-4 bg-blue-50/60">One-time purchase</td></tr>
-                  <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">Price at Official Keys Hub</td><td className="p-4 font-bold text-gray-900">$24.99</td><td className="p-4 bg-blue-50/60 font-bold text-gray-900">$34.99</td></tr>
+                  <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">Price at Official Keys Hub</td><td className="p-4 font-bold text-gray-900">$39.99</td><td className="p-4 bg-blue-50/60 font-bold text-gray-900">$54.99</td></tr>
                 </tbody>
               </table>
             </div>
@@ -548,7 +548,7 @@ export default function Office2021EndOfSupport() {
                 </thead>
                 <tbody>
                   <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">How you pay</td><td className="p-4 bg-blue-50/60">Once</td><td className="p-4">$99.99/yr (Personal) · $129.99/yr (Family)</td><td className="p-4">Nothing</td></tr>
-                  <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">~3-year cost</td><td className="p-4 bg-blue-50/60 font-bold text-gray-900">$34.99 here</td><td className="p-4 font-bold text-gray-900">~$300 / ~$390</td><td className="p-4 font-bold text-gray-900">$0</td></tr>
+                  <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">~3-year cost</td><td className="p-4 bg-blue-50/60 font-bold text-gray-900">$54.99 here</td><td className="p-4 font-bold text-gray-900">~$300 / ~$390</td><td className="p-4 font-bold text-gray-900">$0</td></tr>
                   <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">Security updates</td><td className="p-4 bg-blue-50/60">Until Oct 2029</td><td className="p-4">While subscribed</td><td className="p-4">None after Oct 13, 2026</td></tr>
                   <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">Copilot AI</td><td className="p-4 bg-blue-50/60">No</td><td className="p-4">Yes</td><td className="p-4">No</td></tr>
                   <tr className="border-t border-gray-100"><td className="p-4 font-semibold text-gray-900">Cloud storage</td><td className="p-4 bg-blue-50/60">—</td><td className="p-4">1 TB per person</td><td className="p-4">—</td></tr>
@@ -585,10 +585,10 @@ export default function Office2021EndOfSupport() {
               <div className="flex-1 text-center sm:text-left">
                 <p className="text-xs font-bold uppercase tracking-wide text-blue-700 mb-1">Supported until 2029</p>
                 <p className="text-2xl font-bold text-gray-900 mb-1">Office 2024 Professional Plus</p>
-                <p className="text-base text-gray-600">One-time purchase · Instant email delivery · Activation help included</p>
+                <p className="text-base text-gray-600">One-time purchase · Delivered by email in minutes · Activation help included</p>
               </div>
               <div className="text-center">
-                <p className="text-3xl font-black text-gray-900 mb-3">$34.99</p>
+                <p className="text-3xl font-black text-gray-900 mb-3">$54.99</p>
                 <Link
                   href="/products/office-2024-professional-plus"
                   className="inline-block px-6 py-3 bg-emerald-600 text-white font-black rounded-xl hover:bg-emerald-700 transition"
@@ -688,20 +688,20 @@ export default function Office2021EndOfSupport() {
           <div className="container mx-auto px-6 text-center max-w-3xl">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Upgrade to Office 2024</h2>
             <p className="text-blue-100 text-lg mb-8">
-              The newest one-time-purchase Office, supported until 2029. Genuine key, instant email delivery.
+              The newest one-time-purchase Office, supported until 2029. Genuine key, email delivery in minutes.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/products/office-2024-professional-plus"
                 className="px-8 py-4 bg-emerald-600 text-white font-black rounded-xl hover:bg-emerald-700 transition"
               >
-                Office 2024 Pro Plus — $34.99
+                Office 2024 Pro Plus — $54.99
               </Link>
               <Link
                 href="/products/office-home-and-business-2024"
                 className="px-8 py-4 bg-white text-blue-700 font-bold rounded-xl hover:bg-blue-50 transition"
               >
-                Home &amp; Business 2024 — $39.99
+                Home &amp; Business 2024 — $49.99
               </Link>
             </div>
           </div>

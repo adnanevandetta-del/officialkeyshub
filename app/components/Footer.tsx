@@ -1,3 +1,4 @@
+import { TRUSTPILOT_PROFILE_URL } from "../lib/reviews";
 import Link from "next/link";
 import PaymentIcons from "./PaymentIcons";
 import Logo from "./Logo";
@@ -143,6 +144,11 @@ export default function Footer() {
                 <Link href="/reviews" className="inline-block py-1.5 text-slate-400 hover:text-sky-500 transition-colors text-sm">
                   Reviews
                 </Link>
+              </li>
+              <li>
+                <a href={TRUSTPILOT_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 text-slate-400 hover:text-sky-500 transition-colors text-sm">
+                  Reviews on Trustpilot
+                </a>
               </li>
               <li>
                 <Link href="/partner-program" className="inline-block py-1.5 text-slate-400 hover:text-sky-500 transition-colors text-sm">

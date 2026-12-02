@@ -418,7 +418,7 @@ export default function ActivationGuidePage() {
               <h2 className="text-3xl font-black mb-4">Need Help with Activation?</h2>
               <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
                 Our support team is available 24/7 to help you with any activation issues. 
-                Contact us by email for instant assistance.
+                Email us, or ask KEYS, our AI assistant, for help.
               </p>
               <a
                 href="mailto:officialkeyshub@gmail.com"

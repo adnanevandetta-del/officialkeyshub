@@ -8,12 +8,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.officialkeyshub.com/what-you-get" },
   title: "What You Get When You Buy | Official Keys Hub",
-  description: "Genuine Windows & Office keys with instant email delivery, step-by-step install guides, 24/7 support, lifetime licenses and a 30-day money-back guarantee.",
-  keywords: "instant delivery, email delivery, installation guide, premium support, lifetime license, genuine product key, activation support, money back guarantee, retail license, OEM key, product key email, 24/7 support, authentic Microsoft key, lifetime validity, installation instructions, activation help",
+  description: "Genuine Windows & Office keys with email delivery in minutes, step-by-step install guides, 24/7 support, lifetime licenses and a 30-day money-back guarantee.",
+  keywords: "email delivery in minutes, email delivery, premium support, lifetime license, genuine product key, activation support, money back guarantee, retail license, OEM key, product key email, 24/7 support, authentic Microsoft key, lifetime validity, installation instructions, activation help",
   openGraph: {
     images: [{ url: "https://www.officialkeyshub.com/og-image.jpg", width: 1200, height: 630, alt: "Official Keys Hub — genuine Microsoft Windows & Office licenses" }],
     title: "What's Included With Every Purchase - Official Keys Hub",
-    description: "Instant email delivery, premium 24/7 support, step-by-step guides, lifetime licenses, and genuine Microsoft keys. See what makes us different.",
+    description: "Delivered by email in minutes, premium 24/7 support, step-by-step guides, lifetime licenses, and genuine Microsoft keys. See what makes us different.",
     url: "https://www.officialkeyshub.com/what-you-get",
     type: "website",
   },
@@ -43,7 +43,7 @@ export default function WhatYouGetPage() {
                 What You Get When You Purchase From Official Keys Hub
               </h1>
               <p className="text-xl text-white/90 mb-8 leading-relaxed">
-                Every purchase includes instant email delivery, premium 24/7 support, step-by-step installation guides, 
+                Every purchase includes email delivery in minutes, premium 24/7 support, step-by-step installation guides, 
                 lifetime license validity, and our money-back guarantee. Here's everything included with your order.
               </p>
               
@@ -56,7 +56,7 @@ export default function WhatYouGetPage() {
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">Windows 11 Pro</h3>
                     <div className="flex items-baseline justify-center gap-2 mb-4">
-                      <span className="text-3xl font-black text-white">$16.99</span>
+                      <span className="text-3xl font-black text-white">$29.99</span>
                       <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$199.99</span></span>
                     </div>
                     <Link href="/#products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
@@ -73,7 +73,7 @@ export default function WhatYouGetPage() {
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">Office 2024 Pro Plus</h3>
                     <div className="flex items-baseline justify-center gap-2 mb-4">
-                      <span className="text-3xl font-black text-white">$34.99</span>
+                      <span className="text-3xl font-black text-white">$54.99</span>
                       <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$439.99</span></span>
                     </div>
                     <Link href="/#products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
@@ -89,7 +89,7 @@ export default function WhatYouGetPage() {
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">Windows + Office Bundle</h3>
                     <div className="flex items-baseline justify-center gap-2 mb-4">
-                      <span className="text-3xl font-black text-white">$44.99</span>
+                      <span className="text-3xl font-black text-white">$74.99</span>
                       <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$639.98</span></span>
                     </div>
                     <Link href="/#products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
@@ -116,13 +116,13 @@ export default function WhatYouGetPage() {
               </div>
 
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {/* Instant Email Delivery */}
+                {/* Email Delivery in Minutes */}
                 <div className="bg-white rounded-2xl p-8 shadow-lg border-2 border-sky-200 hover:border-sky-400 transition-all">
                   <div className="w-16 h-16 bg-gradient-to-br from-sky-500 to-blue-600 rounded-xl flex items-center justify-center mb-6 shadow-lg">
                     <i className="fas fa-envelope-open-text text-white text-2xl"></i>
                   </div>
                   <h3 className="text-2xl font-black text-gray-900 mb-4">
-                    Instant Email Delivery
+                    Email Delivery in Minutes
                   </h3>
                   <p className="text-gray-700 leading-relaxed mb-4">
                     Receive your genuine product key via email within <strong>5-15 minutes</strong> after payment confirmation. 
@@ -310,7 +310,7 @@ export default function WhatYouGetPage() {
                     </p>
                     <div className="bg-sky-50 rounded-lg p-4 border border-sky-200">
                       <p className="text-sm text-gray-700">
-                        <strong>Popular choices:</strong> Windows 11 Pro ($16.99), Office 2024 Pro Plus ($34.99), 
+                        <strong>Popular choices:</strong> Windows 11 Pro ($29.99), Office 2024 Pro Plus ($54.99), 
                         Windows + Office bundles (save up to 40%)
                       </p>
                     </div>
@@ -343,7 +343,7 @@ export default function WhatYouGetPage() {
                     3
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-3">Instant Email Delivery (5-15 Minutes)</h3>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-3">Delivered in Minutes (usually 5–15)</h3>
                     <p className="text-gray-700 leading-relaxed mb-4">
                       After payment confirmation, you'll receive an email containing your <strong>genuine product key, 
                       download links, and installation guide</strong>. Check your spam folder if you don't see it.
@@ -591,7 +591,7 @@ export default function WhatYouGetPage() {
                 Ready to Get Your Genuine Microsoft License?
               </h2>
               <p className="text-xl text-white/90 mb-8">
-                Join 800+ satisfied customers. Instant delivery, premium support, and lifetime licenses guaranteed.
+                Join 800+ satisfied customers. Delivered in minutes, premium support, and lifetime licenses guaranteed.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Link

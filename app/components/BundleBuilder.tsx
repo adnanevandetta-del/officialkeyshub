@@ -86,7 +86,7 @@ export default function BundleBuilder({ onBuyNow, onAdded }: Props) {
       features: [
         ...items.map((p) => `${p.name} — ${p.price}`),
         `Bundle savings: ${money(discount)}`,
-        "Instant Delivery",
+        "Delivered in Minutes",
       ],
       popular: false,
       image: "",
@@ -268,7 +268,7 @@ export default function BundleBuilder({ onBuyNow, onAdded }: Props) {
                   disabled={!qualifies}
                   className="w-full min-h-[48px] py-3 rounded-lg font-bold inline-flex items-center justify-center gap-2 bg-[#005A9E] text-white hover:bg-[#004578] disabled:opacity-40 disabled:cursor-not-allowed transition-all"
                 >
-                  Buy Bundle Now <i className="fab fa-paypal text-2xl"></i>
+                  Buy Bundle Now <i className="fas fa-credit-card text-2xl"></i>
                 </button>
                 <button
                   type="button"

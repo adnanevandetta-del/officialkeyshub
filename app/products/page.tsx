@@ -136,7 +136,7 @@ export default function ProductsIndexPage() {
               </div>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
                 {ordered(catalog[c]).map((p) => {
-                  const spec = p.features.filter((f) => f !== "Instant Delivery").slice(0, 2).join(" · ");
+                  const spec = p.features.filter((f) => f !== "Emailed after payment").slice(0, 2).join(" · ");
                   return (
                     <Link
                       key={p.name}

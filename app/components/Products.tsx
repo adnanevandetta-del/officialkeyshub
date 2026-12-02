@@ -7,6 +7,7 @@ import { getProductImage, getProductBoxImage } from '../lib/productImage';
 import Link from 'next/link';
 import { catalog, slugify } from '../lib/catalog';
 import { paypalPaymentUrl } from '../lib/payment';
+import { payPrice } from '../lib/promo';
 import BundleBuilder from './BundleBuilder';
 import { recordQuickOrder, priceToNumber } from '../lib/account';
 import UsdtPay from './UsdtPay';
@@ -184,7 +185,7 @@ export default function Products() {
             : products[activeCategory]
           ).map((product) => {
             const href = `/products/${slugify(product.name)}`;
-            const spec = product.features.filter((f) => f !== "Instant Delivery").slice(0, 2).join(" · ");
+            const spec = product.features.filter((f) => f !== "Emailed after payment").slice(0, 2).join(" · ");
             return (
               <div
                 key={product.name}
@@ -319,11 +320,11 @@ export default function Products() {
               {/* Price */}
               <div>
                 <div className="flex items-baseline gap-3">
-                  <span className="text-4xl font-black text-white">{selectedProduct.price}</span>
+                  <span className="text-4xl font-black text-white">{payPrice(selectedProduct.price)}</span>
                   {selectedProduct.originalPrice && <span className="text-lg text-slate-500" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{selectedProduct.originalPrice}</span></span>}
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
-                  <span className="flex items-center gap-1.5"><i className="fas fa-bolt text-sky-400"></i> Instant delivery</span>
+                  <span className="flex items-center gap-1.5"><i className="fas fa-bolt text-sky-400"></i> Delivered in minutes</span>
                   <span className="flex items-center gap-1.5"><i className="fas fa-shield-halved text-sky-400"></i> Genuine license</span>
                   <span className="flex items-center gap-1.5"><i className="fas fa-rotate-left text-sky-400"></i> Money-back guarantee</span>
                 </div>
@@ -333,7 +334,7 @@ export default function Products() {
               {selectedProduct.name.startsWith('Custom Bundle') && (
                 <ul className="space-y-1.5 rounded-xl bg-white/[0.04] border border-white/10 p-3">
                   {selectedProduct.features
-                    .filter((f) => f !== 'Instant Delivery')
+                    .filter((f) => f !== 'Delivered in Minutes')
                     .map((f, idx) => (
                       <li key={idx} className="flex items-start gap-2 text-sm text-white">
                         <i className="fas fa-check text-sky-500 mt-1 text-xs flex-shrink-0"></i>
@@ -349,28 +350,28 @@ export default function Products() {
                 <div className="grid grid-cols-1 gap-2.5">
                   {/* PayPal */}
                   <a
-                    href={paypalPaymentUrl(selectedProduct.name, selectedProduct.price)}
-                    onClick={() => recordQuickOrder(selectedProduct.name, selectedProduct.price, 'paypal')}
+                    href={paypalPaymentUrl(selectedProduct.name, payPrice(selectedProduct.price))}
+                    onClick={() => recordQuickOrder(selectedProduct.name, payPrice(selectedProduct.price), 'paypal')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-3 min-h-[56px] px-4 py-3 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 transition-all shadow-lg"
                   >
-                    <i className="fab fa-paypal text-2xl"></i>
-                    Pay {selectedProduct.price} with PayPal
+                    <i className="fas fa-credit-card text-2xl"></i>
+                    Pay {payPrice(selectedProduct.price)} by card or PayPal
                   </a>
 
                   {/* USDT — send directly to the store wallet, then email proof */}
                   {usdtOrderId ? (
                     <UsdtPay
                       orderId={usdtOrderId}
-                      amount={priceToNumber(selectedProduct.price)}
+                      amount={priceToNumber(payPrice(selectedProduct.price))}
                       itemName={selectedProduct.name}
                     />
                   ) : (
                     <button
                       type="button"
                       onClick={() =>
-                        setUsdtOrderId(recordQuickOrder(selectedProduct.name, selectedProduct.price, 'usdt').id)
+                        setUsdtOrderId(recordQuickOrder(selectedProduct.name, payPrice(selectedProduct.price), 'usdt').id)
                       }
                       className="flex items-center justify-between min-h-[56px] px-4 py-3 bg-white/[0.04] border border-green-400/40 rounded-xl hover:bg-green-500/10 transition-all group text-left w-full"
                     >

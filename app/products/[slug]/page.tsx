@@ -32,7 +32,7 @@ function vendorOf(p: FlatProduct): string {
 
 // Page title kept under ~60 characters so Google shows it in full.
 function pageTitle(p: FlatProduct): string {
-  const full = `${p.name} — Genuine Key, Instant Delivery`;
+  const full = `${p.name} — Genuine Key, Delivered in Minutes`;
   return full.length <= 60 ? full : `${p.name} — Genuine Key`;
 }
 
@@ -90,7 +90,7 @@ function specsFor(p: FlatProduct): { label: string; value: string }[] {
     { label: "License type", value: licenseType },
     { label: "Activation", value: activation },
     { label: "Coverage", value: deviceFeat ?? "1 device" },
-    { label: "Delivery", value: "Instant email delivery" },
+    { label: "Delivery", value: "Delivered by email in minutes" },
     { label: "Price", value: p.price },
   ];
   const pct = savingsPct(p);
@@ -113,16 +113,16 @@ function keywordsFor(p: FlatProduct): string {
     `${cat} key`,
     `${cat} license`,
     "genuine microsoft key",
-    "instant delivery software key",
+    "fast delivery software key",
     "cheap microsoft license",
   ].join(", ");
 }
 
 function metaDescription(p: FlatProduct): string {
   // Kept under ~160 characters so the whole snippet shows in search results.
-  const long = `Buy ${p.name} for ${p.price} — a genuine ${vendorOf(p)} license. Instant email delivery, easy activation and a 30-day money-back guarantee.`;
+  const long = `Buy ${p.name} for ${p.price} — a genuine ${vendorOf(p)} license. Delivered by email in minutes, easy activation and a 30-day money-back guarantee.`;
   if (long.length <= 160) return long;
-  return `Buy ${p.name} for ${p.price} — genuine ${vendorOf(p)} license, instant email delivery and a 30-day money-back guarantee.`;
+  return `Buy ${p.name} for ${p.price} — genuine ${vendorOf(p)} license, email delivery in minutes and a 30-day money-back guarantee.`;
 }
 
 function faqsFor(p: FlatProduct) {
@@ -133,7 +133,7 @@ function faqsFor(p: FlatProduct) {
     },
     {
       q: `How is my ${p.name} key delivered?`,
-      a: `Instantly. After payment your product key is emailed to you — usually within a few minutes — along with clear step-by-step activation instructions.`,
+      a: `By email, within minutes. After payment your product key is emailed to you — usually within a few minutes — along with clear step-by-step activation instructions.`,
     },
     {
       q: `How do I activate ${p.name}?`,
@@ -173,7 +173,7 @@ export async function generateMetadata({
     alternates: { canonical: url },
     openGraph: {
       title: `${p.name} — Genuine ${vendorOf(p)} Key | Official Keys Hub`,
-      description: `${p.name} for ${p.price}. Instant delivery, genuine license, 30-day money-back guarantee.`,
+      description: `${p.name} for ${p.price}. Delivered in minutes, genuine license, 30-day money-back guarantee.`,
       url,
       type: "website",
       images: [{ url: `${SITE}/og/${p.slug}.jpg`, width: 1200, height: 630, alt: `${p.name} — Official Keys Hub` }],
@@ -181,7 +181,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: `${p.name} — Genuine ${vendorOf(p)} Key | Official Keys Hub`,
-      description: `${p.name} for ${p.price}. Instant delivery, genuine license, 30-day money-back guarantee.`,
+      description: `${p.name} for ${p.price}. Delivered in minutes, genuine license, 30-day money-back guarantee.`,
       images: [`${SITE}/og/${p.slug}.jpg`],
     },
   };
@@ -371,7 +371,7 @@ export default async function ProductPage({
                 <h3 className="text-gray-900 font-bold mb-4">Why buy from us</h3>
                 <ul className="space-y-3 text-sm text-gray-600">
                   <li className="flex items-start gap-2"><i className="fas fa-certificate text-blue-600 mt-0.5"></i> Genuine license, activates with {vendorOf(p)}</li>
-                  <li className="flex items-start gap-2"><i className="fas fa-bolt text-blue-600 mt-0.5"></i> Instant email delivery</li>
+                  <li className="flex items-start gap-2"><i className="fas fa-bolt text-blue-600 mt-0.5"></i> Delivered by email in minutes</li>
                   <li className="flex items-start gap-2"><i className="fas fa-scale-balanced text-blue-600 mt-0.5"></i> Activates on Microsoft&apos;s servers</li>
                   <li className="flex items-start gap-2"><i className="fas fa-rotate-left text-blue-600 mt-0.5"></i> 30-day money-back guarantee</li>
                   <li className="flex items-start gap-2"><i className="fas fa-headset text-blue-600 mt-0.5"></i> 24/7 email support</li>

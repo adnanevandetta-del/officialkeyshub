@@ -28,7 +28,7 @@ export default function TrustBadges() {
         <div className="text-center mt-6">
           <p className="text-gray-700 font-semibold text-base md:text-lg">
             <i className="fas fa-shield-alt text-sky-600 mr-2"></i>
-            Secure Payment Methods • Instant Delivery • 24/7 Support
+            Secure Payment Methods • Delivered in Minutes • 24/7 Support
           </p>
         </div>
       </div>

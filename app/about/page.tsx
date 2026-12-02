@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     images: [{ url: "https://www.officialkeyshub.com/og-image.jpg", width: 1200, height: 630, alt: "Official Keys Hub — genuine Microsoft Windows & Office licenses" }],
     title: "About Official Keys Hub",
     description:
-      "Independent reseller of genuine Microsoft licenses. Sold legally, delivered instantly, backed by a 30-day money-back guarantee.",
+      "Independent reseller of genuine Microsoft licenses. Sold legally, delivered in minutes, backed by a 30-day money-back guarantee.",
     url: "https://www.officialkeyshub.com/about",
     type: "website",
   },
@@ -117,7 +117,7 @@ export default function AboutPage() {
               <div className="relative w-full overflow-hidden rounded-2xl shadow-xl border border-blue-100 mb-12 bg-slate-900">
                 <Image
                   src="/og-image.jpg"
-                  alt="Official Keys Hub — genuine Windows and Office license boxes with instant delivery, activation support and a 30-day money-back guarantee"
+                  alt="Official Keys Hub — genuine Windows and Office license boxes with delivery in minutes, activation support and a 30-day money-back guarantee"
                   width={1200}
                   height={630}
                   unoptimized
@@ -373,7 +373,7 @@ export default function AboutPage() {
                   <div className="w-20 h-20 bg-sky-100 rounded-full flex items-center justify-center mx-auto mb-4">
                     <i className="fas fa-bolt text-sky-700 text-3xl"></i>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">Instant Delivery</h3>
+                  <h3 className="text-xl font-bold text-gray-900 mb-3">Delivered in Minutes</h3>
                   <p className="text-gray-600 leading-relaxed">
                     Automated delivery system sends your product key within 5 minutes of purchase confirmation. No waiting, no delays.
                   </p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { TRUSTPILOT_REVIEW_URL } from "../lib/reviews";
 import Link from "next/link";
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
@@ -119,12 +120,14 @@ export default function ThankYouContent() {
             takes a minute and helps other buyers decide.
           </p>
         </div>
-        <Link
-          href="/reviews"
-          className="flex-shrink-0 text-center px-5 py-3 rounded-xl font-bold text-white bg-sky-700 hover:bg-sky-800 transition-colors"
+        <a
+          href={TRUSTPILOT_REVIEW_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-shrink-0 text-center px-5 py-3 rounded-xl font-bold text-white bg-[#00b67a] hover:brightness-95 transition"
         >
-          Leave a review
-        </Link>
+          <i className="fas fa-star mr-2"></i>Review us on Trustpilot
+        </a>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">

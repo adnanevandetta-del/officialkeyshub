@@ -30,7 +30,7 @@ export default function PaymentMethodsPage() {
         "Choose PayPal as your payment method",
         "Log in to your PayPal account",
         "Review and confirm the payment",
-        "Receive your product key instantly via email"
+        "Receive your product key by email within minutes"
       ]
     },
     {

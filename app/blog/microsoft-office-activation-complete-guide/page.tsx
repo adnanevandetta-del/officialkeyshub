@@ -146,7 +146,7 @@ export default function MicrosoftOfficeActivationGuide() {
                   <h3 className="text-xl font-bold text-white mb-2">Office 2024</h3>
                   <p className="text-white/90 text-sm mb-3">Latest version with 5-year support</p>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-black text-white">$34.99</span>
+                    <span className="text-3xl font-black text-white">$54.99</span>
                     <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$439.99</span></span>
                   </div>
                 </div>
@@ -168,7 +168,7 @@ export default function MicrosoftOfficeActivationGuide() {
                   <h3 className="text-xl font-bold text-white mb-2">Office 2021</h3>
                   <p className="text-white/90 text-sm mb-3">Best value with proven stability</p>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-black text-white">$24.99</span>
+                    <span className="text-3xl font-black text-white">$39.99</span>
                     <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$439.99</span></span>
                   </div>
                 </div>
@@ -187,7 +187,7 @@ export default function MicrosoftOfficeActivationGuide() {
                   <h3 className="text-xl font-bold text-white mb-2">Office 2019</h3>
                   <p className="text-white/90 text-sm mb-3">Reliable and budget-friendly</p>
                   <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-black text-white">$19.99</span>
+                    <span className="text-3xl font-black text-white">$29.99</span>
                     <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$439.99</span></span>
                   </div>
                 </div>
@@ -199,7 +199,7 @@ export default function MicrosoftOfficeActivationGuide() {
                 </p>
                 <p className="text-white/90 text-lg">
                   <i className="fas fa-infinity mr-2"></i>
-                  Lifetime License • Instant Email Delivery • No Subscription
+                  Lifetime License • Email Delivery in Minutes • No Subscription
                 </p>
               </div>
             </div>
@@ -219,7 +219,7 @@ export default function MicrosoftOfficeActivationGuide() {
                   Change Product Key. Takes 2 minutes. Works for Office 2024, 2021, 2019, and 2016.
                 </p>
                 <p className="text-blue-900 font-bold">
-                  <strong>Best option:</strong> Buy a one-time Office 2024 license ($34.99) instead of Office 365 subscription ($99/year). 
+                  <strong>Best option:</strong> Buy a one-time Office 2024 license ($54.99) instead of Office 365 subscription ($99/year). 
                   Same apps, no recurring payments, yours forever.
                 </p>
               </div>
@@ -384,7 +384,7 @@ export default function MicrosoftOfficeActivationGuide() {
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
                     <p className="text-white font-bold">Office 2021 Pro Plus</p>
-                    <p className="text-white/90 text-sm">Most popular • $24.99</p>
+                    <p className="text-white/90 text-sm">Most popular • $39.99</p>
                   </div>
                 </div>
                 <div className="relative h-48 rounded-xl overflow-hidden border-2 border-gray-200 shadow-lg">
@@ -397,7 +397,7 @@ export default function MicrosoftOfficeActivationGuide() {
                   />
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4">
                     <p className="text-white font-bold">Office 2019 Pro Plus</p>
-                    <p className="text-white/90 text-sm">Budget choice • $19.99</p>
+                    <p className="text-white/90 text-sm">Budget choice • $29.99</p>
                   </div>
                 </div>
               </div>
@@ -653,9 +653,9 @@ export default function MicrosoftOfficeActivationGuide() {
                     💰 <strong>Price Comparison:</strong>
                   </p>
                   <ul className="text-gray-700 mt-2 space-y-1">
-                    <li>• <strong>Office 2024 Pro Plus (Retail):</strong> $34.99</li>
-                    <li>• <strong>Office 2021 Pro Plus (Retail):</strong> $24.99</li>
-                    <li>• <strong>Office 2019 Pro Plus (Retail):</strong> $19.99</li>
+                    <li>• <strong>Office 2024 Pro Plus (Retail):</strong> $54.99</li>
+                    <li>• <strong>Office 2021 Pro Plus (Retail):</strong> $39.99</li>
+                    <li>• <strong>Office 2019 Pro Plus (Retail):</strong> $29.99</li>
                   </ul>
                 </div>
               </div>
@@ -769,14 +769,14 @@ export default function MicrosoftOfficeActivationGuide() {
                   <thead>
                     <tr className="bg-gradient-to-r from-gray-800 to-gray-900 text-white">
                       <th className="p-4 text-left font-bold">Feature</th>
-                      <th className="p-4 text-center font-bold bg-green-600">Office 2024/2021 ($24.99-$34.99)</th>
+                      <th className="p-4 text-center font-bold bg-green-600">Office 2024/2021 ($39.99-$54.99)</th>
                       <th className="p-4 text-center font-bold">Office 365 ($99/year)</th>
                     </tr>
                   </thead>
                   <tbody>
                     {[
-                      { feature: "💵 Upfront Cost", oneTime: "$24.99-$34.99 (one-time)", sub: "$99/year (recurring)", winner: "oneTime" },
-                      { feature: "💰 5-Year Cost", oneTime: "$24.99-$34.99 total", sub: "$495 over 5 years", winner: "oneTime" },
+                      { feature: "💵 Upfront Cost", oneTime: "$39.99-$54.99 (one-time)", sub: "$99/year (recurring)", winner: "oneTime" },
+                      { feature: "💰 5-Year Cost", oneTime: "$39.99-$54.99 total", sub: "$495 over 5 years", winner: "oneTime" },
                       { feature: "📱 Apps Included", oneTime: "Word, Excel, PowerPoint, Outlook, Access", sub: "Same apps + Teams", winner: "tie" },
                       { feature: "☁️ OneDrive Storage", oneTime: "5GB free (with Microsoft account)", sub: "1TB included", winner: "sub" },
                       { feature: "🔄 Updates", oneTime: "Security updates only", sub: "Feature updates monthly", winner: "sub" },
@@ -814,7 +814,7 @@ export default function MicrosoftOfficeActivationGuide() {
                 </h3>
                 <div className="space-y-4">
                   <p className="text-gray-700 text-lg leading-relaxed">
-                    <strong>Office 2024 Pro Plus:</strong> $34.99 one-time = <strong>$34.99 forever</strong>
+                    <strong>Office 2024 Pro Plus:</strong> $54.99 one-time = <strong>$54.99 forever</strong>
                   </p>
                   <p className="text-gray-700 text-lg leading-relaxed">
                     <strong>Office 365:</strong> $99/year × 5 years = <strong>$495 total</strong>
@@ -849,7 +849,7 @@ export default function MicrosoftOfficeActivationGuide() {
                   <li>• Need the absolute latest features immediately</li>
                 </ul>
                 <p className="text-gray-300 text-lg leading-relaxed">
-                  For everyone else? <strong className="text-yellow-300">Office 2024 or 2021 at $24.99-$34.99 is the no-brainer choice.</strong>
+                  For everyone else? <strong className="text-yellow-300">Office 2024 or 2021 at $39.99-$54.99 is the no-brainer choice.</strong>
                 </p>
               </div>
 
@@ -917,7 +917,7 @@ export default function MicrosoftOfficeActivationGuide() {
                 <div className="mt-6 p-4 bg-white rounded-lg">
                   <p className="text-gray-800 font-semibold">
                     ⏱️ <strong>Total time:</strong> 2-3 minutes | 
-                    💰 <strong>Cost:</strong> $24.99-$34.99 one-time | 
+                    💰 <strong>Cost:</strong> $39.99-$54.99 one-time | 
                     ✅ <strong>Success rate:</strong> 99.8%
                   </p>
                 </div>
@@ -939,17 +939,17 @@ export default function MicrosoftOfficeActivationGuide() {
               <div className="inline-block mb-6">
                 <span className="bg-yellow-400 text-gray-900 px-6 py-2 rounded-full text-sm font-bold uppercase tracking-wide animate-pulse">
                   <i className="fas fa-fire mr-2"></i>
-                  Limited Time — Instant Delivery
+                  Limited Time — Delivered in Minutes
                 </span>
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6">
                 Get Office 2024 — No Subscription Needed
               </h2>
               <p className="text-xl md:text-2xl text-white/90 mb-4 leading-relaxed">
-                Office 2024 Professional Plus — <strong className="text-yellow-300">Only $34.99</strong>
+                Office 2024 Professional Plus — <strong className="text-yellow-300">Only $54.99</strong>
               </p>
               <p className="text-lg text-white/80 mb-8">
-                Word • Excel • PowerPoint • Outlook • Access • Lifetime License • Instant Email
+                Word • Excel • PowerPoint • Outlook • Access • Lifetime License • Emailed in Minutes
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
@@ -960,7 +960,7 @@ export default function MicrosoftOfficeActivationGuide() {
                   <i className="fas fa-file-word mr-3 text-2xl"></i>
                   <div className="text-left">
                     <div className="text-sm font-normal text-gray-700">Get Office 2024</div>
-                    <div className="text-xl font-bold">$34.99 — Buy Now</div>
+                    <div className="text-xl font-bold">$54.99 — Buy Now</div>
                   </div>
                 </a>
                 <a

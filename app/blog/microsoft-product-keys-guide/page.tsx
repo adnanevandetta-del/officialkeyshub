@@ -34,7 +34,7 @@ const faqs = [
   },
   {
     q: "How much does a Microsoft product key cost?",
-    a: "Microsoft's own list price for a Windows 11 Pro license is $199.99 and Windows 11 Home is $139. Discounted genuine keys from resellers cost far less — at Official Keys Hub, Windows 11 Pro is $16.99 and Office 2021 Professional Plus is $24.99.",
+    a: "Microsoft's own list price for a Windows 11 Pro license is $199.99 and Windows 11 Home is $139. Discounted genuine keys from resellers cost far less — at Official Keys Hub, Windows 11 Pro is $29.99 and Office 2021 Professional Plus is $39.99.",
   },
   {
     q: "Is there a lifetime Microsoft Office license?",
@@ -60,20 +60,20 @@ const faqs = [
 
 // Product-by-product overview. Prices mirror the live catalog.
 const products: { family: string; name: string; href: string; price: string; bestFor: string }[] = [
-  { family: "Windows", name: "Windows 11 Pro", href: "/products/windows-11-pro", price: "$16.99", bestFor: "Most PCs — BitLocker, Remote Desktop, Hyper-V" },
-  { family: "Windows", name: "Windows 11 Home", href: "/products/windows-11-home", price: "$12.99", bestFor: "Home users who don't need Pro features" },
-  { family: "Windows", name: "Windows 11 Pro for Workstations", href: "/products/windows-11-pro-for-workstations", price: "$24.99", bestFor: "High-end workstations, ReFS, server-grade hardware" },
-  { family: "Office", name: "Office 2024 Professional Plus", href: "/products/office-2024-professional-plus", price: "$34.99", bestFor: "Newest Office — supported until 2029" },
-  { family: "Office", name: "Office Home & Business 2024", href: "/products/office-home-and-business-2024", price: "$39.99", bestFor: "Small business — includes Outlook" },
-  { family: "Office", name: "Office Home 2024", href: "/products/office-home-2024", price: "$29.99", bestFor: "Home & students — Word, Excel, PowerPoint" },
-  { family: "Office", name: "Office 2021 Professional Plus", href: "/products/office-2021-professional-plus", price: "$24.99", bestFor: "Lowest-cost full suite (updates end Oct 2026)" },
-  { family: "Office", name: "Microsoft 365 Business Standard (1 Year)", href: "/products/microsoft-365-business-standard-1-year", price: "$39.99", bestFor: "Always-updated apps + cloud services" },
-  { family: "Server", name: "Windows Server 2025 Standard", href: "/products/windows-server-2025-standard", price: "$44.99", bestFor: "Newest Windows Server — physical or light virtualization" },
-  { family: "Server", name: "Windows Server 2025 Datacenter", href: "/products/windows-server-2025-datacenter", price: "$69.99", bestFor: "Heavily virtualized datacenters" },
-  { family: "Visio", name: "Visio Professional 2024", href: "/products/visio-professional-2024", price: "$34.99", bestFor: "Flowcharts, network and org diagrams" },
-  { family: "Project", name: "Project Professional 2024", href: "/products/project-professional-2024", price: "$34.99", bestFor: "Schedules, Gantt charts, resources" },
+  { family: "Windows", name: "Windows 11 Pro", href: "/products/windows-11-pro", price: "$29.99", bestFor: "Most PCs — BitLocker, Remote Desktop, Hyper-V" },
+  { family: "Windows", name: "Windows 11 Home", href: "/products/windows-11-home", price: "$24.99", bestFor: "Home users who don't need Pro features" },
+  { family: "Windows", name: "Windows 11 Pro for Workstations", href: "/products/windows-11-pro-for-workstations", price: "$39.99", bestFor: "High-end workstations, ReFS, server-grade hardware" },
+  { family: "Office", name: "Office 2024 Professional Plus", href: "/products/office-2024-professional-plus", price: "$54.99", bestFor: "Newest Office — supported until 2029" },
+  { family: "Office", name: "Office Home & Business 2024", href: "/products/office-home-and-business-2024", price: "$49.99", bestFor: "Small business — includes Outlook" },
+  { family: "Office", name: "Office Home 2024", href: "/products/office-home-2024", price: "$39.99", bestFor: "Home & students — Word, Excel, PowerPoint" },
+  { family: "Office", name: "Office 2021 Professional Plus", href: "/products/office-2021-professional-plus", price: "$39.99", bestFor: "Lowest-cost full suite (updates end Oct 2026)" },
+  { family: "Office", name: "Microsoft 365 Business Standard (1 Year)", href: "/products/microsoft-365-business-standard-1-year", price: "$49.99", bestFor: "Always-updated apps + cloud services" },
+  { family: "Server", name: "Windows Server 2025 Standard", href: "/products/windows-server-2025-standard", price: "$89.99", bestFor: "Newest Windows Server — physical or light virtualization" },
+  { family: "Server", name: "Windows Server 2025 Datacenter", href: "/products/windows-server-2025-datacenter", price: "$149.99", bestFor: "Heavily virtualized datacenters" },
+  { family: "Visio", name: "Visio Professional 2024", href: "/products/visio-professional-2024", price: "$59.99", bestFor: "Flowcharts, network and org diagrams" },
+  { family: "Project", name: "Project Professional 2024", href: "/products/project-professional-2024", price: "$59.99", bestFor: "Schedules, Gantt charts, resources" },
   { family: "SQL Server", name: "SQL Server 2025 Standard", href: "/products/sql-server-2025-standard", price: "$189.00", bestFor: "Newest SQL Server with vector search" },
-  { family: "Developer", name: "Visual Studio 2022 Professional", href: "/products/visual-studio-2022-professional", price: "$29.99", bestFor: "Professional .NET and C++ development" },
+  { family: "Developer", name: "Visual Studio 2022 Professional", href: "/products/visual-studio-2022-professional", price: "$49.99", bestFor: "Professional .NET and C++ development" },
 ];
 
 export default function MicrosoftProductKeysGuide() {
@@ -188,7 +188,7 @@ export default function MicrosoftProductKeysGuide() {
               </p>
               <p className="mb-5">
                 The key is not the software. You download Windows or Office from Microsoft, then enter the key to
-                activate it. That&apos;s why a genuine license can be delivered instantly by email.
+                activate it. That&apos;s why a genuine license can be emailed to you within minutes.
               </p>
 
               <h2 id="key-types" className="text-3xl font-bold mt-12 mb-6 text-gray-900">Retail, OEM, Volume and Digital Licenses</h2>
@@ -315,8 +315,8 @@ export default function MicrosoftProductKeysGuide() {
                 </div>
                 <div className="bg-sky-50 border border-sky-200 rounded-xl p-5">
                   <p className="text-sm text-sky-700 mb-1">Official Keys Hub</p>
-                  <p className="font-bold text-gray-900">Windows 11 Pro — $16.99</p>
-                  <p className="font-bold text-gray-900">Windows 11 Home — $12.99</p>
+                  <p className="font-bold text-gray-900">Windows 11 Pro — $29.99</p>
+                  <p className="font-bold text-gray-900">Windows 11 Home — $24.99</p>
                 </div>
               </div>
               <p className="mb-5">
@@ -425,14 +425,14 @@ export default function MicrosoftProductKeysGuide() {
           <div className="container mx-auto px-6 text-center max-w-3xl">
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Get a Genuine Microsoft Product Key</h2>
             <p className="text-blue-100 text-lg mb-8">
-              Instant email delivery, step-by-step activation help and a replacement guarantee.
+              Delivered by email in minutes, step-by-step activation help and a replacement guarantee.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/products/windows-11-pro"
                 className="px-8 py-4 text-white font-black rounded-lg transition bg-emerald-600 hover:bg-emerald-700"
               >
-                Buy Windows 11 Pro — $16.99
+                Buy Windows 11 Pro — $29.99
               </Link>
               <Link
                 href="/products"

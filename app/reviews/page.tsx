@@ -1,5 +1,6 @@
 "use client";
 
+import { TRUSTPILOT_PROFILE_URL, TRUSTPILOT_REVIEW_URL } from "../lib/reviews";
 import { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -168,13 +169,31 @@ export default function ReviewsPage() {
             </div>
           )}
 
+          {/* Trustpilot: independent, public reviews */}
+          <div className="max-w-2xl mx-auto mb-8 rounded-2xl border border-[#00b67a]/40 bg-[#00b67a]/10 p-8 text-center">
+            <p className="text-sm font-bold uppercase tracking-wider text-[#00b67a]">Independent reviews</p>
+            <h2 className="mt-2 text-2xl md:text-3xl font-black text-white">Review us on Trustpilot</h2>
+            <p className="mt-2 text-slate-300 text-sm">
+              Trustpilot reviews are public and we can&apos;t edit or remove them, so other buyers can trust what they read.
+              Good or bad, every honest review helps.
+            </p>
+            <div className="mt-5 flex flex-col sm:flex-row gap-3 justify-center">
+              <a href={TRUSTPILOT_REVIEW_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-white bg-[#00b67a] hover:brightness-95 transition">
+                <i className="fas fa-star"></i> Write a review on Trustpilot
+              </a>
+              <a href={TRUSTPILOT_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-white border border-white/20 hover:bg-white/10 transition">
+                Read our Trustpilot reviews
+              </a>
+            </div>
+          </div>
+
           {/* Leave a review */}
           <div className="max-w-2xl mx-auto glass-strong rounded-2xl p-8">
             <h2 className="text-2xl md:text-3xl font-black text-white mb-2 text-center">
-              Leave a <span className="gradient-text">Review</span>
+              Or send it to <span className="gradient-text">us</span>
             </h2>
             <p className="text-slate-400 text-center mb-6 text-sm">
-              Share your experience. It only takes a minute, and it helps other customers decide.
+              Prefer not to use Trustpilot? Send your review by email and we&apos;ll publish it here after checking your order.
             </p>
 
             <label className="block text-slate-300 text-sm font-semibold mb-1">Your name</label>

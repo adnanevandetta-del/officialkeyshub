@@ -111,7 +111,7 @@ export default function Windows1124H2EndSupport() {
                   Upgrade to the Latest Windows 11
                 </h2>
                 <p className="text-xl text-white/90">
-                  Genuine Windows 11 licenses from $12.99 • Instant delivery • Lifetime support
+                  Genuine Windows 11 licenses from $24.99 • Delivered in minutes • Lifetime support
                 </p>
               </div>
 
@@ -133,7 +133,7 @@ export default function Windows1124H2EndSupport() {
                   <h3 className="text-2xl font-black text-white mb-2">Windows 11 Pro</h3>
                   <p className="text-white/90 text-sm mb-4">Full features, BitLocker, Remote Desktop</p>
                   <div className="flex items-baseline gap-2 mb-4">
-                    <span className="text-4xl font-black text-white">$16.99</span>
+                    <span className="text-4xl font-black text-white">$29.99</span>
                     <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$199.99</span></span>
                   </div>
                   <Link
@@ -158,7 +158,7 @@ export default function Windows1124H2EndSupport() {
                   <h3 className="text-2xl font-black text-white mb-2">Windows 11 Home</h3>
                   <p className="text-white/90 text-sm mb-4">Perfect for personal use & gaming</p>
                   <div className="flex items-baseline gap-2 mb-4">
-                    <span className="text-4xl font-black text-white">$12.99</span>
+                    <span className="text-4xl font-black text-white">$39.99</span>
                     <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$139.99</span></span>
                   </div>
                   <Link
@@ -183,7 +183,7 @@ export default function Windows1124H2EndSupport() {
                   <h3 className="text-2xl font-black text-white mb-2">Windows 11 Enterprise</h3>
                   <p className="text-white/90 text-sm mb-4">Advanced security & management</p>
                   <div className="flex items-baseline gap-2 mb-4">
-                    <span className="text-4xl font-black text-white">$24.99</span>
+                    <span className="text-4xl font-black text-white">$39.99</span>
                     <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$309.00</span></span>
                   </div>
                   <Link
@@ -457,7 +457,7 @@ export default function Windows1124H2EndSupport() {
                         </p>
                         <div className="flex flex-wrap items-center gap-4">
                           <div className="flex items-baseline gap-2">
-                            <span className="text-3xl font-black text-sky-700">$16.99</span>
+                            <span className="text-3xl font-black text-sky-700">$29.99</span>
                             <span className="text-gray-500" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$199.99</span></span>
                             <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded">SAVE 92%</span>
                           </div>
@@ -682,8 +682,7 @@ export default function Windows1124H2EndSupport() {
                       Where can I buy a genuine Windows 11 key?
                     </summary>
                     <div className="mt-4 pl-8 text-gray-700 leading-relaxed">
-                      Official Keys Hub offers genuine Windows 11 Home ($12.99) and Pro ($16.99) licenses with instant 
-                      delivery, lifetime support, and a money-back guarantee. All keys are tested and verified to work with 
+                      Official Keys Hub offers genuine Windows 11 Home ($24.99) and Pro ($29.99) licenses with delivery in minutes, lifetime support, and a money-back guarantee. All keys are tested and verified to work with 
                       the latest Windows 11 versions including 25H2.
                     </div>
                   </details>
@@ -698,7 +697,7 @@ export default function Windows1124H2EndSupport() {
                       Ready to Upgrade Windows 11?
                     </h2>
                     <p className="text-xl text-white/90 mb-8">
-                      Get genuine Windows 11 licenses at unbeatable prices. Instant delivery, lifetime support, 
+                      Get genuine Windows 11 licenses at unbeatable prices. Delivered in minutes, lifetime support, 
                       and verified to work with Windows 11 25H2 and beyond.
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">

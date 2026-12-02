@@ -200,9 +200,9 @@ export function addOrder(input: {
       orderId: order.id,
     });
   }
-  // Every checkout path (Buy Now, cart, USDT) goes through here, so this
-  // is the one place GA4 learns that someone started paying, and with which method.
-  trackEvent("begin_checkout", {
+  // Every pay click (Buy Now, cart checkout, USDT) goes through here: the
+  // "add_payment_info" step of the GA4 funnel, with the method they chose.
+  trackEvent("add_payment_info", {
     currency: "USD",
     value: input.total,
     payment_type: input.method,
@@ -213,6 +213,12 @@ export function addOrder(input: {
 
 // Used by the single-product "Buy Now" buttons.
 export function recordQuickOrder(name: string, price: string, method: PaymentMethod): Order {
+  // Quick buys skip the checkout page, so they start checkout here.
+  trackEvent("begin_checkout", {
+    currency: "USD",
+    value: priceToNumber(price),
+    items: [{ item_name: name, price: priceToNumber(price), quantity: 1 }],
+  });
   return addOrder({ items: [{ name, price, quantity: 1 }], total: priceToNumber(price), method });
 }
 

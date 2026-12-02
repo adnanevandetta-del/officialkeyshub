@@ -41,7 +41,7 @@ export default function MobileBuyBar({ name, price: listPrice }: { name: string;
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-gray-900">{name}</p>
           <p className="text-xs text-gray-500">
-            <span className="font-black text-gray-900 text-base">{price}</span> · emailed in minutes
+            <span className="font-black text-gray-900 text-base">{price}</span> · card or PayPal
           </p>
         </div>
         <a
@@ -52,7 +52,7 @@ export default function MobileBuyBar({ name, price: listPrice }: { name: string;
           tabIndex={show ? 0 : -1}
           className="shrink-0 rounded-lg bg-blue-700 px-5 py-3 font-black text-white shadow-md hover:bg-blue-800 inline-flex items-center gap-2"
         >
-          <i className="fab fa-paypal"></i> Buy Now
+          <i className="fas fa-credit-card"></i> Buy Now
         </a>
       </div>
     </div>

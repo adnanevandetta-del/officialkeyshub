@@ -125,7 +125,7 @@ export default function PartnerProgramPage() {
             ))}
           </div>
           <p className="text-sm text-gray-500 text-center mt-6">
-            Example: refer 20 orders of Windows 11 Pro ($16.99) in a month on the Pro tier and you earn about $51.
+            Example: refer 20 orders of Windows 11 Pro ($29.99) in a month on the Pro tier and you earn about $51.
           </p>
         </div>
       </section>

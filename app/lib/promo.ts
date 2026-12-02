@@ -114,3 +114,9 @@ export function bfPrice(price: string): string {
   if (!isFinite(n)) return price;
   return `$${(Math.round(n * (100 - BF_PERCENT)) / 100).toFixed(2)}`;
 }
+
+// The price a quick "Buy Now" charges (PayPal or USDT, where no code can be
+// typed in): the sale price while the Black Friday sale runs.
+export function payPrice(price: string): string {
+  return blackFridayActive() ? bfPrice(price) : price;
+}

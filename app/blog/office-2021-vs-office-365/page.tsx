@@ -54,7 +54,7 @@ export default function Office2021Vs365Page() {
             <div className="bg-green-50 border-l-4 border-green-500 p-6 my-8">
               <p className="font-bold text-green-900 mb-2">🎯 Quick Answer:</p>
               <p className="text-green-800">
-                <strong>A one-time Office license is still the better value for most single users — but buy Office 2024, not Office 2021.</strong> Office 2021 stopped receiving security updates on October 13, 2026, while Office 2024 is supported until October 2029. Pay once ($34.99 for Office 2024 Pro Plus at Official Keys Hub) instead of $99.99/year for Microsoft 365 Personal — a saving of over $450 across 5 years. Microsoft 365 still wins if you need 1TB of OneDrive, Copilot or Office on several devices.
+                <strong>A one-time Office license is still the better value for most single users — but buy Office 2024, not Office 2021.</strong> Office 2021 stopped receiving security updates on October 13, 2026, while Office 2024 is supported until October 2029. Pay once ($54.99 for Office 2024 Pro Plus at Official Keys Hub) instead of $99.99/year for Microsoft 365 Personal — a saving of over $450 across 5 years. Microsoft 365 still wins if you need 1TB of OneDrive, Copilot or Office on several devices.
               </p>
             </div>
 
@@ -73,12 +73,12 @@ export default function Office2021Vs365Page() {
                 <tbody className="text-sm">
                   <tr className="border-b border-gray-200">
                     <td className="py-3 font-semibold">Pricing Model</td>
-                    <td className="text-center bg-blue-50">One-time $249 (or $24.99 here)</td>
+                    <td className="text-center bg-blue-50">One-time $249 (or $39.99 here)</td>
                     <td className="text-center bg-green-50">$99.99/year</td>
                   </tr>
                   <tr className="border-b border-gray-200">
                     <td className="py-3 font-semibold">5-Year Cost</td>
-                    <td className="text-center bg-blue-50 text-green-600">$24.99 total</td>
+                    <td className="text-center bg-blue-50 text-green-600">$39.99 total</td>
                     <td className="text-center bg-green-50 text-red-600">$499.95 total</td>
                   </tr>
                   <tr className="border-b border-gray-200">
@@ -141,7 +141,7 @@ export default function Office2021Vs365Page() {
               <h3 className="font-bold text-lg mb-3 text-blue-900">✅ Office 2021 Advantages:</h3>
               <ul className="space-y-2">
                 <li>✔️ <strong>One-time payment</strong> - no recurring subscription fees</li>
-                <li>✔️ <strong>Cheaper long-term</strong> - $24.99 once vs $499.95 over 5 years (Microsoft 365 Personal)</li>
+                <li>✔️ <strong>Cheaper long-term</strong> - $39.99 once vs $499.95 over 5 years (Microsoft 365 Personal)</li>
                 <li>✔️ <strong>Permanent license</strong> - use forever, no expiration</li>
                 <li>✔️ <strong>Offline-first</strong> - works without internet connection</li>
                 <li>✔️ <strong>Privacy-focused</strong> - less telemetry and cloud dependency</li>
@@ -185,11 +185,11 @@ export default function Office2021Vs365Page() {
               </div>
 
               <div className="bg-green-50 border-2 border-green-500 rounded-xl p-6">
-                <h4 className="font-bold text-lg mb-2">Office Professional Plus 2021 - $439 (or $24.99 here)</h4>
+                <h4 className="font-bold text-lg mb-2">Office Professional Plus 2021 - $439 (or $39.99 here)</h4>
                 <p className="text-sm mb-2">
                   <strong>Includes:</strong> Word, Excel, PowerPoint, Outlook, Publisher, Access
                 </p>
-                <p className="text-xs text-green-600">Best for: Power users, database work - $24.99 at Official Keys Hub. For ongoing security updates, choose <Link href="/products/office-2024-professional-plus" className="underline">Office 2024 Pro Plus ($34.99)</Link>.</p>
+                <p className="text-xs text-green-600">Best for: Power users, database work - $39.99 at Official Keys Hub. For ongoing security updates, choose <Link href="/products/office-2024-professional-plus" className="underline">Office 2024 Pro Plus ($54.99)</Link>.</p>
               </div>
             </div>
 
@@ -284,7 +284,7 @@ export default function Office2021Vs365Page() {
                   </tr>
                   <tr className="border-b border-gray-200">
                     <td className="py-3 font-semibold">Single User (Official Keys Hub, Office 2024 Pro Plus)</td>
-                    <td className="text-center text-green-600 font-bold">$34.99</td>
+                    <td className="text-center text-green-600 font-bold">$54.99</td>
                     <td className="text-center">$499.95</td>
                     <td className="text-center font-bold">$464.96</td>
                   </tr>
@@ -435,7 +435,7 @@ export default function Office2021Vs365Page() {
                 <strong>Why a one-time license (Office 2024) wins:</strong>
               </p>
               <ul className="list-disc pl-6 space-y-2 mb-6">
-                <li><strong>About $465 saved over 5 years</strong> - pay $34.99 once vs $99.99/year</li><li><strong>Supported until October 2029</strong> - unlike Office 2021, whose support ended October 13, 2026</li>
+                <li><strong>About $445 saved over 5 years</strong> - pay $54.99 once vs $99.99/year</li><li><strong>Supported until October 2029</strong> - unlike Office 2021, whose support ended October 13, 2026</li>
                 <li><strong>Permanent ownership</strong> - no risk of losing access</li>
                 <li><strong>Offline-first</strong> - works without internet dependency</li>
                 <li><strong>All essential features</strong> - 95% of users don't need 365-exclusive features</li>
@@ -451,7 +451,7 @@ export default function Office2021Vs365Page() {
                 <li><strong>Real-time collaboration</strong> - working with teams regularly</li>
               </ul>
               <p className="text-lg font-bold">
-                <strong>Recommended:</strong> Office 2024 Professional Plus for $34.99 (single users) or Microsoft 365 Family for $129.99/year (families who need cloud storage)
+                <strong>Recommended:</strong> Office 2024 Professional Plus for $54.99 (single users) or Microsoft 365 Family for $129.99/year (families who need cloud storage)
               </p>
             </div>
 
@@ -459,15 +459,15 @@ export default function Office2021Vs365Page() {
             <div className="rounded-2xl p-8 text-center my-12 bg-[#22c55e]">
               <h2 className="text-3xl font-bold text-black mb-4">Get Office 2024 Professional Plus</h2>
               <p className="text-black text-lg mb-6">
-                Save about $465 compared to Microsoft 365 Personal over 5 years. Pay once — supported until October 2029.
+                Save about $445 compared to Microsoft 365 Personal over 5 years. Pay once — supported until October 2029.
               </p>
-              <p className="text-black text-3xl font-bold mb-6">Only $34.99</p>
+              <p className="text-black text-3xl font-bold mb-6">Only $54.99</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a 
                   href="/products/office-2024-professional-plus" 
                   className="px-8 py-4 bg-black text-white font-bold rounded-lg hover:bg-gray-800 transition"
                 >
-                  🛒 Buy Office 2024 Pro Plus - $34.99
+                  🛒 Buy Office 2024 Pro Plus - $54.99
                 </a>
                 <a 
                   href="/blog/how-to-activate-office-2021" 

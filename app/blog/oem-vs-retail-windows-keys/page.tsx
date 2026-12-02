@@ -420,10 +420,10 @@ export default function OEMvsRetailPage() {
             <div className="bg-green-50 border-l-4 border-green-500 p-6 my-8">
               <p className="font-bold text-green-900 mb-2">💡 Best Value:</p>
               <p className="text-green-800 mb-3">
-                For home users and single PC builds, <strong>OEM keys offer around 90% savings</strong> with identical Windows features. Get Windows 11 Pro OEM for just $16.99:
+                For home users and single PC builds, <strong>OEM keys offer around 90% savings</strong> with identical Windows features. Get Windows 11 Pro OEM for just $29.99:
               </p>
               <a href="/products/windows-11-pro" className="inline-block bg-green-600 text-white font-bold px-6 py-3 rounded-lg hover:bg-green-700 transition">
-                🛒 Buy Windows 11 Pro OEM - $16.99 →
+                🛒 Buy Windows 11 Pro OEM - $29.99 →
               </a>
             </div>
 
@@ -539,7 +539,7 @@ export default function OEMvsRetailPage() {
               <p className="text-black text-lg mb-6">
                 Save up to 80% with OEM licensing. Same Windows, massive savings.
               </p>
-              <p className="text-black text-3xl font-bold mb-6">From $12.99</p>
+              <p className="text-black text-3xl font-bold mb-6">From $24.99</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a 
                   href="/products/windows-11-pro" 

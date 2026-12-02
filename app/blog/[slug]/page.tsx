@@ -215,7 +215,7 @@ export default async function MdxBlogArticle({
             <div className="mt-14 rounded-2xl p-8 text-center text-white bg-blue-700">
               <h2 className="text-2xl font-bold mb-3">Need a genuine key?</h2>
               <p className="text-blue-100 mb-6 max-w-xl mx-auto">
-                Get genuine Microsoft licenses with instant delivery, a 30-day money-back guarantee, and 24/7 support.
+                Get genuine Microsoft licenses with delivery in minutes, a 30-day money-back guarantee, and 24/7 support.
               </p>
               <a
                 href="/products"

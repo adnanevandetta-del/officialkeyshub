@@ -41,7 +41,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.officialkeyshub.com"),
   title: "Buy Genuine Windows & Office Keys | Official Keys Hub",
-  description: "Buy genuine Microsoft Windows 11, Office 2024 and Windows Server keys. Instant email delivery, activation support and a 30-day money-back guarantee.",
+  description: "Buy genuine Microsoft Windows 11, Office 2024 and Windows Server keys. Delivered by email in minutes, activation support and a 30-day money-back guarantee.",
   keywords: [
     "buy windows 11 license",
     "buy microsoft office",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     "bitdefender license",
     "authentic windows key",
     "verified microsoft reseller",
-    "instant delivery windows key",
+    "delivery in minutes windows key",
     "lifetime windows license",
     "windows 11 pro product key",
     "buy windows 10 key",
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Official Keys Hub" }],
   openGraph: {
     title: "Official Keys Hub | Genuine Microsoft Windows & Office Licenses",
-    description: "Genuine Windows, Office and Microsoft software licenses at competitive prices. Instant delivery, lifetime licensing and a 30-day money-back guarantee.",
+    description: "Genuine Windows, Office and Microsoft software licenses at competitive prices. Delivered in minutes, lifetime licensing and a 30-day money-back guarantee.",
     type: "website",
     locale: "en_US",
     siteName: "Official Keys Hub",
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     images: ["/og-image.jpg"],
     title: "Official Keys Hub | Genuine Microsoft Windows & Office Licenses",
-    description: "Genuine Windows, Office and Microsoft software licenses. Instant delivery, lifetime licensing and a 30-day money-back guarantee.",
+    description: "Genuine Windows, Office and Microsoft software licenses. Delivered in minutes, lifetime licensing and a 30-day money-back guarantee.",
   },
   robots: {
     index: true,
@@ -138,7 +138,7 @@ export default function RootLayout({
               "@type": "Store",
               "name": "Official Keys Hub",
               "alternateName": ["OfficialKeysHub", "officialkeyshub.com"],
-              "description": "Digital software reseller offering genuine Windows, Office, Server, and security software licenses with instant delivery and activation support",
+              "description": "Digital software reseller offering genuine Windows, Office, Server, and security software licenses with delivery in minutes and activation support",
               "url": "https://www.officialkeyshub.com",
               "logo": "https://www.officialkeyshub.com/logo.png",
               "image": "https://www.officialkeyshub.com/og-image.jpg",

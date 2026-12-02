@@ -49,7 +49,7 @@ export default function BlogPage() {
           </div>
         </div>
       </main>
-      <BlogShopStrip topic="windows office" title="Best sellers right now" subtitle="The keys our readers buy most, with instant email delivery and a 30-day money-back guarantee." />
+      <BlogShopStrip topic="windows office" title="Best sellers right now" subtitle="The keys our readers buy most, with email delivery in minutes and a 30-day money-back guarantee." />
       <Footer />
     </>
   );

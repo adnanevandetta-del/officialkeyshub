@@ -44,7 +44,7 @@ export default function LicensingPage() {
               { icon: "fas fa-certificate", label: "Genuine Licenses" },
               { icon: "fas fa-scale-balanced", label: "Genuine Licenses" },
               { icon: "fas fa-rotate-left", label: "30-Day Money Back" },
-              { icon: "fas fa-bolt", label: "Instant Delivery" },
+              { icon: "fas fa-bolt", label: "Delivered in Minutes" },
             ].map((b) => (
               <div
                 key={b.label}
@@ -152,9 +152,9 @@ export default function LicensingPage() {
 
             {/* Delivery & support */}
             <section className="mb-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">5. Instant Delivery &amp; 24/7 Support</h2>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">5. Delivered in Minutes &amp; Email Support</h2>
               <p className="text-gray-700 mb-4">
-                Your key is delivered instantly after payment, along with clear step-by-step activation
+                Your key is delivered in minutes after payment, along with clear step-by-step activation
                 instructions. If you ever get stuck, our support team is available around the clock to walk
                 you through activation or issue a replacement — by email at{" "}
                 <a href="mailto:officialkeyshub@gmail.com" className="text-[#16a34a] font-semibold hover:underline">officialkeyshub@gmail.com</a>{" "}

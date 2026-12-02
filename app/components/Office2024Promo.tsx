@@ -34,12 +34,12 @@ export default function Office2024Promo() {
               <ul className="flex flex-wrap justify-center lg:justify-start gap-x-6 gap-y-2 text-sm text-white mb-7">
                 <li><i className="fas fa-shield-halved text-white mr-2"></i>Supported until 2029</li>
                 <li><i className="fas fa-infinity text-white mr-2"></i>Pay once, keep it</li>
-                <li><i className="fas fa-envelope text-white mr-2"></i>Instant email delivery</li>
+                <li><i className="fas fa-envelope text-white mr-2"></i>Delivered by email in minutes</li>
               </ul>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-white">$34.99</span>
+                  <span className="text-3xl font-black text-white">$54.99</span>
                   <span className="text-white/60" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$439.99</span></span>
                 </div>
                 <Link

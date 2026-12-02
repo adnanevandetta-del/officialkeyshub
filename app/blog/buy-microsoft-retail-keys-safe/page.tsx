@@ -281,7 +281,7 @@ export default function BuyMicrosoftRetailKeysSafe() {
           <div className="container mx-auto px-6 text-center">
             <h2 className="text-4xl font-bold text-white mb-6">Shop genuine Microsoft keys</h2>
             <p className="text-xl text-indigo-100 mb-8 max-w-3xl mx-auto">
-              Genuine Windows and Office licenses with instant delivery, a 30-day money-back guarantee, and real
+              Genuine Windows and Office licenses with delivery in minutes, a 30-day money-back guarantee, and real
               support — priced well below the Microsoft Store.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

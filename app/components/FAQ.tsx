@@ -12,7 +12,7 @@ export default function FAQ() {
     },
     {
       question: "How quickly will I receive my license key?",
-      answer: "Most orders are delivered instantly via email within 5 minutes of payment confirmation. In rare cases, it may take up to 1 hour during peak times.",
+      answer: "Most orders are emailed within minutes of payment confirmation. In rare cases, it may take up to 1 hour during peak times.",
     },
     {
       question: "Do you offer refunds?",

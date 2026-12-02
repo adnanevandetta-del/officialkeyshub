@@ -199,7 +199,7 @@ export default function BuyGenuineOfficeCheap() {
                 {[
                   ["🛡️ Money-back guarantee", "A clear refund window (we offer 30 days) in case anything goes wrong."],
                   ["💳 Protected payment", "Options like PayPal with buyer protection, plus card and crypto."],
-                  ["⚡ Instant delivery", "Your key by email within minutes, with activation help if you need it."],
+                  ["⚡ Delivered in minutes", "Your key by email within minutes, with activation help if you need it."],
                 ].map(([t, d], i) => (
                   <div key={i} className="p-6 rounded-xl border border-sky-200 bg-sky-50">
                     <h3 className="font-bold text-gray-900 mb-2">{t}</h3>
@@ -222,9 +222,9 @@ export default function BuyGenuineOfficeCheap() {
                   </thead>
                   <tbody>
                     {[
-                      ["Office 2021 Professional Plus", "$439.99", "from $24.99"],
-                      ["Office 2019 Professional Plus", "$439.99", "from $19.99"],
-                      ["Office Home & Business 2021", "$249.99", "from $27.99"],
+                      ["Office 2021 Professional Plus", "$439.99", "from $39.99"],
+                      ["Office 2019 Professional Plus", "$439.99", "from $29.99"],
+                      ["Office Home & Business 2021", "$249.99", "from $39.99"],
                     ].map((row, i) => (
                       <tr key={i} className="border-b border-gray-200">
                         <td className="p-4 text-gray-800">{row[0]}</td>
@@ -291,7 +291,7 @@ export default function BuyGenuineOfficeCheap() {
           <div className="container mx-auto px-6 text-center">
             <h2 className="text-4xl font-bold text-white mb-6">Shop genuine Microsoft Office keys</h2>
             <p className="text-xl text-sky-100 mb-8 max-w-3xl mx-auto">
-              Genuine Office 2021, 2019 and Microsoft 365 licenses with instant delivery, a 30-day money-back
+              Genuine Office 2021, 2019 and Microsoft 365 licenses with delivery in minutes, a 30-day money-back
               guarantee, and real support.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

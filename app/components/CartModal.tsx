@@ -208,7 +208,7 @@ export default function CartModal({ onClose }: CartModalProps) {
             <div className="mt-4 pt-4 border-t border-white/10">
               <div className="flex items-center justify-center gap-2 text-slate-400 text-xs">
                 <i className="fas fa-shield-alt text-sky-700"></i>
-                <span>Secure payment & instant delivery</span>
+                <span>Secure payment & delivery in minutes</span>
               </div>
             </div>
           </div>

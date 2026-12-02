@@ -60,7 +60,7 @@ function componentsOf(name: string): string[] {
     if (/pro|professional|enterprise/.test(n)) return ["Desktop OS license", "BitLocker & Hyper-V", "Remote Desktop"];
     return ["Desktop OS license", "Windows Security", "Free feature updates"];
   }
-  return ["Genuine license key", "Lifetime activation", "Instant email delivery"];
+  return ["Genuine license key", "Lifetime activation", "Delivered by email in minutes"];
 }
 
 // --- realistic product logos (drawn centred on the origin, ~±100) ---

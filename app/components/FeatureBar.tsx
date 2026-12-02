@@ -1,6 +1,6 @@
 // Slim benefits strip between the navbar and the billboard. It separates the
 // two visually and doubles as a trust bar — the copy carries high-intent
-// keywords (lifetime licenses, instant delivery, money-back, support) that
+// keywords (lifetime licenses, delivery in minutes, money-back, support) that
 // help conversion and SEO. Compact single-line items on a continuous,
 // auto-scrolling marquee (pauses on hover / for reduced-motion users).
 
@@ -9,7 +9,7 @@ import { getProductByName } from "../lib/blogAds";
 import { BF_PERCENT, bfPrice, blackFridayActive } from "../lib/promo";
 
 const items = [
-  { icon: "fas fa-bolt", title: "Instant Email Delivery", short: "Instant delivery" },
+  { icon: "fas fa-bolt", title: "Email Delivery in Minutes", short: "Delivered in minutes" },
   { icon: "fas fa-infinity", title: "Lifetime Licenses", short: "Lifetime" },
   { icon: "fas fa-lock", title: "Secure Payments", short: "Secure pay" },
   { icon: "fab fa-bitcoin", title: "Crypto Payments Accepted", short: "Crypto OK" },

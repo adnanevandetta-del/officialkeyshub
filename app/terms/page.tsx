@@ -42,7 +42,7 @@ export default function TermsOfService() {
                 <li>Microsoft Office 2021, 2019, and Microsoft 365 licenses</li>
                 <li>Windows Server, SQL Server, Visio, and Project licenses</li>
                 <li>Visual Studio and third-party security software keys</li>
-                <li>Instant email delivery of your license key after purchase</li>
+                <li>Delivered by email in minutes of your license key after purchase</li>
                 <li>Activation support for all products we sell</li>
               </ul>
             </section>

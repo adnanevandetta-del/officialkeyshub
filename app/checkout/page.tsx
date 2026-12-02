@@ -3,13 +3,13 @@
 import { useCart } from '../components/CartContext';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { validatePromoCode, getStoredPromo, PROMO_PERCENT, PROMO_PREFIX, BF_CODE, BF_PERCENT, blackFridayActive } from '../lib/promo';
 import { paypalPaymentUrl } from '../lib/payment';
 import { getProductImage } from '../lib/productImage';
-import { addOrder, getAccount } from '../lib/account';
+import { addOrder, getAccount, priceToNumber } from '../lib/account';
 import UsdtPay from '../components/UsdtPay';
 import { findUpsell, volumeInfo, volumeDiscount, cartItemId, VOLUME_MIN, VOLUME_PERCENT } from '../lib/upsell';
 import { trackEvent } from '../lib/analytics';
@@ -18,6 +18,17 @@ export default function CheckoutPage() {
   const { cart, cartTotal, addToCart, removeFromCart, updateQuantity } = useCart();
   const [usdtOrderId, setUsdtOrderId] = useState<string | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<'paypal' | 'usdt' | null>(null);
+  // GA4 funnel: opening checkout with items in the cart is "begin_checkout".
+  const checkoutTracked = useRef(false);
+  useEffect(() => {
+    if (checkoutTracked.current || cart.length === 0) return;
+    checkoutTracked.current = true;
+    trackEvent('begin_checkout', {
+      currency: 'USD',
+      value: cartTotal,
+      items: cart.map((i) => ({ item_name: i.name, price: priceToNumber(i.price), quantity: i.quantity })),
+    });
+  }, [cart, cartTotal]);
   const [promoInput, setPromoInput] = useState('');
   const [appliedPercent, setAppliedPercent] = useState(0);
   const [appliedCode, setAppliedCode] = useState('');
@@ -142,7 +153,7 @@ export default function CheckoutPage() {
           {/* Header */}
           <div className="mb-8">
             <h1 className="text-4xl font-black text-gray-900 mb-2">Checkout</h1>
-            <p className="text-gray-600">Complete your order and get your keys instantly</p>
+            <p className="text-gray-600">Complete your order and get your keys by email in minutes</p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -236,16 +247,22 @@ export default function CheckoutPage() {
                     }`}
                   >
                     <div className="flex items-center gap-4">
-                      <i className="fab fa-paypal text-blue-600 text-3xl"></i>
+                      <i className="fas fa-credit-card text-blue-600 text-3xl"></i>
                       <div className="text-left">
-                        <p className="font-bold text-gray-900">PayPal</p>
-                        <p className="text-sm text-gray-600">Secure payment via PayPal</p>
+                        <p className="font-bold text-gray-900">Card or PayPal</p>
+                        <p className="text-sm text-gray-600">Visa, Mastercard, Amex or PayPal balance. No PayPal account needed.</p>
                       </div>
                     </div>
                     {paymentMethod === 'paypal' && (
                       <i className="fas fa-check-circle text-blue-600 text-2xl"></i>
                     )}
                   </button>
+                  {paymentMethod === 'paypal' && (
+                    <p className="-mt-1 px-2 text-sm text-gray-600">
+                      <i className="fas fa-circle-info text-blue-600 mr-1"></i>
+                      Paying by card? On PayPal&apos;s page, choose <strong>&ldquo;Pay with Debit or Credit Card&rdquo;</strong>. You don&apos;t need a PayPal account.
+                    </p>
+                  )}
 
                   {/* USDT */}
                   <button
@@ -414,8 +431,8 @@ export default function CheckoutPage() {
                       <span>Secure</span>
                     </div>
                     <div className="flex flex-col items-center">
-                      <i className="fas fa-bolt text-yellow-500 text-xl mb-1"></i>
-                      <span>Instant</span>
+                      <i className="fas fa-envelope text-yellow-500 text-xl mb-1"></i>
+                      <span>In minutes</span>
                     </div>
                     <div className="flex flex-col items-center">
                       <i className="fas fa-undo text-blue-600 text-xl mb-1"></i>

@@ -255,7 +255,7 @@ export default function ActivateWindows11Key() {
           <div className="container mx-auto px-6 text-center">
             <h2 className="text-4xl font-bold text-white mb-6">Need a genuine Windows 11 key?</h2>
             <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
-              Get a genuine Windows 11 Pro license with instant email delivery, a lifetime activation, and a
+              Get a genuine Windows 11 Pro license with email delivery in minutes, a lifetime activation, and a
               30-day money-back guarantee.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
