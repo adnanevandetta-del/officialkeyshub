@@ -32,11 +32,39 @@ const SHORT: Record<string, string> = {
   "Windows 11 Pro + Office 2024 Pro Plus Bundle": "Windows + Office",
 };
 
-const CATEGORIES: { cat: CatalogCategory; title: string; blurb: string; box: string; tint: string }[] = [
-  { cat: "windows", title: "Windows", blurb: "Windows 11 & 10, Home and Pro", box: "Windows 11 Pro", tint: "from-[#eaf4ff] to-[#d6e9ff]" },
-  { cat: "office", title: "Microsoft Office", blurb: "Office 2024, 2021 & 2019", box: "Office 2024 Professional Plus", tint: "from-[#fff1ea] to-[#ffe0d1]" },
-  { cat: "server", title: "Windows Server", blurb: "Server 2025, 2022 & CALs", box: "Windows Server 2025 Standard", tint: "from-[#eef1ff] to-[#dfe5ff]" },
+// "Shop by category": no pictures, just each category's most popular picks with
+// the price a buyer pays today, so people can jump straight to a product.
+const CATEGORIES: { cat: CatalogCategory; title: string; accent: string; tint: string; picks: string[] }[] = [
+  { cat: "windows", title: "Windows", accent: "text-[#0067b8]", tint: "bg-[#eaf4ff]", picks: ["Windows 11 Pro", "Windows 11 Home", "Windows 10 Pro"] },
+  { cat: "office", title: "Microsoft Office", accent: "text-[#e3611f]", tint: "bg-[#fff1ea]", picks: ["Office 2024 Professional Plus", "Office Home 2024", "Office 2021 Professional Plus"] },
+  { cat: "server", title: "Windows Server", accent: "text-[#4f46e5]", tint: "bg-[#eef1ff]", picks: ["Windows Server 2025 Standard", "Windows Server 2022 Standard", "Windows Server 2019 Standard"] },
 ];
+
+// Simple line glyphs for the category headers (drawn here, not brand logos).
+function CategoryGlyph({ cat, className = "" }: { cat: CatalogCategory; className?: string }) {
+  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, className, "aria-hidden": true };
+  if (cat === "office")
+    return (
+      <svg {...common}>
+        <path d="M7 3.5h7l4 4v13H7z" />
+        <path d="M14 3.5v4h4M10 12h5M10 15.5h5" />
+      </svg>
+    );
+  if (cat === "server")
+    return (
+      <svg {...common}>
+        <rect x="4" y="4" width="16" height="6.5" rx="1.5" />
+        <rect x="4" y="13.5" width="16" height="6.5" rx="1.5" />
+        <path d="M8 7.25h.01M8 16.75h.01M12 7.25h4M12 16.75h4" />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <rect x="3.5" y="5" width="17" height="11.5" rx="1.5" />
+      <path d="M9 20h6M12 16.5V20" />
+    </svg>
+  );
+}
 
 const FEATURED = [
   "Windows 11 Pro",
@@ -50,16 +78,6 @@ const TRUST: { icon: "mail" | "refund" | "lock" | "shieldCheck"; title: string; 
   { icon: "refund", title: "30-day money-back", sub: "If a key won't activate" },
   { icon: "shieldCheck", title: "Lifetime license", sub: "Pay once, no subscription" },
 ];
-
-const num = (s: string) => parseFloat(s.replace(/[^0-9.]/g, "")) || 0;
-
-// Lowest price in a category (in stock only), as the buyer would pay it now.
-function fromPrice(cat: CatalogCategory): string | null {
-  const prices = catalog[cat].filter((p) => !p.outOfStock).map((p) => p.price);
-  if (!prices.length) return null;
-  const min = prices.reduce((a, b) => (num(b) < num(a) ? b : a));
-  return currentPrice(min);
-}
 
 export default function StorefrontHero() {
   const featured = FEATURED.map((n) => getProductByName(n)).filter(Boolean) as NonNullable<ReturnType<typeof getProductByName>>[];
@@ -135,26 +153,38 @@ export default function StorefrontHero() {
             View all <LineIcon name="arrowRight" className="h-4 w-4" />
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-5">
           {CATEGORIES.map((c) => {
-            const from = fromPrice(c.cat);
+            const picks = c.picks.map((n) => getProductByName(n)).filter(Boolean) as NonNullable<ReturnType<typeof getProductByName>>[];
+            const count = catalog[c.cat].length;
             return (
-              <Link
-                key={c.cat}
-                href={`/products#${c.cat}`}
-                className="group flex sm:flex-col items-center gap-4 sm:gap-3 rounded-2xl border border-slate-200 bg-white p-3 sm:p-5 sm:text-center hover:border-[#0067b8]/40 hover:shadow-[0_16px_34px_-22px_rgba(0,103,184,0.6)] transition-all"
-              >
-                <span className={`flex h-20 w-20 sm:h-32 sm:w-full flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-b ${c.tint}`}>
-                  <Image src={getProductBoxImage(c.box)} alt="" width={564} height={780} unoptimized className="h-16 sm:h-28 w-auto drop-shadow-[0_10px_14px_rgba(2,40,80,0.25)] transition-transform duration-300 group-hover:scale-105" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-extrabold text-[#0b1f3a] text-lg">{c.title}</span>
-                  <span className="block text-sm text-slate-500">{c.blurb}</span>
-                  <span className="mt-1.5 inline-flex items-center gap-1 text-sm font-bold text-[#0067b8]">
-                    {from ? <>From {from}</> : "Explore"} <LineIcon name="arrowRight" className="h-3.5 w-3.5" />
+              <div key={c.cat} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+                <div className="flex items-center gap-3">
+                  <span className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl ${c.tint} ${c.accent}`}>
+                    <CategoryGlyph cat={c.cat} className="h-5 w-5" />
                   </span>
-                </span>
-              </Link>
+                  <h3 className="font-extrabold text-[#0b1f3a] text-lg leading-tight">{c.title}</h3>
+                </div>
+                <ul className="mt-3 divide-y divide-slate-100">
+                  {picks.map((p) => (
+                    <li key={p.slug}>
+                      <Link
+                        href={`/products/${p.slug}`}
+                        className="group flex items-center justify-between gap-3 py-2.5 text-[15px]"
+                      >
+                        <span className="min-w-0 truncate font-semibold text-slate-700 group-hover:text-[#0067b8]">{p.name}</span>
+                        <span className="flex-shrink-0 font-extrabold tabular-nums text-[#0b1f3a]">{currentPrice(p.price)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={`/products#${c.cat}`}
+                  className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-[#0067b8] hover:text-[#004e8c]"
+                >
+                  See all {count} <LineIcon name="arrowRight" className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             );
           })}
         </div>
