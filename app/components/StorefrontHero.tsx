@@ -6,6 +6,7 @@ import { getProductBoxImage } from "../lib/productImage";
 import LineIcon from "./LineIcon";
 import PriceTag, { currentPrice } from "./PriceTag";
 import AddToCartButton from "./AddToCartButton";
+import LaptopShowcase from "./LaptopShowcase";
 
 // Homepage top: a clean, product-first storefront. Intro + quick category
 // links, "Shop by category", three featured products and a short trust strip.
@@ -24,7 +25,12 @@ const NAV: { label: string; href: string }[] = [
   { label: "Support", href: "/faq" },
 ];
 
-const HERO_BOXES = ["Windows 11 Pro", "Office 2024 Professional Plus", "Windows Server 2025 Standard"];
+// Short labels for the small laptop screen.
+const SHORT: Record<string, string> = {
+  "Windows 11 Pro": "Windows 11 Pro",
+  "Office 2024 Professional Plus": "Office 2024",
+  "Windows 11 Pro + Office 2024 Pro Plus Bundle": "Windows + Office",
+};
 
 const CATEGORIES: { cat: CatalogCategory; title: string; blurb: string; box: string; tint: string }[] = [
   { cat: "windows", title: "Windows", blurb: "Windows 11 & 10, Home and Pro", box: "Windows 11 Pro", tint: "from-[#eaf4ff] to-[#d6e9ff]" },
@@ -108,30 +114,16 @@ export default function StorefrontHero() {
             </div>
           </div>
 
-          {/* product boxes */}
-          <div className="relative mx-auto h-[210px] w-full max-w-[340px] sm:h-[280px] sm:max-w-[440px] lg:h-[340px] lg:max-w-[520px]" aria-hidden="true">
-            <div className="absolute inset-x-[8%] bottom-[6%] top-[4%] rounded-full bg-[radial-gradient(circle,#cfe5ff_0%,#e6f1ff_55%,transparent_72%)]" />
-            <div className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#e3611f]/35" />
-            <div className="absolute inset-x-[14%] bottom-[4%] h-5 rounded-[50%] bg-[#0b1f3a]/15 blur-md" />
-            {HERO_BOXES.map((n, i) => (
-              <Image
-                key={n}
-                src={getProductBoxImage(n)}
-                alt=""
-                width={564}
-                height={780}
-                unoptimized
-                priority={i === 1}
-                className={`absolute bottom-[8%] w-auto drop-shadow-[0_18px_22px_rgba(2,40,80,0.28)] ${
-                  i === 0
-                    ? "left-[6%] h-[64%] -rotate-[7deg]"
-                    : i === 1
-                    ? "left-1/2 -translate-x-1/2 h-[82%] z-10"
-                    : "right-[6%] h-[64%] rotate-[7deg]"
-                }`}
-              />
-            ))}
-          </div>
+          {/* laptop showing the featured products */}
+          <LaptopShowcase
+            items={featured.map((p) => ({
+              name: p.name,
+              short: SHORT[p.name] ?? p.name,
+              slug: p.slug,
+              price: p.price,
+              badge: p.category === "bundles" ? "Bundle" : undefined,
+            }))}
+          />
         </div>
       </div>
 

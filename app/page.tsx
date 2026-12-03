@@ -27,9 +27,9 @@ export default function Home() {
       <StorefrontHero />
       {/* Sale bundles (renders nothing when the sale is off). */}
       <BlackFridayBundles />
-      {/* The 3D bundle billboard. */}
-      <Hero3D />
       <ActivationGuideSection />
+      {/* The 3D bundle billboard, kept apart from the sale bundles above. */}
+      <Hero3D />
       <LatestGuides />
       </main>
       <Footer />
