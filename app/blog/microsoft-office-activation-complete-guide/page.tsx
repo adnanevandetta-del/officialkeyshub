@@ -954,7 +954,7 @@ export default function MicrosoftOfficeActivationGuide() {
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
                 <a
-                  href="/#products"
+                  href="/products"
                   className="group px-10 py-5 bg-yellow-400 text-gray-900 font-bold text-lg rounded-xl hover:bg-yellow-300 transition-all shadow-2xl inline-flex items-center justify-center hover:scale-105 transform"
                 >
                   <i className="fas fa-file-word mr-3 text-2xl"></i>

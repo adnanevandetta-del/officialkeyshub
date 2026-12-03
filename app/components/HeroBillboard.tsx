@@ -141,7 +141,7 @@ export default function HeroBillboard({ offer }: { offer: BundleOffer }) {
               <LineIcon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <Link
-              href="/#products"
+              href="/products"
               onClick={openBundleBuilder}
               className="whitespace-nowrap text-[15px] font-medium text-slate-700 underline decoration-slate-300 underline-offset-[6px] hover:text-slate-900 hover:decoration-slate-500"
             >

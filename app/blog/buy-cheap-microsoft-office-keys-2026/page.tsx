@@ -173,7 +173,7 @@ export default function BuyCheapMicrosoftOfficeKeys() {
                 <li>✅ Secure payment (PayPal, USDT)</li>
               </ul>
               <Link 
-                href="/#products" 
+                href="/products" 
                 className="inline-block mt-4 px-6 py-3 text-white font-bold rounded-lg transition-all shadow-md bg-sky-700 hover:bg-sky-800"
               >
                 Browse Office Keys →
@@ -328,7 +328,7 @@ export default function BuyCheapMicrosoftOfficeKeys() {
             </p>
             <div className="flex flex-wrap gap-4">
               <Link 
-                href="/#products" 
+                href="/products" 
                 className="px-8 py-4 text-white font-bold rounded-lg transition-all shadow-lg bg-sky-700 hover:bg-sky-800"
               >
                 Browse Office Keys →

@@ -172,7 +172,7 @@ export default function TransferWindowsLicense() {
                 <h2 className="text-2xl md:text-3xl font-bold mb-3">Need a Fresh Windows License?</h2>
                 <p className="text-sky-100 mb-6 max-w-2xl mx-auto">Genuine Windows 10 &amp; 11 keys from $24.99 — delivery in minutes and lifetime activation.</p>
                 <div className="flex flex-wrap gap-4 justify-center">
-                  <Link href="/#products" className="px-8 py-4 bg-white text-sky-800 font-bold rounded-lg hover:bg-sky-50 transition-all shadow-lg">
+                  <Link href="/products" className="px-8 py-4 bg-white text-sky-800 font-bold rounded-lg hover:bg-sky-50 transition-all shadow-lg">
                     Browse Windows Keys →
                   </Link>
                   <Link href="/blog" className="px-8 py-4 bg-sky-800/40 text-white font-bold rounded-lg hover:bg-sky-800/60 transition-all border border-white/30">

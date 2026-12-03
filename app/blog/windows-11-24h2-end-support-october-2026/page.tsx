@@ -462,7 +462,7 @@ export default function Windows1124H2EndSupport() {
                             <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-1 rounded">SAVE 92%</span>
                           </div>
                           <Link
-                            href="/#products"
+                            href="/products"
                             className="inline-flex items-center gap-2 bg-sky-700 text-white px-6 py-3 rounded-lg font-bold hover:bg-sky-800 transition-colors"
                           >
                             <i className="fab fa-windows"></i>
@@ -702,7 +702,7 @@ export default function Windows1124H2EndSupport() {
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                       <Link
-                        href="/#products"
+                        href="/products"
                         className="inline-flex items-center gap-2 bg-white text-sky-700 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition-colors shadow-xl"
                       >
                         <i className="fab fa-windows text-xl"></i>

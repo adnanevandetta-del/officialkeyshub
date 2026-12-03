@@ -218,7 +218,7 @@ export default function CheapWindows11Keys2026() {
                 <h2 className="text-2xl md:text-3xl font-bold mb-3">Get Your Genuine Windows 11 Key from $24.99</h2>
                 <p className="text-sky-100 mb-6 max-w-2xl mx-auto">Delivered by email in minutes, lifetime activation, and a 30-day money-back guarantee.</p>
                 <div className="flex flex-wrap gap-4 justify-center">
-                  <Link href="/#products" className="px-8 py-4 bg-white text-sky-800 font-bold rounded-lg hover:bg-sky-50 transition-all shadow-lg">
+                  <Link href="/products" className="px-8 py-4 bg-white text-sky-800 font-bold rounded-lg hover:bg-sky-50 transition-all shadow-lg">
                     Browse Windows 11 Keys →
                   </Link>
                   <Link href="/blog" className="px-8 py-4 bg-sky-800/40 text-white font-bold rounded-lg hover:bg-sky-800/60 transition-all border border-white/30">

@@ -66,7 +66,7 @@ export default function WhatYouGetPage() {
                       <PriceTag price={WIN.price} className="text-3xl font-black text-white" wasClassName="text-white/60 text-sm line-through" />
                       {!blackFridayActive() && <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{WIN.originalPrice}</span></span>}
                     </div>
-                    <Link href="/#products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
+                    <Link href="/products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
                       View Product
                     </Link>
                   </div>
@@ -83,7 +83,7 @@ export default function WhatYouGetPage() {
                       <PriceTag price={OFFICE.price} className="text-3xl font-black text-white" wasClassName="text-white/60 text-sm line-through" />
                       {!blackFridayActive() && <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{OFFICE.originalPrice}</span></span>}
                     </div>
-                    <Link href="/#products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
+                    <Link href="/products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
                       View Product
                     </Link>
                   </div>
@@ -99,7 +99,7 @@ export default function WhatYouGetPage() {
                       <PriceTag price={BUNDLE.price} className="text-3xl font-black text-white" wasClassName="text-white/60 text-sm line-through" />
                       {!blackFridayActive() && <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{BUNDLE.originalPrice}</span></span>}
                     </div>
-                    <Link href="/#products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
+                    <Link href="/products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
                       View Product
                     </Link>
                   </div>
@@ -602,7 +602,7 @@ export default function WhatYouGetPage() {
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <Link
-                  href="/#products"
+                  href="/products"
                   className="inline-flex items-center gap-2 bg-white text-sky-700 px-8 py-4 rounded-xl font-bold hover:bg-gray-100 transition-colors shadow-xl"
                 >
                   <i className="fas fa-shopping-cart"></i>

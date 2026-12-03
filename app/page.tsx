@@ -4,14 +4,7 @@ import PromoBanner from "./components/PromoBanner";
 import FeatureBar from "./components/FeatureBar";
 import Hero3D from "./components/Hero3D";
 import StorefrontHero from "./components/StorefrontHero";
-import Products from "./components/Products";
-import MovingProductShowcase from "./components/MovingProductShowcase";
-import TrustBadges from "./components/TrustBadges";
-import CustomerReviews from "./components/CustomerReviews";
 import ActivationGuideSection from "./components/ActivationGuideSection";
-import PopularProducts from "./components/PopularProducts";
-import Office2024Promo from "./components/Office2024Promo";
-import PartnerProgramPromo from "./components/PartnerProgramPromo";
 import Footer from "./components/Footer";
 import LatestGuides from "./components/LatestGuides";
 import BlackFridayBundles from "./components/BlackFridayBundles";
@@ -29,19 +22,14 @@ export default function Home() {
       <Navbar />
       <main>
       <FeatureBar />
-      {/* Product-first storefront: intro, categories, featured products, trust. */}
+      {/* Product-first storefront: intro, categories, featured products, trust.
+          The full catalog lives on /products ("Browse products" / "View all"). */}
       <StorefrontHero />
-      <Products />
+      {/* Sale bundles (renders nothing when the sale is off). */}
       <BlackFridayBundles />
-      <MovingProductShowcase />
-      {/* The 3D bundle billboard, now further down the page. */}
+      {/* The 3D bundle billboard. */}
       <Hero3D />
-      <TrustBadges />
-      <CustomerReviews />
       <ActivationGuideSection />
-      <Office2024Promo />
-      <PopularProducts />
-      <PartnerProgramPromo />
       <LatestGuides />
       </main>
       <Footer />

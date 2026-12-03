@@ -32,7 +32,7 @@ export default function OrderList({ orders, emptyText }: { orders: Order[]; empt
         <h2 className="text-2xl font-bold text-gray-900 mb-2">No orders yet</h2>
         <p className="text-gray-600 mb-6">{emptyText ?? "Orders you place will appear here."}</p>
         <Link
-          href="/#products"
+          href="/products"
           className="inline-block px-6 py-3 bg-sky-700 text-white font-bold rounded-lg hover:bg-sky-800 transition-colors"
         >
           Start Shopping

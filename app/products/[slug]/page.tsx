@@ -255,7 +255,7 @@ export default async function ProductPage({
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-          { "@type": "ListItem", position: 2, name: cat, item: `${SITE}/#products` },
+          { "@type": "ListItem", position: 2, name: cat, item: `${SITE}/products` },
           { "@type": "ListItem", position: 3, name: p.name, item: url },
         ],
       },
@@ -283,7 +283,7 @@ export default async function ProductPage({
           <nav className="text-sm text-gray-500 mb-6 flex flex-wrap items-center gap-2">
             <Link href="/" className="hover:text-blue-600">Home</Link>
             <span className="text-gray-300">/</span>
-            <Link href="/#products" className="hover:text-blue-600">{cat}</Link>
+            <Link href="/products" className="hover:text-blue-600">{cat}</Link>
             <span className="text-gray-300">/</span>
             <span className="text-gray-800 font-semibold">{p.name}</span>
           </nav>

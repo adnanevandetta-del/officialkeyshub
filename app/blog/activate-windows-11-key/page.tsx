@@ -259,7 +259,7 @@ export default function ActivateWindows11Key() {
               30-day money-back guarantee.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/#products" className="px-10 py-5 bg-yellow-400 text-gray-900 font-bold text-lg rounded-xl hover:bg-yellow-300 transition-all shadow-xl inline-flex items-center justify-center">
+              <a href="/products" className="px-10 py-5 bg-yellow-400 text-gray-900 font-bold text-lg rounded-xl hover:bg-yellow-300 transition-all shadow-xl inline-flex items-center justify-center">
                 <i className="fab fa-windows mr-3"></i>
                 Shop Windows 11 Keys
               </a>

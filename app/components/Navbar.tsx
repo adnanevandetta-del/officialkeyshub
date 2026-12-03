@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import Logo from "./Logo";
 import CartButton from "./CartButton";
 import ProfileButton from "./ProfileButton";
@@ -9,38 +10,30 @@ import ProductSearch from "./ProductSearch";
 import { HEADER_THEME } from "../lib/headerTheme";
 
 export default function Navbar() {
+  const router = useRouter();
+  const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDeskMenuOpen, setIsDeskMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isDeskSearchOpen, setIsDeskSearchOpen] = useState(false);
 
   const productCategories = [
-    { name: "Windows", icon: "fab fa-windows", href: "/#products", color: "text-blue-500", filter: "windows" },
-    { name: "Office", icon: "fas fa-file-word", href: "/#products", color: "text-orange-500", filter: "office" },
-    { name: "Server", icon: "fas fa-server", href: "/#products", color: "text-gray-600", filter: "server" },
-    { name: "Visio & Project", icon: "fas fa-chart-line", href: "/#products", color: "text-teal-500", filter: "visio" },
-    { name: "Visual Studio", icon: "fas fa-code", href: "/#products", color: "text-purple-500", filter: "visualstudio" },
-    { name: "SQL Server", icon: "fas fa-database", href: "/#products", color: "text-blue-600", filter: "sql" },
-    { name: "Security", icon: "fas fa-shield-alt", href: "/#products", color: "text-red-500", filter: "antivirus" },
+    { name: "Windows", icon: "fab fa-windows", href: "/products", color: "text-blue-500", filter: "windows" },
+    { name: "Office", icon: "fas fa-file-word", href: "/products", color: "text-orange-500", filter: "office" },
+    { name: "Server", icon: "fas fa-server", href: "/products", color: "text-gray-600", filter: "server" },
+    { name: "Visio & Project", icon: "fas fa-chart-line", href: "/products", color: "text-teal-500", filter: "visio" },
+    { name: "Visual Studio", icon: "fas fa-code", href: "/products", color: "text-purple-500", filter: "visualstudio" },
+    { name: "SQL Server", icon: "fas fa-database", href: "/products", color: "text-blue-600", filter: "sql" },
+    { name: "Security", icon: "fas fa-shield-alt", href: "/products", color: "text-red-500", filter: "antivirus" },
   ];
 
+  // Category buttons open that section of the full catalog on /products.
   const handleCategoryClick = (filter: string) => {
-    // Store the selected category and dispatch event
-    if (typeof window !== 'undefined') {
-      sessionStorage.setItem('selectedCategory', filter);
-      
-      // Dispatch event for Products component
-      window.dispatchEvent(new CustomEvent('categoryChanged', { 
-        detail: { category: filter } 
-      }));
-      
-      // Scroll to products section
-      setTimeout(() => {
-        const productsSection = document.getElementById('products');
-        if (productsSection) {
-          productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 100);
+    if (pathname === "/products") {
+      document.getElementById(filter)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `#${filter}`);
+    } else {
+      router.push(`/products#${filter}`);
     }
   };
 
@@ -135,7 +128,7 @@ export default function Navbar() {
               {isDeskMenuOpen && (
                 <div className="absolute top-full left-0 mt-2 w-56 max-w-none bg-white rounded-xl shadow-xl ring-1 ring-slate-200 overflow-hidden z-[300] py-2">
                   <Link
-                    href="/#products"
+                    href="/products"
                     onClick={() => {
                       setIsDeskMenuOpen(false);
                       if (typeof window !== 'undefined') {
@@ -149,7 +142,7 @@ export default function Navbar() {
                     Products
                   </Link>
                   <Link
-                    href="/#products"
+                    href="/products"
                     onClick={() => {
                       setIsDeskMenuOpen(false);
                       if (typeof window !== 'undefined') {
@@ -288,18 +281,15 @@ export default function Navbar() {
 
               {/* Main Menu Items */}
               <Link
-                href="/#products"
+                href="/products#bundles"
                 className="text-slate-800 hover:text-[#005A9E] font-semibold transition-colors text-sm flex items-center gap-2"
-                onClick={() => {
-                  handleCategoryClick('bundles');
-                  setIsMenuOpen(false);
-                }}
+                onClick={() => setIsMenuOpen(false)}
               >
                 <i className="fas fa-box-open text-amber-500"></i>
                 Build Your Own Bundle
               </Link>
               <Link
-                href="/#products"
+                href="/products"
                 className="text-slate-800 hover:text-[#005A9E] font-semibold transition-colors text-sm flex items-center gap-2"
                 onClick={() => setIsMenuOpen(false)}
               >

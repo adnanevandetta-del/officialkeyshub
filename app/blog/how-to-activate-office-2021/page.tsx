@@ -171,7 +171,7 @@ export default function HowToActivateOffice2021() {
                 <h2 className="text-2xl md:text-3xl font-bold mb-3">Need an Office 2021 Key?</h2>
                 <p className="text-orange-100 mb-6 max-w-2xl mx-auto">Genuine Office 2021 Professional Plus from $39.99 — delivery in minutes and lifetime activation.</p>
                 <div className="flex flex-wrap gap-4 justify-center">
-                  <Link href="/#products" className="px-8 py-4 bg-white text-orange-600 font-bold rounded-lg hover:bg-orange-50 transition-all shadow-lg">
+                  <Link href="/products" className="px-8 py-4 bg-white text-orange-600 font-bold rounded-lg hover:bg-orange-50 transition-all shadow-lg">
                     Browse Office Keys →
                   </Link>
                   <Link href="/blog" className="px-8 py-4 bg-black/20 text-white font-bold rounded-lg hover:bg-black/30 transition-all border border-white/30">
