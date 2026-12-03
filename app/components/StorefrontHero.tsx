@@ -25,13 +25,6 @@ const NAV: { label: string; href: string }[] = [
   { label: "Support", href: "/faq" },
 ];
 
-// Short labels for the small laptop screen.
-const SHORT: Record<string, string> = {
-  "Windows 11 Pro": "Windows 11 Pro",
-  "Office 2024 Professional Plus": "Office 2024",
-  "Windows 11 Pro + Office 2024 Pro Plus Bundle": "Windows + Office",
-};
-
 // "Shop by category": no pictures, just each category's most popular picks with
 // the price a buyer pays today, so people can jump straight to a product.
 const CATEGORIES: { cat: CatalogCategory; title: string; accent: string; tint: string; picks: string[] }[] = [
@@ -88,12 +81,12 @@ export default function StorefrontHero() {
       {/* quick category links */}
       <nav aria-label="Shop by category" className="border-b border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-4">
-          <ul className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <ul className="flex flex-wrap justify-center gap-x-0.5 sm:gap-x-1 gap-y-0.5 py-2">
             {NAV.map((n) => (
               <li key={n.label} className="flex-shrink-0">
                 <Link
                   href={n.href}
-                  className="inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-[#0067b8] transition-colors"
+                  className="inline-flex items-center rounded-lg px-2.5 sm:px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-[#0067b8] transition-colors"
                 >
                   {n.label}
                 </Link>
@@ -134,13 +127,7 @@ export default function StorefrontHero() {
 
           {/* laptop showing the featured products */}
           <LaptopShowcase
-            items={featured.map((p) => ({
-              name: p.name,
-              short: SHORT[p.name] ?? p.name,
-              slug: p.slug,
-              price: p.price,
-              badge: p.category === "bundles" ? "Bundle" : undefined,
-            }))}
+            items={featured.map((p) => ({ name: p.name, slug: p.slug }))}
           />
         </div>
       </div>
@@ -170,9 +157,14 @@ export default function StorefrontHero() {
                     <li key={p.slug}>
                       <Link
                         href={`/products/${p.slug}`}
-                        className="group flex items-center justify-between gap-3 py-2.5 text-[15px]"
+                        className="group flex items-center justify-between gap-3 py-2 text-[14px] sm:text-[15px]"
                       >
-                        <span className="min-w-0 truncate font-semibold text-slate-700 group-hover:text-[#0067b8]">{p.name}</span>
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg ${c.tint}`}>
+                            <Image src={getProductBoxImage(p.name)} alt="" width={564} height={780} unoptimized loading="lazy" className="h-7 w-auto" />
+                          </span>
+                          <span className="min-w-0 line-clamp-2 leading-snug font-semibold text-slate-700 group-hover:text-[#0067b8]">{p.name}</span>
+                        </span>
                         <span className="flex-shrink-0 font-extrabold tabular-nums text-[#0b1f3a]">{currentPrice(p.price)}</span>
                       </Link>
                     </li>

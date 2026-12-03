@@ -1,18 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getProductBoxImage } from "../lib/productImage";
-import { currentPrice } from "./PriceTag";
 
 // Hero visual: a modern open laptop whose screen shows the store with the
-// featured products. Built from plain HTML/CSS (no photo), so it's sharp at any
-// size and costs almost nothing to load. Prices come from the catalog.
+// featured product boxes (no prices). Built from plain HTML/CSS (no photo), so it's sharp at any
+// size and costs almost nothing to load.
 
 export interface LaptopItem {
   name: string;
-  short: string;
   slug: string;
-  price: string;
-  badge?: string;
 }
 
 export default function LaptopShowcase({ items }: { items: LaptopItem[] }) {
@@ -35,17 +31,15 @@ export default function LaptopShowcase({ items }: { items: LaptopItem[] }) {
               officialkeyshub.com
             </span>
           </div>
-          {/* the three featured products */}
-          <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 bg-[linear-gradient(180deg,#f6faff,#eaf3ff)] p-2 sm:p-3.5">
+          {/* the three featured products: clean box images only */}
+          <div className="grid grid-cols-3 items-end gap-2 sm:gap-4 bg-[linear-gradient(180deg,#f6faff,#e4f0ff)] px-3 pb-4 pt-5 sm:px-6 sm:pb-6 sm:pt-8">
             {items.map((it) => (
               <Link
                 key={it.slug}
                 href={`/products/${it.slug}`}
-                className="group relative flex flex-col items-center rounded-md sm:rounded-lg bg-white px-1 pb-1.5 pt-2 sm:px-2 sm:pb-2.5 sm:pt-3 text-center shadow-[0_6px_14px_-10px_rgba(11,31,58,0.5)] ring-1 ring-slate-200/80 transition-transform hover:-translate-y-0.5"
+                aria-label={it.name}
+                className="group flex justify-center"
               >
-                {it.badge && (
-                  <span className="absolute left-1 top-1 rounded-full bg-[#e3611f] px-1.5 text-[7px] sm:text-[9px] font-bold leading-[1.6] text-white">{it.badge}</span>
-                )}
                 <Image
                   src={getProductBoxImage(it.name)}
                   alt={`${it.name} box`}
@@ -53,17 +47,11 @@ export default function LaptopShowcase({ items }: { items: LaptopItem[] }) {
                   height={780}
                   unoptimized
                   priority
-                  className="h-[54px] sm:h-[78px] lg:h-[92px] w-auto drop-shadow-[0_6px_8px_rgba(2,40,80,0.25)] transition-transform group-hover:scale-105"
+                  className="h-[92px] sm:h-[132px] lg:h-[156px] w-auto drop-shadow-[0_10px_12px_rgba(2,40,80,0.28)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-[1.03]"
                 />
-                <span className="mt-1.5 line-clamp-1 text-[8.5px] sm:text-[11px] lg:text-xs font-bold leading-tight text-[#0b1f3a]">{it.short}</span>
-                <span className="text-[9.5px] sm:text-[13px] lg:text-sm font-extrabold tabular-nums text-[#0b1f3a]">{currentPrice(it.price)}</span>
-                <span className="mt-1 w-full rounded sm:rounded-md bg-emerald-600 py-[2px] sm:py-1 text-[7.5px] sm:text-[10px] font-bold text-white">Buy now</span>
               </Link>
             ))}
           </div>
-          <p aria-hidden="true" className="border-t border-slate-200 bg-white py-1 sm:py-1.5 text-center text-[7.5px] sm:text-[10px] font-semibold text-slate-500">
-            Emailed after payment · 30-day money-back
-          </p>
         </div>
       </div>
 
