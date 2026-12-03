@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { currentPrice } from "./PriceTag";
 import { getProductByName } from "../lib/blogAds";
 import { getProductFaceImage } from "../lib/productImage";
 import ProductBox3D from "./ProductBox3D";
@@ -47,7 +48,7 @@ export default function MovingProductShowcase() {
                 href={`/products/${win.slug}`}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-extrabold text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-[0_12px_26px_-12px_rgba(5,150,105,0.7)]"
               >
-                Windows 11 Pro {win.price}
+                Windows 11 Pro {currentPrice(win.price)}
               </Link>
             )}
             <Link href="/products" className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl font-bold text-[#0067b8] hover:bg-sky-50">
@@ -62,7 +63,7 @@ export default function MovingProductShowcase() {
               <Link
                 key={it.slug}
                 href={`/products/${it.slug}`}
-                aria-label={`${it.name}, ${it.price}`}
+                aria-label={`${it.name}, ${currentPrice(it.price)}`}
                 className="okh-carousel-slot"
                 style={{ transform: `rotateY(${i * step}deg) translateZ(var(--rad))` }}
               >

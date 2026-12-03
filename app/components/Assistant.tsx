@@ -99,7 +99,7 @@ export default function Assistant() {
     if (pathname !== "/") { setPastHero(true); return; }
     const check = () => {
       const mobile = window.matchMedia("(max-width: 639px)").matches;
-      const hero = document.querySelector("main section");
+      const hero = document.querySelector("[data-hero]") ?? document.querySelector("main section");
       const limit = hero ? hero.getBoundingClientRect().bottom + window.scrollY : 600;
       setPastHero(!mobile || window.scrollY + window.innerHeight * 0.35 > limit);
     };

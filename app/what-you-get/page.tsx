@@ -4,6 +4,13 @@ import Breadcrumb from "../components/Breadcrumb";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import PriceTag, { currentPrice } from "../components/PriceTag";
+import { getProductByName } from "../lib/blogAds";
+import { blackFridayActive } from "../lib/promo";
+
+const WIN = getProductByName("Windows 11 Pro")!;
+const OFFICE = getProductByName("Office 2024 Professional Plus")!;
+const BUNDLE = getProductByName("Windows 11 Pro + Office 2024 Pro Plus Bundle")!;
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://www.officialkeyshub.com/what-you-get" },
@@ -56,8 +63,8 @@ export default function WhatYouGetPage() {
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">Windows 11 Pro</h3>
                     <div className="flex items-baseline justify-center gap-2 mb-4">
-                      <span className="text-3xl font-black text-white">$29.99</span>
-                      <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$199.99</span></span>
+                      <PriceTag price={WIN.price} className="text-3xl font-black text-white" wasClassName="text-white/60 text-sm line-through" />
+                      {!blackFridayActive() && <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{WIN.originalPrice}</span></span>}
                     </div>
                     <Link href="/#products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
                       View Product
@@ -73,8 +80,8 @@ export default function WhatYouGetPage() {
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">Office 2024 Pro Plus</h3>
                     <div className="flex items-baseline justify-center gap-2 mb-4">
-                      <span className="text-3xl font-black text-white">$54.99</span>
-                      <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$439.99</span></span>
+                      <PriceTag price={OFFICE.price} className="text-3xl font-black text-white" wasClassName="text-white/60 text-sm line-through" />
+                      {!blackFridayActive() && <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{OFFICE.originalPrice}</span></span>}
                     </div>
                     <Link href="/#products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
                       View Product
@@ -89,8 +96,8 @@ export default function WhatYouGetPage() {
                     </div>
                     <h3 className="text-xl font-bold text-white mb-2">Windows + Office Bundle</h3>
                     <div className="flex items-baseline justify-center gap-2 mb-4">
-                      <span className="text-3xl font-black text-white">$74.99</span>
-                      <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$639.98</span></span>
+                      <PriceTag price={BUNDLE.price} className="text-3xl font-black text-white" wasClassName="text-white/60 text-sm line-through" />
+                      {!blackFridayActive() && <span className="text-white/60 text-sm" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{BUNDLE.originalPrice}</span></span>}
                     </div>
                     <Link href="/#products" className="inline-block bg-white text-sky-700 px-6 py-2 rounded-lg font-bold hover:bg-gray-100 transition-colors">
                       View Product
@@ -310,8 +317,8 @@ export default function WhatYouGetPage() {
                     </p>
                     <div className="bg-sky-50 rounded-lg p-4 border border-sky-200">
                       <p className="text-sm text-gray-700">
-                        <strong>Popular choices:</strong> Windows 11 Pro ($29.99), Office 2024 Pro Plus ($54.99), 
-                        Windows + Office bundles (save up to 40%)
+                        <strong>Popular choices:</strong> Windows 11 Pro ({currentPrice(WIN.price)}), Office 2024 Pro Plus ({currentPrice(OFFICE.price)}),
+                        and Windows + Office bundles that cost less than buying both
                       </p>
                     </div>
                   </div>

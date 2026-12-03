@@ -3,7 +3,7 @@ import Navbar from "./components/Navbar";
 import PromoBanner from "./components/PromoBanner";
 import FeatureBar from "./components/FeatureBar";
 import Hero3D from "./components/Hero3D";
-import BestSellers3D from "./components/BestSellers3D";
+import StorefrontHero from "./components/StorefrontHero";
 import Products from "./components/Products";
 import MovingProductShowcase from "./components/MovingProductShowcase";
 import TrustBadges from "./components/TrustBadges";
@@ -29,11 +29,13 @@ export default function Home() {
       <Navbar />
       <main>
       <FeatureBar />
-      <Hero3D />
-      <BestSellers3D />
+      {/* Product-first storefront: intro, categories, featured products, trust. */}
+      <StorefrontHero />
       <Products />
       <BlackFridayBundles />
       <MovingProductShowcase />
+      {/* The 3D bundle billboard, now further down the page. */}
+      <Hero3D />
       <TrustBadges />
       <CustomerReviews />
       <ActivationGuideSection />

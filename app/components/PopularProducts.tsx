@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { currentPrice } from "./PriceTag";
 import { catalog, slugify, type CatalogCategory } from "../lib/catalog";
 
 // Server-rendered internal links to top products across every category. The
@@ -60,7 +61,7 @@ export default function PopularProducts() {
               <span className="text-white text-sm font-semibold group-hover:underline underline-offset-2 line-clamp-1">
                 {p.name}
               </span>
-              <span className="text-white text-sm font-bold flex-shrink-0">{p.price}</span>
+              <span className="text-white text-sm font-bold flex-shrink-0">{currentPrice(p.price)}</span>
             </Link>
           ))}
         </div>

@@ -38,12 +38,15 @@ export default function HeroOrbit({ offer }: { offer: BundleOffer }) {
         {/* copy */}
         <div className="order-2 lg:order-1 text-center lg:text-left">
           <p className="text-sky-300 text-xs font-bold uppercase tracking-[0.18em]">Bundle · one PC · lifetime</p>
-          <h1 className="okh-wordmark mt-3 text-[2.6rem] sm:text-5xl md:text-6xl font-extrabold tracking-[-0.035em] leading-[1.02]">
+          <h2 className="okh-wordmark mt-3 text-[2.6rem] sm:text-5xl md:text-6xl font-extrabold tracking-[-0.035em] leading-[1.02]">
             {win.short}
             <span className="block text-[#ff7a3d]">+ {office.short}</span>
-          </h1>
+          </h2>
           <div className="mt-6 flex items-end gap-4 justify-center lg:justify-start">
-            <span className="okh-wordmark text-5xl font-extrabold tabular-nums">{offer.price}</span>
+            <span className="flex flex-col items-start leading-none">
+              {offer.was && <span className="mb-1 text-base font-semibold text-white/50 line-through tabular-nums"><span className="sr-only">Regular price </span>{offer.was}</span>}
+              <span className="okh-wordmark text-5xl font-extrabold tabular-nums">{offer.price}</span>
+            </span>
             <span className="pb-1.5 text-sm text-white/60 text-left leading-tight">
               Separately {offer.separately}
               <br />

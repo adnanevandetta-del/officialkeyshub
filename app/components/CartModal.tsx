@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { getProductImage } from '../lib/productImage';
+import { BF_CODE, BF_PERCENT, blackFridayActive } from '../lib/promo';
+import { currentPrice } from './PriceTag';
 
 interface CartModalProps {
   onClose: () => void;
@@ -14,6 +16,10 @@ interface CartModalProps {
 export default function CartModal({ onClose }: CartModalProps) {
   const { cart, removeFromCart, updateQuantity, cartTotal, clearCart } = useCart();
   const [mounted, setMounted] = useState(false);
+  // Same maths as checkout, which applies the sale code automatically.
+  const onSale = blackFridayActive();
+  const saleDiscount = onSale ? (cartTotal * BF_PERCENT) / 100 : 0;
+  const total = cartTotal - saleDiscount;
 
   // Prevent body scroll when modal is open
   useEffect(() => {
@@ -121,8 +127,9 @@ export default function CartModal({ onClose }: CartModalProps) {
                         </div>
 
                         <div className="flex items-center gap-2 mb-3">
-                          <span className="text-sky-500 font-bold text-lg">{item.price}</span>
-                          {item.originalPrice && (
+                          <span className="text-sky-500 font-bold text-lg">{currentPrice(item.price)}</span>
+                          {onSale && <span className="text-slate-500 text-xs line-through">{item.price}</span>}
+                          {!onSale && item.originalPrice && (
                             <span className="text-slate-500 text-xs" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{item.originalPrice}</span></span>
                           )}
                         </div>
@@ -182,14 +189,16 @@ export default function CartModal({ onClose }: CartModalProps) {
                 <span className="text-slate-400 text-sm">Subtotal</span>
                 <span className="text-white font-semibold">${cartTotal.toFixed(2)}</span>
               </div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-slate-400 text-sm">Tax</span>
-                <span className="text-white font-semibold">Calculated at checkout</span>
-              </div>
+              {onSale && (
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-emerald-400 text-sm font-semibold">Black Friday ({BF_CODE}, {BF_PERCENT}% off)</span>
+                  <span className="text-emerald-400 font-semibold">-${saleDiscount.toFixed(2)}</span>
+                </div>
+              )}
               <div className="border-t border-white/10 pt-2 mt-2">
                 <div className="flex items-center justify-between">
                   <span className="text-white font-bold">Total</span>
-                  <span className="text-2xl font-black text-white">${cartTotal.toFixed(2)}</span>
+                  <span className="text-2xl font-black text-white">${total.toFixed(2)}</span>
                 </div>
               </div>
             </div>

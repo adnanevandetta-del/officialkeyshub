@@ -7,7 +7,8 @@ import { getProductImage, getProductBoxImage } from '../lib/productImage';
 import Link from 'next/link';
 import { catalog, slugify } from '../lib/catalog';
 import { paypalPaymentUrl } from '../lib/payment';
-import { payPrice } from '../lib/promo';
+import { payPrice, blackFridayActive } from '../lib/promo';
+import PriceTag from './PriceTag';
 import BundleBuilder from './BundleBuilder';
 import { recordQuickOrder, priceToNumber } from '../lib/account';
 import UsdtPay from './UsdtPay';
@@ -26,11 +27,6 @@ interface Product {
   outOfStock?: boolean;
 }
 
-// "$47" -> "$47.00", so every card shows prices the same way.
-const money = (p: string) => {
-  const n = parseFloat(p.replace(/[^0-9.]/g, ""));
-  return isFinite(n) ? "$" + n.toFixed(2) : p;
-};
 
 export default function Products() {
   const { addToCart } = useCart();
@@ -234,8 +230,13 @@ export default function Products() {
                   )}
 
                   <div className="mt-auto pt-3 flex items-baseline justify-between gap-2">
-                    <span className="text-lg sm:text-2xl font-extrabold tabular-nums text-[#0b1f3a]">{money(product.price)}</span>
-                    {product.originalPrice && (
+                    {/* Same figure the product page, cart and checkout charge. */}
+                    <PriceTag
+                      price={product.price}
+                      className="text-lg sm:text-2xl font-extrabold tabular-nums text-[#0b1f3a]"
+                      wasClassName="text-xs sm:text-sm text-slate-400 line-through tabular-nums"
+                    />
+                    {!blackFridayActive() && product.originalPrice && (
                       <span className="hidden sm:inline text-xs text-slate-500" title="Microsoft retail price (MSRP)">
                         Retail <span className="line-through">{product.originalPrice}</span>
                       </span>

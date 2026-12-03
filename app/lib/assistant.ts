@@ -1,6 +1,6 @@
 import "server-only";
 import { allProducts, categoryLabel } from "./catalog";
-import { BF_CODE, BF_PERCENT, blackFridayActive, PROMO_PERCENT, VOLUME_MIN, VOLUME_PERCENT } from "./promo";
+import { BF_CODE, BF_PERCENT, bfPrice, blackFridayActive, PROMO_PERCENT, VOLUME_MIN, VOLUME_PERCENT } from "./promo";
 
 // Everything the KEYS assistant knows about the store. It's built from the live
 // catalog and promo settings, so prices and offers in its answers always match
@@ -16,7 +16,7 @@ function catalogText(): string {
   const byCat = new Map<string, string[]>();
   for (const p of allProducts) {
     const label = categoryLabel[p.category] ?? p.category;
-    const price = blackFridayActive() ? `${p.price} (${BF_PERCENT}% off with ${BF_CODE} at checkout)` : p.price;
+    const price = blackFridayActive() ? `${bfPrice(p.price)} sale price (regular ${p.price}; ${BF_PERCENT}% off with ${BF_CODE}, applied automatically)` : p.price;
     const line = `- ${p.name} | ${price} | /products/${p.slug}${p.outOfStock ? " | OUT OF STOCK" : ""}`;
     byCat.set(label, [...(byCat.get(label) ?? []), line]);
   }

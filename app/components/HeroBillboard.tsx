@@ -17,7 +17,8 @@ export interface BundleItem {
 
 export interface BundleOffer {
   slug: string;
-  price: string;
+  price: string; // what the buyer pays now (sale price while the sale runs)
+  was?: string; // regular price, only set during the sale
   items: [BundleItem, BundleItem];
   separately: string; // the two items bought one by one
   save: string; // separately minus bundle price

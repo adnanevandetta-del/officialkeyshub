@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getProductBoxImage } from "../lib/productImage";
+import { getProductByName } from "../lib/blogAds";
+import { blackFridayActive } from "../lib/promo";
+import PriceTag from "./PriceTag";
 
 // Homepage promo for Office 2024 — the upgrade path now that Office 2021
 // support ends (October 13, 2026). Server component; plain links so it is
@@ -9,6 +12,7 @@ const OFFICE_2021_EOS = Date.UTC(2026, 9, 13);
 
 export default function Office2024Promo() {
   const ended = Date.now() >= OFFICE_2021_EOS;
+  const office = getProductByName("Office 2024 Professional Plus");
   return (
     // Microsoft blue, matching the billboard and product cards.
     <section className="bg-[#005A9E] py-14">
@@ -39,8 +43,8 @@ export default function Office2024Promo() {
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-white">$54.99</span>
-                  <span className="text-white/60" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">$439.99</span></span>
+                  {office && <PriceTag price={office.price} className="text-3xl font-black text-white" wasClassName="text-white/60 line-through" />}
+                  {office && !blackFridayActive() && <span className="text-white/60" title="Official retail price (MSRP)"><span className="mr-1 text-[0.65em] font-semibold uppercase tracking-wide">MSRP</span><span className="line-through">{office.originalPrice}</span></span>}
                 </div>
                 <Link
                   href="/products/office-2024-professional-plus"

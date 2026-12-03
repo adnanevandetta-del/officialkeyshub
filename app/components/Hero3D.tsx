@@ -2,6 +2,8 @@ import { getProductByName } from "../lib/blogAds";
 import { getProductFaceImage } from "../lib/productImage";
 import { type BundleOffer } from "./HeroBillboard";
 import HeroOrbit from "./HeroOrbit";
+import { currentPrice } from "./PriceTag";
+import { blackFridayActive } from "../lib/promo";
 
 const BUNDLE = "Windows 11 Pro + Office 2024 Pro Plus Bundle";
 const ITEMS = [
@@ -19,19 +21,22 @@ export default function Hero3D() {
   const parts = ITEMS.map((it) => ({ it, p: getProductByName(it.name) }));
   if (!bundle || parts.some((x) => !x.p)) return null;
 
-  const separately = parts.reduce((sum, x) => sum + num(x.p!.price), 0);
-  const save = separately - num(bundle.price);
+  // Use the prices a buyer pays right now (sale prices while the sale runs),
+  // so the billboard matches the product page, cart and checkout.
+  const separately = parts.reduce((sum, x) => sum + num(currentPrice(x.p!.price)), 0);
+  const save = separately - num(currentPrice(bundle.price));
   if (save <= 0) return null; // never advertise a "saving" that isn't one
 
   const offer: BundleOffer = {
     slug: bundle.slug,
-    price: bundle.price,
+    price: currentPrice(bundle.price),
+    was: blackFridayActive() ? bundle.price : undefined,
     separately: usd(separately),
     save: usd(save),
     items: parts.map(({ it, p }) => ({
       name: p!.name,
       short: it.short,
-      price: p!.price,
+      price: currentPrice(p!.price),
       image: getProductFaceImage(p!.name),
       accent: it.accent,
       perks: it.perks,
