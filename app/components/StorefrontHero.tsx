@@ -74,7 +74,6 @@ const TRUST: { icon: "mail" | "refund" | "lock" | "shieldCheck"; title: string; 
 
 export default function StorefrontHero() {
   const featured = FEATURED.map((n) => getProductByName(n)).filter(Boolean) as NonNullable<ReturnType<typeof getProductByName>>[];
-  const bundle = featured.find((p) => p.category === "bundles");
 
   return (
     <section className="relative bg-white">
@@ -114,14 +113,6 @@ export default function StorefrontHero() {
               >
                 Browse products <LineIcon name="arrowRight" className="h-4 w-4" />
               </Link>
-              {bundle && (
-                <Link
-                  href={`/products/${bundle.slug}`}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-[#0067b8] border border-[#0067b8]/25 bg-white hover:bg-sky-50 transition-colors"
-                >
-                  Windows 11 Pro + Office 2024 · {currentPrice(bundle.price)}
-                </Link>
-              )}
             </div>
           </div>
 
