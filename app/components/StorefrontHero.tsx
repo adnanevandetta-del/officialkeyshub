@@ -18,20 +18,20 @@ import LaptopShowcase from "./LaptopShowcase";
 const NAV: { label: string; href: string; hover: string }[] = [
   { label: "Windows", href: "/products#windows", hover: "hover:bg-[#e8f2fc] hover:text-[#0067b8] hover:after:bg-[#0067b8]" },
   { label: "Office", href: "/products#office", hover: "hover:bg-[#fdeee5] hover:text-[#d24f12] hover:after:bg-[#e3611f]" },
-  { label: "Server", href: "/products#server", hover: "hover:bg-[#eeedfd] hover:text-[#4f46e5] hover:after:bg-[#4f46e5]" },
-  { label: "Visio", href: "/products#visio", hover: "hover:bg-[#e9eefa] hover:text-[#3955a3] hover:after:bg-[#3955a3]" },
-  { label: "Project", href: "/products#project", hover: "hover:bg-[#e7f3e8] hover:text-[#31752f] hover:after:bg-[#31752f]" },
-  { label: "SQL Server", href: "/products#sql", hover: "hover:bg-[#fbeaea] hover:text-[#b91c1c] hover:after:bg-[#b91c1c]" },
+  { label: "Server", href: "/products#server", hover: "hover:bg-[#eaf1f9] hover:text-[#2f6fb0] hover:after:bg-[#2f6fb0]" },
+  { label: "Visio", href: "/products#visio", hover: "hover:bg-[#e6f5f3] hover:text-[#0f766e] hover:after:bg-[#0f9488]" },
+  { label: "Project", href: "/products#project", hover: "hover:bg-[#e8f6ec] hover:text-[#15803d] hover:after:bg-[#16a34a]" },
+  { label: "SQL Server", href: "/products#sql", hover: "hover:bg-[#fbeceb] hover:text-[#b0332a] hover:after:bg-[#c0392b]" },
   { label: "Bundles", href: "/products#bundles", hover: "hover:bg-[#f1ebfe] hover:text-[#7c3aed] hover:after:bg-[#7c3aed]" },
   { label: "Support", href: "/faq", hover: "hover:bg-emerald-50 hover:text-emerald-700 hover:after:bg-emerald-600" },
 ];
 
 // "Shop by category": no pictures, just each category's most popular picks with
 // the price a buyer pays today, so people can jump straight to a product.
-const CATEGORIES: { cat: CatalogCategory; title: string; blurb: string; tint: string; picks: string[] }[] = [
-  { cat: "windows", title: "Windows", blurb: "Windows 11 & 10, Home and Pro", tint: "bg-[#eaf4ff]", picks: ["Windows 11 Pro", "Windows 11 Home", "Windows 10 Pro"] },
-  { cat: "office", title: "Microsoft Office", blurb: "Office 2024, 2021 & 2019", tint: "bg-[#fff1ea]", picks: ["Office 2024 Professional Plus", "Office Home 2024", "Office 2021 Professional Plus"] },
-  { cat: "server", title: "Windows Server", blurb: "Server 2025, 2022 & 2019", tint: "bg-[#eef1ff]", picks: ["Windows Server 2025 Standard", "Windows Server 2022 Standard", "Windows Server 2019 Standard"] },
+const CATEGORIES: { cat: CatalogCategory; title: string; blurb: string; tint: string; card: string; name: string; more: string; picks: string[] }[] = [
+  { cat: "windows", title: "Windows", blurb: "Windows 11 & 10, Home and Pro", tint: "bg-[#eaf4ff]", card: "hover:border-[#0067b8]/50 hover:shadow-[0_18px_40px_-22px_rgba(0,103,184,0.55)]", name: "group-hover:text-[#0067b8]", more: "text-[#0067b8] hover:bg-[#e8f2fc]", picks: ["Windows 11 Pro", "Windows 11 Home", "Windows 10 Pro"] },
+  { cat: "office", title: "Microsoft Office", blurb: "Office 2024, 2021 & 2019", tint: "bg-[#fff1ea]", card: "hover:border-[#e3611f]/50 hover:shadow-[0_18px_40px_-22px_rgba(227,97,31,0.55)]", name: "group-hover:text-[#d24f12]", more: "text-[#d24f12] hover:bg-[#fdeee5]", picks: ["Office 2024 Professional Plus", "Office Home 2024", "Office 2021 Professional Plus"] },
+  { cat: "server", title: "Windows Server", blurb: "Server 2025, 2022 & 2019", tint: "bg-[#eaf1f9]", card: "hover:border-[#2f6fb0]/50 hover:shadow-[0_18px_40px_-22px_rgba(47,111,176,0.55)]", name: "group-hover:text-[#2f6fb0]", more: "text-[#2f6fb0] hover:bg-[#eaf1f9]", picks: ["Windows Server 2025 Standard", "Windows Server 2022 Standard", "Windows Server 2019 Standard"] },
 ];
 
 const FEATURED = [
@@ -150,7 +150,7 @@ export default function StorefrontHero() {
             const picks = c.picks.map((n) => getProductByName(n)).filter(Boolean) as NonNullable<ReturnType<typeof getProductByName>>[];
             const count = catalog[c.cat].length;
             return (
-              <div key={c.cat} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 pt-6 sm:p-5 sm:pt-7 shadow-[0_16px_36px_-28px_rgba(11,31,58,0.5)]">
+              <div key={c.cat} className={`flex flex-col rounded-2xl border border-slate-200 bg-white p-4 pt-6 sm:p-5 sm:pt-7 shadow-[0_16px_36px_-28px_rgba(11,31,58,0.5)] transition-[border-color,box-shadow] duration-200 ${c.card}`}>
                 <div className="flex flex-col items-center text-center">
                   <span className="flex h-16 w-16 items-center justify-center rounded-[20px] bg-white ring-1 ring-slate-200 shadow-[0_10px_22px_-12px_rgba(11,31,58,0.45),inset_0_-3px_0_rgba(15,23,42,0.06)]">
                     <Image src={getProductIcon(c.picks[0])} alt="" width={260} height={260} unoptimized loading="lazy" className="h-10 w-10" />
@@ -169,7 +169,7 @@ export default function StorefrontHero() {
                           <span className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg ${c.tint}`}>
                             <Image src={getProductBoxImage(p.name)} alt="" width={564} height={780} unoptimized loading="lazy" className="h-7 w-auto" />
                           </span>
-                          <span className="min-w-0 line-clamp-2 leading-snug font-semibold text-slate-700 group-hover:text-[#0067b8]">{p.name}</span>
+                          <span className={`min-w-0 line-clamp-2 leading-snug font-semibold text-slate-700 transition-colors ${c.name}`}>{p.name}</span>
                         </span>
                         <span className="flex-shrink-0 font-extrabold tabular-nums text-[#0b1f3a]">{currentPrice(p.price)}</span>
                       </Link>
@@ -178,7 +178,7 @@ export default function StorefrontHero() {
                 </ul>
                 <Link
                   href={`/products#${c.cat}`}
-                  className="mt-3 flex items-center justify-center gap-1 rounded-xl bg-slate-50 py-2 text-sm font-bold text-[#0067b8] hover:bg-sky-50 hover:text-[#004e8c]"
+                  className={`mt-3 flex items-center justify-center gap-1 rounded-xl bg-slate-50 py-2 text-sm font-bold transition-colors ${c.more}`}
                 >
                   See all {count} <LineIcon name="arrowRight" className="h-3.5 w-3.5" />
                 </Link>
