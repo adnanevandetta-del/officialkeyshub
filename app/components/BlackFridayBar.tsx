@@ -12,9 +12,8 @@ import BfCodeButton from "./BfCodeButton";
 export default function BlackFridayBar() {
   const pathname = usePathname();
 
-  // Not on the homepage (the sale shows there once, in the bundles section),
-  // the deals page itself, or admin.
-  if (pathname === "/" || pathname?.startsWith("/admin") || pathname === "/black-friday" || pathname === "/hero-preview") return null;
+  // Everywhere except the deals page itself and admin.
+  if (pathname?.startsWith("/admin") || pathname === "/black-friday" || pathname === "/hero-preview") return null;
 
   return (
     <div className="relative z-[150] bf-bar text-white border-b border-[#f2c94c]/30">

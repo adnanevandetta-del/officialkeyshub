@@ -65,16 +65,20 @@ function componentsOf(name: string): string[] {
 
 // --- realistic product logos (drawn centred on the origin, ~±100) ---
 
-// Microsoft Office folded-ribbon mark in the classic all-orange colours
-// (light-orange portal + deep-orange fold).
+// Office suite mark: our own design, not Microsoft's logo. A glossy orange
+// tile with two stacked white documents (the "suite"), the front one with a
+// folded corner and text lines.
 const officeRibbon = `
   <g>
-    <rect x="-73" y="-142" width="200" height="285" rx="44" fill="url(#oPanel)"/>
-    <rect x="-21" y="-76" width="96" height="150" rx="26" fill="#ffffff"/>
-    <path d="M-41 -128 L-29 -122 L-29 136 L-41 136 Z" fill="#7c2d12" opacity="0.32" filter="url(#foldShadow)"/>
-    <path d="M-127 -88 L-41 -128 L-41 126 Q-41 143 -58 143 L-110 143 Q-127 143 -127 126 Z" fill="url(#oFold)"/>
-    <path d="M-127 -88 L-41 -128 L-41 -112 L-127 -72 Z" fill="#ffffff" opacity="0.18"/>
-    <rect x="-127" y="-88" width="8" height="208" rx="4" fill="#ffffff" opacity="0.14"/>
+    <rect x="-118" y="-118" width="236" height="236" rx="58" fill="url(#oFold)"/>
+    <rect x="-118" y="-118" width="236" height="236" rx="58" fill="url(#oPanel)" opacity="0.55"/>
+    <path d="M-104 -60 Q-104 -104 -60 -104 L60 -104 Q104 -104 104 -60 L104 -40 Q0 -8 -104 -40 Z" fill="#ffffff" opacity="0.16"/>
+    <rect x="-58" y="-78" width="98" height="128" rx="14" fill="#ffffff" opacity="0.45"/>
+    <path d="M-34 -54 L26 -54 L58 -22 L58 70 Q58 82 46 82 L-34 82 Q-46 82 -46 70 L-46 -42 Q-46 -54 -34 -54 Z" fill="#ffffff"/>
+    <path d="M26 -54 L26 -30 Q26 -22 34 -22 L58 -22 Z" fill="#f6c3a5"/>
+    <rect x="-28" y="-6" width="66" height="9" rx="4.5" fill="#e3611f" opacity="0.85"/>
+    <rect x="-28" y="16" width="66" height="9" rx="4.5" fill="#e3611f" opacity="0.55"/>
+    <rect x="-28" y="38" width="44" height="9" rx="4.5" fill="#e3611f" opacity="0.55"/>
   </g>`;
 
 // Authentic Windows 11 four-pane mark (flat squares, Windows blue).

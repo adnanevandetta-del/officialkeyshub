@@ -15,15 +15,16 @@ import Badge3D, { type BadgeTone } from "./Badge3D";
 // always matches the product page, cart and checkout.
 // Colours: emerald = buy actions, Microsoft blue = links, Office orange = accent.
 
-const NAV: { label: string; href: string }[] = [
-  { label: "Windows", href: "/products#windows" },
-  { label: "Office", href: "/products#office" },
-  { label: "Server", href: "/products#server" },
-  { label: "Visio", href: "/products#visio" },
-  { label: "Project", href: "/products#project" },
-  { label: "SQL Server", href: "/products#sql" },
-  { label: "Bundles", href: "/products#bundles" },
-  { label: "Support", href: "/faq" },
+// Each category lights up in its own colour on hover.
+const NAV: { label: string; href: string; hover: string }[] = [
+  { label: "Windows", href: "/products#windows", hover: "hover:bg-[#e8f2fc] hover:text-[#0067b8] hover:after:bg-[#0067b8]" },
+  { label: "Office", href: "/products#office", hover: "hover:bg-[#fdeee5] hover:text-[#d24f12] hover:after:bg-[#e3611f]" },
+  { label: "Server", href: "/products#server", hover: "hover:bg-[#eeedfd] hover:text-[#4f46e5] hover:after:bg-[#4f46e5]" },
+  { label: "Visio", href: "/products#visio", hover: "hover:bg-[#e9eefa] hover:text-[#3955a3] hover:after:bg-[#3955a3]" },
+  { label: "Project", href: "/products#project", hover: "hover:bg-[#e7f3e8] hover:text-[#31752f] hover:after:bg-[#31752f]" },
+  { label: "SQL Server", href: "/products#sql", hover: "hover:bg-[#fbeaea] hover:text-[#b91c1c] hover:after:bg-[#b91c1c]" },
+  { label: "Bundles", href: "/products#bundles", hover: "hover:bg-[#f1ebfe] hover:text-[#7c3aed] hover:after:bg-[#7c3aed]" },
+  { label: "Support", href: "/faq", hover: "hover:bg-emerald-50 hover:text-emerald-700 hover:after:bg-emerald-600" },
 ];
 
 // "Shop by category": no pictures, just each category's most popular picks with
@@ -125,7 +126,7 @@ export default function StorefrontHero() {
               <li key={n.label} className="flex-shrink-0">
                 <Link
                   href={n.href}
-                  className="inline-flex items-center rounded-lg px-2.5 sm:px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-sky-50 hover:text-[#0067b8] transition-colors"
+                  className={`relative inline-flex items-center rounded-lg px-2.5 sm:px-3 py-1.5 text-sm font-semibold text-slate-700 transition-colors after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-[2px] after:rounded-full after:bg-transparent after:transition-colors ${n.hover}`}
                 >
                   {n.label}
                 </Link>
@@ -139,8 +140,8 @@ export default function StorefrontHero() {
       <div data-hero className="relative overflow-hidden bg-[linear-gradient(115deg,#ffffff_0%,#ffffff_45%,#eef6ff_75%,#e2efff_100%)]">
         <div className="max-w-7xl mx-auto px-4 pt-8 pb-10 sm:pt-12 lg:py-16 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-6 items-center">
           <div className="text-center lg:text-left">
-            <p className="text-[#e3611f] text-xs sm:text-sm font-bold uppercase tracking-[0.14em]">Windows · Office · Server licenses</p>
-            <h1 className="okh-wordmark mt-3 text-[2.15rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-[-0.03em] text-[#0b1f3a]">
+            <p className="hidden sm:block text-[#e3611f] text-sm font-bold uppercase tracking-[0.14em]">Windows · Office · Server licenses</p>
+            <h1 className="okh-wordmark sm:mt-3 text-[2.15rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-[-0.03em] text-[#0b1f3a]">
               Power your PC with the right Microsoft software
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0">
