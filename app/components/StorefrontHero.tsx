@@ -2,12 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { catalog, type CatalogCategory } from "../lib/catalog";
 import { getProductByName } from "../lib/blogAds";
-import { getProductBoxImage } from "../lib/productImage";
+import { getProductBoxImage, getProductIcon } from "../lib/productImage";
 import LineIcon from "./LineIcon";
 import PriceTag, { currentPrice } from "./PriceTag";
 import AddToCartButton from "./AddToCartButton";
 import LaptopShowcase from "./LaptopShowcase";
-import Badge3D, { type BadgeTone } from "./Badge3D";
 
 // Homepage top: a clean, product-first storefront. Intro + quick category
 // links, "Shop by category", and two shelves of products.
@@ -29,37 +28,11 @@ const NAV: { label: string; href: string; hover: string }[] = [
 
 // "Shop by category": no pictures, just each category's most popular picks with
 // the price a buyer pays today, so people can jump straight to a product.
-const CATEGORIES: { cat: CatalogCategory; title: string; blurb: string; tone: BadgeTone; tint: string; picks: string[] }[] = [
-  { cat: "windows", title: "Windows", blurb: "Windows 11 & 10, Home and Pro", tone: "blue", tint: "bg-[#eaf4ff]", picks: ["Windows 11 Pro", "Windows 11 Home", "Windows 10 Pro"] },
-  { cat: "office", title: "Microsoft Office", blurb: "Office 2024, 2021 & 2019", tone: "orange", tint: "bg-[#fff1ea]", picks: ["Office 2024 Professional Plus", "Office Home 2024", "Office 2021 Professional Plus"] },
-  { cat: "server", title: "Windows Server", blurb: "Server 2025, 2022 & 2019", tone: "indigo", tint: "bg-[#eef1ff]", picks: ["Windows Server 2025 Standard", "Windows Server 2022 Standard", "Windows Server 2019 Standard"] },
+const CATEGORIES: { cat: CatalogCategory; title: string; blurb: string; tint: string; picks: string[] }[] = [
+  { cat: "windows", title: "Windows", blurb: "Windows 11 & 10, Home and Pro", tint: "bg-[#eaf4ff]", picks: ["Windows 11 Pro", "Windows 11 Home", "Windows 10 Pro"] },
+  { cat: "office", title: "Microsoft Office", blurb: "Office 2024, 2021 & 2019", tint: "bg-[#fff1ea]", picks: ["Office 2024 Professional Plus", "Office Home 2024", "Office 2021 Professional Plus"] },
+  { cat: "server", title: "Windows Server", blurb: "Server 2025, 2022 & 2019", tint: "bg-[#eef1ff]", picks: ["Windows Server 2025 Standard", "Windows Server 2022 Standard", "Windows Server 2019 Standard"] },
 ];
-
-// Simple line glyphs for the category headers (drawn here, not brand logos).
-function CategoryGlyph({ cat, className = "" }: { cat: CatalogCategory; className?: string }) {
-  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, className, "aria-hidden": true };
-  if (cat === "office")
-    return (
-      <svg {...common}>
-        <path d="M7 3.5h7l4 4v13H7z" />
-        <path d="M14 3.5v4h4M10 12h5M10 15.5h5" />
-      </svg>
-    );
-  if (cat === "server")
-    return (
-      <svg {...common}>
-        <rect x="4" y="4" width="16" height="6.5" rx="1.5" />
-        <rect x="4" y="13.5" width="16" height="6.5" rx="1.5" />
-        <path d="M8 7.25h.01M8 16.75h.01M12 7.25h4M12 16.75h4" />
-      </svg>
-    );
-  return (
-    <svg {...common}>
-      <rect x="3.5" y="5" width="17" height="11.5" rx="1.5" />
-      <path d="M9 20h6M12 16.5V20" />
-    </svg>
-  );
-}
 
 const FEATURED = [
   "Windows 11 Pro",
@@ -179,9 +152,9 @@ export default function StorefrontHero() {
             return (
               <div key={c.cat} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 pt-6 sm:p-5 sm:pt-7 shadow-[0_16px_36px_-28px_rgba(11,31,58,0.5)]">
                 <div className="flex flex-col items-center text-center">
-                  <Badge3D tone={c.tone} className="h-16 w-16 rounded-[20px]">
-                    <CategoryGlyph cat={c.cat} className="h-8 w-8" />
-                  </Badge3D>
+                  <span className="flex h-16 w-16 items-center justify-center rounded-[20px] bg-white ring-1 ring-slate-200 shadow-[0_10px_22px_-12px_rgba(11,31,58,0.45),inset_0_-3px_0_rgba(15,23,42,0.06)]">
+                    <Image src={getProductIcon(c.picks[0])} alt="" width={260} height={260} unoptimized loading="lazy" className="h-10 w-10" />
+                  </span>
                   <h3 className="mt-4 font-extrabold text-[#0b1f3a] text-lg leading-tight">{c.title}</h3>
                   <p className="mt-0.5 text-sm text-slate-500">{c.blurb}</p>
                 </div>

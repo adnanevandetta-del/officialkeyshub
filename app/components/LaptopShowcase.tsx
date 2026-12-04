@@ -47,14 +47,14 @@ export default function LaptopShowcase({ items }: { items: LaptopItem[] }) {
           </div>
 
           {/* activation notice */}
-          <div className="relative mx-auto mt-3 mb-2.5 sm:mt-5 sm:mb-4 w-[86%] rounded-md sm:rounded-lg bg-white/95 px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.5)] ring-1 ring-white/60">
-            <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="relative mx-auto mt-3 mb-2.5 sm:mt-5 sm:mb-4 w-[86%] px-2.5 py-1.5 sm:px-3.5 sm:py-2.5">
+            <div className="flex items-center justify-center gap-2 sm:gap-2.5">
               <span className="flex h-5 w-5 sm:h-7 sm:w-7 flex-shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3 sm:h-4 sm:w-4" aria-hidden="true">
                   <path d="m5 12.5 4.5 4.5L19 7.5" />
                 </svg>
               </span>
-              <span className="text-[10px] sm:text-[14px] font-extrabold leading-tight text-[#0b1f3a]">Windows is activated</span>
+              <span className="text-[10px] sm:text-[14px] font-extrabold leading-tight text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]">Windows is activated</span>
             </div>
           </div>
 

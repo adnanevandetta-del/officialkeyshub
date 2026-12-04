@@ -25,3 +25,8 @@ export function getProductBoxImage(name: string): string {
 export function getProductFaceImage(name: string): string {
   return `/api/product-image?name=${encodeURIComponent(imageName(name))}&face=1&v=${IMG_VERSION}`;
 }
+
+// Just the product's own icon (no box), for small badges.
+export function getProductIcon(name: string): string {
+  return `/api/product-image?name=${encodeURIComponent(imageName(name))}&icon=1&v=${IMG_VERSION}`;
+}

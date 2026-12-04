@@ -225,6 +225,9 @@ export function GET(req: NextRequest) {
   // face=1: just the cover, edge to edge (no shadow, square corners, light
   // brand tint), for the front face of the homepage's 3D boxes.
   const faceOnly = req.nextUrl.searchParams.get("face") === "1";
+  // icon=1: just the product's own icon (Windows panes, Office mark, server
+  // stack...) on a transparent square, for small badges.
+  const iconOnly = req.nextUrl.searchParams.get("icon") === "1";
   const meta = metaFor(name);
   const { accent, accent2 } = meta;
   const { svg: logoSvg, scale: logoScale } = logoFor(meta);
@@ -298,6 +301,22 @@ export function GET(req: NextRequest) {
   const w = faceOnly ? 520 : boxOnly ? 564 : 600;
   const h = faceOnly ? 720 : boxOnly ? 780 : 800;
   const rx = faceOnly ? 0 : 14;
+
+  if (iconOnly) {
+    const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -130 260 260" width="260" height="260" role="img" aria-label="${esc(meta.brand)} icon">
+  <defs>
+    <linearGradient id="winGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0095f7"/><stop offset="1" stop-color="#0061bd"/></linearGradient>
+    <linearGradient id="oPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1872e"/><stop offset="1" stop-color="#e14a0f"/></linearGradient>
+    <linearGradient id="oFold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ea5a1f"/><stop offset="0.55" stop-color="#d83b01"/><stop offset="1" stop-color="#b33103"/></linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${accent}"/><stop offset="1" stop-color="${accent2}"/></linearGradient>
+    <filter id="foldShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <g transform="scale(${(logoScale * 1.25).toFixed(3)})">${logoSvg}</g>
+</svg>`;
+    return new Response(icon, {
+      headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=31536000, immutable" },
+    });
+  }
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}" role="img" aria-label="${esc(name)} — Official Keys Hub">
   <defs>
