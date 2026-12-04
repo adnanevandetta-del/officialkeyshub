@@ -6,7 +6,7 @@ import { getProductBoxImage, getProductIcon } from "../lib/productImage";
 import LineIcon from "./LineIcon";
 import PriceTag, { currentPrice } from "./PriceTag";
 import CardBuyButtons from "./CardBuyButtons";
-import LaptopShowcase from "./LaptopShowcase";
+import LaptopBoot from "./LaptopBoot";
 
 // Homepage top: a clean, product-first storefront. Intro + quick category
 // links, "Shop by category", and two shelves of products.
@@ -132,7 +132,7 @@ export default function StorefrontHero() {
           </div>
 
           {/* laptop showing the featured products */}
-          <LaptopShowcase
+          <LaptopBoot
             items={featured.map((p) => ({ name: p.name, slug: p.slug }))}
           />
 
