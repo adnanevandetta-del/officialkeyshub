@@ -43,14 +43,14 @@ export default function CardBuyButtons({
         }}
         aria-label={`Add ${name} to cart`}
         title="Add to cart"
-        className="group/cart relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-slate-50 text-slate-600 transition-all hover:-rotate-6 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 active:scale-90"
+        className="group/cart relative flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-[0_10px_22px_-12px_rgba(5,150,105,0.9)] transition-all hover:-rotate-6 hover:bg-emerald-700 active:scale-90"
       >
         <i className={`fas ${added ? "fa-cart-shopping" : "fa-cart-plus"} text-base transition-transform group-hover/cart:scale-110`} aria-hidden="true" />
         {added > 0 && (
           <span
             key={added}
             aria-hidden="true"
-            className="okh-pop pointer-events-none absolute -right-1.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-500 px-1 text-[10px] font-black text-white ring-2 ring-white"
+            className="okh-pop pointer-events-none absolute -right-1.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-700 px-1 text-[10px] font-black text-white ring-2 ring-white"
           >
             +1
           </span>
