@@ -55,7 +55,7 @@ export default function HeroOrbit({ offer }: { offer: BundleOffer }) {
           </div>
           <div className="mt-7 flex justify-center lg:justify-start">
             <Link href={`/products/${offer.slug}`} className="ho-btn">
-              Buy now <i className="fas fa-arrow-right text-sm" aria-hidden="true" />
+              <i className="fab fa-paypal" aria-hidden="true" /> Buy now
             </Link>
           </div>
           <div className="mt-6 flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2 text-[13px] text-white/70">
@@ -121,7 +121,7 @@ const CSS = `
 @keyframes ho-breathe{0%,100%{opacity:.8;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
 .ho-shadow{position:absolute;left:50%;bottom:34px;width:340px;height:50px;margin-left:-170px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(4px)}
 .ho-pool{position:absolute;left:50%;bottom:22px;width:420px;height:70px;margin-left:-210px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,61,.4),rgba(40,140,255,.2) 55%,transparent);filter:blur(10px);pointer-events:none}
-.ho-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:.8rem;font-weight:800;color:#fff;background:linear-gradient(90deg,#10b981,#059669);box-shadow:0 12px 26px -12px rgba(5,150,105,.8);transition:transform .2s}
+.ho-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:.8rem;font-weight:800;color:#fff;background:#1d4ed8;box-shadow:0 12px 26px -12px rgba(29,78,216,.9);transition:transform .2s}
 .ho-btn:hover{transform:translateY(-2px)}
 /* Phones: less turn, ring kept inside the frame, lights centred on the boxes. */
 @media (max-width:640px){

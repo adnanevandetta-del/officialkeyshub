@@ -124,9 +124,9 @@ export function BlogShopStrip({
                   </div>
                   <Link
                     href={href}
-                    className="px-4 py-2 rounded-lg bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white text-sm font-black transition-all"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 shadow-[0_10px_22px_-12px_rgba(29,78,216,0.9)] text-white text-sm font-black transition-all"
                   >
-                    Buy now
+                    <i className="fab fa-paypal" aria-hidden="true"></i> Buy now
                   </Link>
                 </div>
               </div>

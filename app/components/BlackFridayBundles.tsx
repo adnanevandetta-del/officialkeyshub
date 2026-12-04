@@ -116,9 +116,9 @@ export default function BlackFridayBundles({ heading = true }: { heading?: boole
               </p>
               <Link
                 href={`/products/${r.p.slug}`}
-                className="mt-5 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-extrabold transition-colors"
+                className="mt-5 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 shadow-[0_10px_22px_-12px_rgba(29,78,216,0.9)] text-white font-extrabold transition-colors"
               >
-                Buy now <i className="fas fa-arrow-right text-sm" aria-hidden="true"></i>
+                <i className="fab fa-paypal" aria-hidden="true"></i> Buy now
               </Link>
             </div>
           ))}

@@ -61,7 +61,7 @@ export default function ProductBuySection({
           rel="noopener noreferrer"
           className="press-3d w-full h-12 rounded-xl font-black text-white text-base transition-all shadow-lg inline-flex items-center justify-center gap-2 bg-blue-700 hover:bg-blue-800"
         >
-          <i className="fas fa-credit-card"></i> Buy Now — {pay}
+          <i className="fab fa-paypal"></i> Buy Now — {pay}
         </a>
 
         <div className="grid grid-cols-2 gap-3">

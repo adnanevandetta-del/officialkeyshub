@@ -120,7 +120,8 @@ export default function StorefrontHero() {
             <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0">
               Lifetime license keys for one PC, emailed after payment. Activate on Microsoft&apos;s servers, with a 30-day money-back guarantee.
             </p>
-            <div className="mt-7 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            {/* computers: button under the text */}
+            <div className="mt-7 hidden lg:flex gap-3 justify-start">
               <Link
                 href="/products"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-[0_14px_28px_-14px_rgba(5,150,105,0.85)] transition-colors"
@@ -134,6 +135,16 @@ export default function StorefrontHero() {
           <LaptopShowcase
             items={featured.map((p) => ({ name: p.name, slug: p.slug }))}
           />
+
+          {/* phones and tablets: button under the laptop */}
+          <div className="-mt-2 flex flex-col sm:flex-row justify-center lg:hidden">
+              <Link
+                href="/products"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-[0_14px_28px_-14px_rgba(5,150,105,0.85)] transition-colors"
+              >
+                Browse products <LineIcon name="arrowRight" className="h-4 w-4" />
+              </Link>
+          </div>
         </div>
       </div>
 

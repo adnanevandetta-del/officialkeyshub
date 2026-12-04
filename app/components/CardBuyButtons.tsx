@@ -33,7 +33,7 @@ export default function CardBuyButtons({
         rel="noopener noreferrer"
         className="press-3d flex-1 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-blue-700 text-base font-extrabold text-white shadow-[0_10px_22px_-12px_rgba(29,78,216,0.9)] transition-colors hover:bg-blue-800"
       >
-        <i className="fas fa-bolt text-sm" aria-hidden="true" /> Buy Now
+        <i className="fab fa-paypal" aria-hidden="true" /> Buy Now
       </a>
       <button
         type="button"
