@@ -7,6 +7,7 @@ import LineIcon from "./LineIcon";
 import PriceTag, { currentPrice } from "./PriceTag";
 import AddToCartButton from "./AddToCartButton";
 import LaptopShowcase from "./LaptopShowcase";
+import Badge3D, { type BadgeTone } from "./Badge3D";
 
 // Homepage top: a clean, product-first storefront. Intro + quick category
 // links, "Shop by category", three featured products and a short trust strip.
@@ -27,15 +28,15 @@ const NAV: { label: string; href: string }[] = [
 
 // "Shop by category": no pictures, just each category's most popular picks with
 // the price a buyer pays today, so people can jump straight to a product.
-const CATEGORIES: { cat: CatalogCategory; title: string; accent: string; tint: string; picks: string[] }[] = [
-  { cat: "windows", title: "Windows", accent: "text-[#0067b8]", tint: "bg-[#eaf4ff]", picks: ["Windows 11 Pro", "Windows 11 Home", "Windows 10 Pro"] },
-  { cat: "office", title: "Microsoft Office", accent: "text-[#e3611f]", tint: "bg-[#fff1ea]", picks: ["Office 2024 Professional Plus", "Office Home 2024", "Office 2021 Professional Plus"] },
-  { cat: "server", title: "Windows Server", accent: "text-[#4f46e5]", tint: "bg-[#eef1ff]", picks: ["Windows Server 2025 Standard", "Windows Server 2022 Standard", "Windows Server 2019 Standard"] },
+const CATEGORIES: { cat: CatalogCategory; title: string; blurb: string; tone: BadgeTone; tint: string; picks: string[] }[] = [
+  { cat: "windows", title: "Windows", blurb: "Windows 11 & 10, Home and Pro", tone: "blue", tint: "bg-[#eaf4ff]", picks: ["Windows 11 Pro", "Windows 11 Home", "Windows 10 Pro"] },
+  { cat: "office", title: "Microsoft Office", blurb: "Office 2024, 2021 & 2019", tone: "orange", tint: "bg-[#fff1ea]", picks: ["Office 2024 Professional Plus", "Office Home 2024", "Office 2021 Professional Plus"] },
+  { cat: "server", title: "Windows Server", blurb: "Server 2025, 2022 & 2019", tone: "indigo", tint: "bg-[#eef1ff]", picks: ["Windows Server 2025 Standard", "Windows Server 2022 Standard", "Windows Server 2019 Standard"] },
 ];
 
 // Simple line glyphs for the category headers (drawn here, not brand logos).
 function CategoryGlyph({ cat, className = "" }: { cat: CatalogCategory; className?: string }) {
-  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, className, "aria-hidden": true };
+  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, className, "aria-hidden": true };
   if (cat === "office")
     return (
       <svg {...common}>
@@ -65,11 +66,12 @@ const FEATURED = [
   "Windows 11 Pro + Office 2024 Pro Plus Bundle",
 ];
 
-const TRUST: { icon: "mail" | "refund" | "lock" | "shieldCheck"; title: string; sub: string }[] = [
-  { icon: "mail", title: "Emailed after payment", sub: "Usually within minutes" },
-  { icon: "lock", title: "Secure checkout", sub: "Card or PayPal, or USDT" },
-  { icon: "refund", title: "30-day money-back", sub: "If a key won't activate" },
-  { icon: "shieldCheck", title: "Lifetime license", sub: "Pay once, no subscription" },
+// Shop promises, in the order buyers ask about them.
+const TRUST: { icon: "mail" | "refund" | "lock" | "shieldCheck"; tone: BadgeTone; title: string; sub: string }[] = [
+  { icon: "refund", tone: "emerald", title: "30-day money-back", sub: "If a key won't activate" },
+  { icon: "shieldCheck", tone: "blue", title: "Lifetime license", sub: "Pay once, no subscription" },
+  { icon: "lock", tone: "indigo", title: "Secure checkout", sub: "Card or PayPal, or USDT" },
+  { icon: "mail", tone: "orange", title: "Emailed after payment", sub: "Usually within minutes" },
 ];
 
 export default function StorefrontHero() {
@@ -136,14 +138,15 @@ export default function StorefrontHero() {
             const picks = c.picks.map((n) => getProductByName(n)).filter(Boolean) as NonNullable<ReturnType<typeof getProductByName>>[];
             const count = catalog[c.cat].length;
             return (
-              <div key={c.cat} className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-                <div className="flex items-center gap-3">
-                  <span className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl ${c.tint} ${c.accent}`}>
-                    <CategoryGlyph cat={c.cat} className="h-5 w-5" />
-                  </span>
-                  <h3 className="font-extrabold text-[#0b1f3a] text-lg leading-tight">{c.title}</h3>
+              <div key={c.cat} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-4 pt-6 sm:p-5 sm:pt-7 shadow-[0_16px_36px_-28px_rgba(11,31,58,0.5)]">
+                <div className="flex flex-col items-center text-center">
+                  <Badge3D tone={c.tone} className="h-16 w-16 rounded-[20px]">
+                    <CategoryGlyph cat={c.cat} className="h-8 w-8" />
+                  </Badge3D>
+                  <h3 className="mt-4 font-extrabold text-[#0b1f3a] text-lg leading-tight">{c.title}</h3>
+                  <p className="mt-0.5 text-sm text-slate-500">{c.blurb}</p>
                 </div>
-                <ul className="mt-3 divide-y divide-slate-100">
+                <ul className="mt-4 mb-auto divide-y divide-slate-100 border-t border-slate-100">
                   {picks.map((p) => (
                     <li key={p.slug}>
                       <Link
@@ -163,7 +166,7 @@ export default function StorefrontHero() {
                 </ul>
                 <Link
                   href={`/products#${c.cat}`}
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-[#0067b8] hover:text-[#004e8c]"
+                  className="mt-3 flex items-center justify-center gap-1 rounded-xl bg-slate-50 py-2 text-sm font-bold text-[#0067b8] hover:bg-sky-50 hover:text-[#004e8c]"
                 >
                   See all {count} <LineIcon name="arrowRight" className="h-3.5 w-3.5" />
                 </Link>
@@ -205,16 +208,14 @@ export default function StorefrontHero() {
 
       {/* trust strip */}
       <div className="max-w-7xl mx-auto px-4 pt-8 pb-10 sm:pb-14">
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200">
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {TRUST.map((t) => (
-            <li key={t.title} className="flex items-center gap-3 bg-[#f8fafc] px-3 py-3.5 sm:px-5 sm:py-4">
-              <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white">
-                <LineIcon name={t.icon} className="h-[18px] w-[18px]" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[13px] sm:text-sm font-bold text-[#0b1f3a] leading-tight">{t.title}</span>
-                <span className="block text-[11px] sm:text-xs text-slate-500 leading-tight mt-0.5">{t.sub}</span>
-              </span>
+            <li key={t.title} className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white px-3 pb-4 pt-5 text-center sm:px-5 sm:pb-5 sm:pt-6">
+              <Badge3D tone={t.tone} className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl">
+                <LineIcon name={t.icon} className="h-6 w-6 sm:h-7 sm:w-7" />
+              </Badge3D>
+              <span className="mt-3.5 block text-[13.5px] sm:text-[15px] font-extrabold leading-tight text-[#0b1f3a]">{t.title}</span>
+              <span className="mt-1 block text-[11.5px] sm:text-[13px] leading-snug text-slate-500">{t.sub}</span>
             </li>
           ))}
         </ul>
