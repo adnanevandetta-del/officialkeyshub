@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
-import FeatureBar from "../../components/FeatureBar";
 import Footer from "../../components/Footer";
 import ProductBuySection from "../../components/ProductBuySection";
 import ProductImageZoom from "../../components/ProductImageZoom";
@@ -278,7 +277,6 @@ export default async function ProductPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Navbar />
-      <FeatureBar />
       <main className="min-h-screen pt-6 md:pt-10 pb-28 lg:pb-20 bg-slate-50">
         <div className="max-w-6xl mx-auto px-6">
           {/* Breadcrumb */}

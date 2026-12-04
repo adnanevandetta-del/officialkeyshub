@@ -10,7 +10,7 @@ import LaptopShowcase from "./LaptopShowcase";
 import Badge3D, { type BadgeTone } from "./Badge3D";
 
 // Homepage top: a clean, product-first storefront. Intro + quick category
-// links, "Shop by category", three featured products and a short trust strip.
+// links, "Shop by category", and two shelves of products.
 // Every price comes from the catalog (sale price while the sale runs), so it
 // always matches the product page, cart and checkout.
 // Colours: emerald = buy actions, Microsoft blue = links, Office orange = accent.
@@ -66,13 +66,51 @@ const FEATURED = [
   "Windows 11 Pro + Office 2024 Pro Plus Bundle",
 ];
 
-// Shop promises, in the order buyers ask about them.
-const TRUST: { icon: "mail" | "refund" | "lock" | "shieldCheck"; tone: BadgeTone; title: string; sub: string }[] = [
-  { icon: "refund", tone: "emerald", title: "30-day money-back", sub: "If a key won't activate" },
-  { icon: "shieldCheck", tone: "blue", title: "Lifetime license", sub: "Pay once, no subscription" },
-  { icon: "lock", tone: "indigo", title: "Secure checkout", sub: "Card or PayPal, or USDT" },
-  { icon: "mail", tone: "orange", title: "Emailed after payment", sub: "Usually within minutes" },
-];
+// Second shelf of products, shown under the featured ones.
+const MORE = ["Windows 11 Home", "Office Home 2024", "Windows Server 2025 Standard"];
+
+type Product = NonNullable<ReturnType<typeof getProductByName>>;
+const pick = (names: string[]) => names.map((n) => getProductByName(n)).filter((p): p is Product => !!p && !p.outOfStock);
+
+// One large product card: big box image, name, price, add to cart.
+function ProductCard({ p }: { p: Product }) {
+  return (
+    <div className="w-[84%] flex-shrink-0 snap-start sm:w-auto flex flex-col rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-[0_16px_36px_-26px_rgba(11,31,58,0.5)]">
+      <Link href={`/products/${p.slug}`} className="group relative flex h-64 sm:h-72 items-center justify-center rounded-xl bg-gradient-to-b from-[#f4f9ff] to-[#e1eefe]" aria-label={p.name}>
+        {p.category === "bundles" && (
+          <span className="absolute left-3 top-3 rounded-full bg-[#e3611f] px-2.5 py-0.5 text-[11px] font-bold text-white">Bundle</span>
+        )}
+        <Image src={getProductBoxImage(p.name)} alt={`${p.name} box`} width={564} height={780} unoptimized className="h-56 sm:h-64 w-auto drop-shadow-[0_18px_22px_rgba(2,40,80,0.28)] transition-transform duration-300 group-hover:-translate-y-1" />
+      </Link>
+      <h3 className="mt-4 text-lg font-bold leading-snug text-[#0b1f3a] min-h-[3.1rem]">
+        <Link href={`/products/${p.slug}`} className="hover:text-[#0067b8]">{p.name}</Link>
+      </h3>
+      <p className="mt-1 text-sm text-slate-500 line-clamp-1">{p.features.slice(0, 2).join(" · ")}</p>
+      <div className="mt-auto pt-3">
+        <PriceTag price={p.price} className="text-3xl font-extrabold tabular-nums text-[#0b1f3a]" />
+      </div>
+      <AddToCartButton name={p.name} price={p.price} originalPrice={p.originalPrice} className="mt-3 w-full py-3.5 text-base" />
+    </div>
+  );
+}
+
+function Shelf({ title, products }: { title: string; products: Product[] }) {
+  return (
+    <div className="max-w-7xl mx-auto px-4 pt-10 sm:pt-14">
+      <div className="flex items-end justify-between mb-5">
+        <h2 className="okh-wordmark text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#0b1f3a]">{title}</h2>
+        <Link href="/products" className="inline-flex items-center gap-1 text-sm font-bold text-[#e3611f] hover:text-[#c0330f]">
+          View all <LineIcon name="arrowRight" className="h-4 w-4" />
+        </Link>
+      </div>
+      <div className="-mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible">
+        {products.map((p) => (
+          <ProductCard key={p.slug} p={p} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export default function StorefrontHero() {
   const featured = FEATURED.map((n) => getProductByName(n)).filter(Boolean) as NonNullable<ReturnType<typeof getProductByName>>[];
@@ -176,50 +214,9 @@ export default function StorefrontHero() {
         </div>
       </div>
 
-      {/* featured products */}
-      <div className="max-w-7xl mx-auto px-4 pt-10 sm:pt-14">
-        <div className="flex items-end justify-between mb-5">
-          <h2 className="okh-wordmark text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#0b1f3a]">Featured products</h2>
-          <Link href="/products" className="inline-flex items-center gap-1 text-sm font-bold text-[#e3611f] hover:text-[#c0330f]">
-            View all <LineIcon name="arrowRight" className="h-4 w-4" />
-          </Link>
-        </div>
-        <div className="-mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible">
-          {featured.map((p) => (
-            <div key={p.slug} className="w-[78%] flex-shrink-0 snap-start sm:w-auto flex flex-col rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-[0_16px_36px_-26px_rgba(11,31,58,0.5)]">
-              <Link href={`/products/${p.slug}`} className="relative flex h-44 items-center justify-center rounded-xl bg-gradient-to-b from-[#f4f9ff] to-[#e6f1ff]" aria-label={p.name}>
-                {p.category === "bundles" && (
-                  <span className="absolute left-3 top-3 rounded-full bg-[#e3611f] px-2.5 py-0.5 text-[11px] font-bold text-white">Bundle</span>
-                )}
-                <Image src={getProductBoxImage(p.name)} alt={`${p.name} box`} width={564} height={780} unoptimized className="h-36 w-auto drop-shadow-[0_14px_18px_rgba(2,40,80,0.25)]" />
-              </Link>
-              <h3 className="mt-4 font-bold leading-snug text-[#0b1f3a] min-h-[2.75rem]">
-                <Link href={`/products/${p.slug}`} className="hover:text-[#0067b8]">{p.name}</Link>
-              </h3>
-              <p className="mt-1 text-xs text-slate-500 line-clamp-1">{p.features.slice(0, 2).join(" · ")}</p>
-              <div className="mt-auto pt-3">
-                <PriceTag price={p.price} className="text-2xl font-extrabold tabular-nums text-[#0b1f3a]" />
-              </div>
-              <AddToCartButton name={p.name} price={p.price} originalPrice={p.originalPrice} className="mt-3 w-full py-3" />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* trust strip */}
-      <div className="max-w-7xl mx-auto px-4 pt-8 pb-10 sm:pb-14">
-        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {TRUST.map((t) => (
-            <li key={t.title} className="flex flex-col items-center rounded-2xl border border-slate-200 bg-white px-3 pb-4 pt-5 text-center sm:px-5 sm:pb-5 sm:pt-6">
-              <Badge3D tone={t.tone} className="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl">
-                <LineIcon name={t.icon} className="h-6 w-6 sm:h-7 sm:w-7" />
-              </Badge3D>
-              <span className="mt-3.5 block text-[13.5px] sm:text-[15px] font-extrabold leading-tight text-[#0b1f3a]">{t.title}</span>
-              <span className="mt-1 block text-[11.5px] sm:text-[13px] leading-snug text-slate-500">{t.sub}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <Shelf title="Featured products" products={featured} />
+      <Shelf title="More top sellers" products={pick(MORE)} />
+      <div className="pb-10 sm:pb-14" />
     </section>
   );
 }

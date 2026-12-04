@@ -72,7 +72,7 @@ function BlackFridayStrip() {
   const loop = [...mixed, ...mixed];
 
   return (
-    <div className="group relative overflow-hidden border-b border-[#004e8c] bg-[linear-gradient(90deg,#0a4a9e_0%,#0067b8_50%,#0a4a9e_100%)]">
+    <div className="group relative overflow-hidden border-b border-[#f2c94c]/25 bg-[#0d1017]">
       <div className="py-1.5">
         <div className="flex w-max items-center gap-2 md:gap-2.5 okh-feat-marquee [animation-duration:70s]">
           {loop.map((c, i) => {
@@ -82,7 +82,7 @@ function BlackFridayStrip() {
                 <div
                   key={i}
                   aria-hidden={dup || undefined}
-                  className="flex flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[#0d1017] py-0.5 pl-2.5 pr-0.5 ring-1 ring-[#f2c94c]/40"
+                  className="flex flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[#f2c94c]/10 py-0.5 pl-2.5 pr-0.5 ring-1 ring-[#f2c94c]/50"
                 >
                   <span className="bf-gold text-[9.5px] md:text-[10.5px] font-extrabold uppercase tracking-[0.14em]">Black Friday</span>
                   <span className="text-[10px] md:text-[11px] font-semibold text-white">{BF_PERCENT}% off</span>
@@ -101,14 +101,14 @@ function BlackFridayStrip() {
                 href={`/products/${c.slug}`}
                 aria-hidden={dup || undefined}
                 tabIndex={dup ? -1 : undefined}
-                className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white py-[3px] pl-[3px] pr-3 shadow-[0_2px_6px_-2px_rgba(0,0,0,0.35)] hover:bg-sky-50 transition-colors"
+                className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-white/[0.08] py-[3px] pl-[3px] pr-3 hover:border-[#f2c94c]/60 hover:bg-white/[0.14] transition-colors"
               >
                 <span className={`flex h-5 w-5 md:h-[22px] md:w-[22px] items-center justify-center rounded-full ${c.color}`}>
                   <i className={`${c.icon} text-[8px] md:text-[9px] text-white`} aria-hidden="true"></i>
                 </span>
-                <span className="text-[10.5px] md:text-[12px] font-bold text-[#0b1f3a]">{c.short}</span>
-                <span className="text-[10.5px] md:text-[12px] font-extrabold tabular-nums text-[#0067b8]">{c.price}</span>
-                <span className="hidden sm:inline text-[10px] md:text-[11px] tabular-nums text-slate-400 line-through">
+                <span className="text-[10.5px] md:text-[12px] font-bold text-white">{c.short}</span>
+                <span className="text-[10.5px] md:text-[12px] font-extrabold tabular-nums text-[#f5c84c]">{c.price}</span>
+                <span className="hidden sm:inline text-[10px] md:text-[11px] tabular-nums text-white/45 line-through">
                   <span className="sr-only">Regular price </span>
                   {c.was}
                 </span>

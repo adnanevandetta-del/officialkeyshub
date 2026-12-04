@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import FeatureBar from "./FeatureBar";
 import { usePathname, useRouter } from "next/navigation";
 import Logo from "./Logo";
 import CartButton from "./CartButton";
@@ -38,6 +39,7 @@ export default function Navbar() {
   };
 
   return (
+    <>
     <nav
       className="font-math sticky top-0 left-0 right-0 z-[200] border-b border-slate-200 shadow-[0_1px_12px_rgba(15,23,42,0.06)]"
       style={{ backgroundColor: HEADER_THEME.nav }}
@@ -357,5 +359,7 @@ export default function Navbar() {
         )}
       </div>
     </nav>
+    {!pathname?.startsWith("/admin") && pathname !== "/hero-preview" && <FeatureBar />}
+    </>
   );
 }

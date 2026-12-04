@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "./components/Navbar";
 import PromoBanner from "./components/PromoBanner";
-import FeatureBar from "./components/FeatureBar";
 import Hero3D from "./components/Hero3D";
 import StorefrontHero from "./components/StorefrontHero";
 import ActivationGuideSection from "./components/ActivationGuideSection";
@@ -21,7 +20,6 @@ export default function Home() {
       <PromoBanner />
       <Navbar />
       <main>
-      <FeatureBar />
       {/* Product-first storefront: intro, categories, featured products, trust.
           The full catalog lives on /products ("Browse products" / "View all"). */}
       <StorefrontHero />
