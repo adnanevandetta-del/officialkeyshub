@@ -54,32 +54,54 @@ export default function LaptopShowcase({ items }: { items: LaptopItem[] }) {
                   <path d="m5 12.5 4.5 4.5L19 7.5" />
                 </svg>
               </span>
-              <span className="min-w-0 text-left">
-                <span className="block text-[9.5px] sm:text-[13px] font-extrabold leading-tight text-[#0b1f3a]">Windows is activated</span>
-                <span className="block truncate text-[7.5px] sm:text-[10.5px] leading-tight text-slate-500">Genuine license · activated online with Microsoft</span>
-              </span>
-            </div>
-            <div aria-hidden="true" className="mt-1.5 sm:mt-2 h-[3px] sm:h-1 w-full overflow-hidden rounded-full bg-emerald-100">
-              <div className="h-full w-full rounded-full bg-emerald-500" />
+              <span className="text-[10px] sm:text-[14px] font-extrabold leading-tight text-[#0b1f3a]">Windows is activated</span>
             </div>
           </div>
 
-          {/* taskbar (simple generic shapes) */}
+          {/* taskbar (plain generic shapes) */}
           <div aria-hidden="true" className="relative flex items-center justify-center gap-1.5 sm:gap-2 border-t border-white/10 bg-[#0b1630]/70 px-2 py-1 sm:py-1.5">
-            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-[3px] bg-sky-400" />
-            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-[3px] bg-white/35" />
-            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-[3px] bg-[#e3611f]/90" />
-            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-[3px] bg-emerald-400/90" />
-            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-[3px] bg-white/35" />
+            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-[3px] bg-white/40" />
+            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-[3px] bg-white/40" />
+            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-[3px] bg-white/40" />
+            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-[3px] bg-white/40" />
+            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-[3px] bg-white/40" />
             <span className="absolute right-2 text-[6.5px] sm:text-[9px] font-semibold text-white/70">9:41</span>
           </div>
         </div>
       </div>
 
-      {/* base */}
-      <div aria-hidden="true" className="relative">
-        <div className="mx-auto h-[9px] sm:h-[13px] w-full rounded-b-[10px] sm:rounded-b-[14px] bg-[linear-gradient(180deg,#e9edf3,#c3cbd7_60%,#9aa5b5)] shadow-[0_14px_24px_-12px_rgba(11,31,58,0.55)]" />
-        <div className="absolute left-1/2 top-0 h-[4px] sm:h-[6px] w-[18%] -translate-x-1/2 rounded-b-md bg-[#aeb7c4]" />
+      {/* keyboard deck, seen from slightly above */}
+      <div aria-hidden="true" className="relative -mt-px">
+        <div
+          className="relative w-full aspect-[100/24] bg-[linear-gradient(180deg,#d9dee6_0%,#eef1f5_18%,#e2e6ec_100%)]"
+          style={{ clipPath: "polygon(4.5% 0, 95.5% 0, 100% 100%, 0 100%)" }}
+        >
+          {/* hinge shadow */}
+          <div className="absolute inset-x-0 top-0 h-[7%] bg-gradient-to-b from-black/25 to-transparent" />
+          {/* keys */}
+          <div
+            className="absolute left-[11%] right-[11%] top-[11%] h-[50%] flex flex-col gap-[3.5%]"
+            style={{ clipPath: "polygon(1.5% 0, 98.5% 0, 100% 100%, 0 100%)" }}
+          >
+            {[14, 14, 13, 12].map((n, r) => (
+              <div key={r} className="flex flex-1 gap-[0.9%]">
+                {Array.from({ length: n }).map((_, k) => {
+                  const wide = (r === 2 && k === n - 1) || (r === 3 && (k === 0 || k === n - 1));
+                  return <span key={k} className="rounded-[2px] bg-[#2b3240]" style={{ flex: wide ? 1.7 : 1 }} />;
+                })}
+              </div>
+            ))}
+            <div className="flex flex-1 gap-[0.9%]">
+              {[1, 1, 1, 6, 1, 1, 1].map((w, k) => (
+                <span key={k} className="rounded-[2px] bg-[#2b3240]" style={{ flex: w }} />
+              ))}
+            </div>
+          </div>
+          {/* trackpad */}
+          <div className="absolute left-1/2 top-[68%] h-[24%] w-[30%] -translate-x-1/2 rounded-[4px] bg-[linear-gradient(180deg,#d0d5dd,#dde1e7)] ring-1 ring-black/10" />
+        </div>
+        {/* front edge */}
+        <div className="h-[5px] sm:h-[7px] w-full rounded-b-[10px] sm:rounded-b-[14px] bg-[linear-gradient(180deg,#c3cbd7,#9aa5b5)] shadow-[0_14px_24px_-12px_rgba(11,31,58,0.55)]" />
       </div>
     </div>
   );
