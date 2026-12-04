@@ -51,7 +51,7 @@ export default function ProductImageZoom({
         onMouseLeave={() => setHover(false)}
         onMouseMove={(e) => setOrigin(pct(e))}
         aria-label={`Zoom image: ${alt}`}
-        className="group relative block w-full h-64 md:h-80 rounded-2xl border border-gray-200 shadow-sm overflow-hidden cursor-zoom-in bg-gray-50"
+        className="group relative block w-full h-72 sm:h-96 lg:h-auto lg:min-h-[460px] rounded-2xl border border-gray-200 shadow-sm overflow-hidden cursor-zoom-in bg-[linear-gradient(160deg,#f7fbff_0%,#e8f1fc_100%)]"
       >
         <Image
           src={src}
@@ -59,7 +59,7 @@ export default function ProductImageZoom({
           fill
           unoptimized
           priority
-          className="object-contain p-6 transition-transform duration-200 ease-out"
+          className="object-contain p-6 lg:p-10 transition-transform duration-200 ease-out"
           style={{ transformOrigin: origin, transform: hover ? "scale(2)" : "scale(1)" }}
         />
         {badge && (

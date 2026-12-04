@@ -5,6 +5,7 @@
 // auto-scrolling marquee (pauses on hover / for reduced-motion users).
 
 import Link from "next/link";
+import BfCodeButton from "./BfCodeButton";
 import { HEADER_THEME } from "../lib/headerTheme";
 import { getProductByName } from "../lib/blogAds";
 import { BF_PERCENT, bfPrice, blackFridayActive } from "../lib/promo";
@@ -40,7 +41,7 @@ function Item({ icon, title }: Item) {
 const HOT: { name: string; short: string; icon: string; color: string }[] = [
   { name: "Windows 11 Pro", short: "Win 11 Pro", icon: "fab fa-windows", color: "bg-[#0067b8]" },
   { name: "Office 2024 Professional Plus", short: "Office 2024 Pro Plus", icon: "fas fa-file-word", color: "bg-[#e3611f]" },
-  { name: "Windows 11 Pro + Office 2024 Pro Plus Bundle", short: "Win 11 + Office 2024", icon: "fas fa-box-open", color: "bg-emerald-600" },
+  { name: "Windows 11 Pro + Office 2024 Pro Plus Bundle", short: "Win 11 + Office 2024", icon: "fas fa-box-open", color: "bg-[#7c3aed]" },
   { name: "Windows 11 Home", short: "Win 11 Home", icon: "fab fa-windows", color: "bg-[#0a78d6]" },
   { name: "Office Home 2024", short: "Office Home 2024", icon: "fas fa-file-word", color: "bg-[#cf4f14]" },
   { name: "Windows Server 2025 Standard", short: "Server 2025", icon: "fas fa-server", color: "bg-[#4f46e5]" },
@@ -51,7 +52,7 @@ const HOT: { name: string; short: string; icon: string; color: string }[] = [
 ];
 
 type Chip =
-  | { kind: "bf"; text: string; short: string }
+  | { kind: "bf" }
   | { kind: "product"; short: string; slug: string; icon: string; color: string; price: string; was: string };
 
 const money = (p: string) => "$" + (parseFloat(p.replace(/[^0-9.]/g, "")) || 0).toFixed(2);
@@ -62,22 +63,18 @@ function BlackFridayStrip() {
     if (!p || p.outOfStock) return [];
     return [{ kind: "product" as const, short: h.short, slug: p.slug, icon: h.icon, color: h.color, price: money(bfPrice(p.price)), was: money(p.price) }];
   });
-  const bfChips: Chip[] = [
-    { kind: "bf", text: `Black Friday: ${BF_PERCENT}% off everything`, short: `Black Friday -${BF_PERCENT}%` },
-    { kind: "bf", text: "Code applied at checkout", short: "Code auto-applied" },
-  ];
   // Black Friday chip, then a run of products, repeated.
   const mixed: Chip[] = [];
   products.forEach((c, i) => {
-    if (i % 4 === 0) mixed.push(bfChips[(i / 4) % bfChips.length]);
+    if (i % 4 === 0) mixed.push({ kind: "bf" });
     mixed.push(c);
   });
   const loop = [...mixed, ...mixed];
 
   return (
-    <div className="group relative overflow-hidden border-b border-[#f2c94c]/25 bg-[#0d1017]">
+    <div className="group relative overflow-hidden border-b border-[#004e8c] bg-[linear-gradient(90deg,#0a4a9e_0%,#0067b8_50%,#0a4a9e_100%)]">
       <div className="py-1.5">
-        <div className="flex w-max gap-2 md:gap-2.5 okh-feat-marquee [animation-duration:60s]">
+        <div className="flex w-max items-center gap-2 md:gap-2.5 okh-feat-marquee [animation-duration:70s]">
           {loop.map((c, i) => {
             const dup = i >= mixed.length;
             if (c.kind === "bf")
@@ -85,13 +82,17 @@ function BlackFridayStrip() {
                 <div
                   key={i}
                   aria-hidden={dup || undefined}
-                  className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#f2c94c]/70 bg-[#f2c94c]/15 px-2.5 py-0.5"
+                  className="flex flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-[#0d1017] py-0.5 pl-2.5 pr-0.5 ring-1 ring-[#f2c94c]/40"
                 >
-                  <i className="fas fa-tags text-[9px] md:text-[11px] text-[#f5d77a]" aria-hidden="true"></i>
-                  <span className="text-[10px] md:text-[11px] font-extrabold text-[#ffe9a8]">
-                    <span className="sm:hidden">{c.short}</span>
-                    <span className="hidden sm:inline">{c.text}</span>
-                  </span>
+                  <span className="bf-gold text-[9.5px] md:text-[10.5px] font-extrabold uppercase tracking-[0.14em]">Black Friday</span>
+                  <span className="text-[10px] md:text-[11px] font-semibold text-white">{BF_PERCENT}% off</span>
+                  {dup ? (
+                    <span className="inline-flex h-6 items-center rounded-md border border-emerald-400/60 bg-emerald-500/15 px-2 font-mono text-[11px] font-bold text-emerald-300">
+                      <span className="blur-[4px] select-none">XXXX</span>
+                    </span>
+                  ) : (
+                    <BfCodeButton className="h-6 px-2 text-[11px]" />
+                  )}
                 </div>
               );
             return (
@@ -100,14 +101,14 @@ function BlackFridayStrip() {
                 href={`/products/${c.slug}`}
                 aria-hidden={dup || undefined}
                 tabIndex={dup ? -1 : undefined}
-                className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.06] py-0.5 pl-0.5 pr-2.5 hover:border-[#f2c94c]/50 hover:bg-white/10 transition-colors"
+                className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white py-[3px] pl-[3px] pr-3 shadow-[0_2px_6px_-2px_rgba(0,0,0,0.35)] hover:bg-sky-50 transition-colors"
               >
-                <span className={`flex h-[18px] w-[18px] md:h-5 md:w-5 items-center justify-center rounded-full ${c.color}`}>
+                <span className={`flex h-5 w-5 md:h-[22px] md:w-[22px] items-center justify-center rounded-full ${c.color}`}>
                   <i className={`${c.icon} text-[8px] md:text-[9px] text-white`} aria-hidden="true"></i>
                 </span>
-                <span className="text-[10px] md:text-[11px] font-semibold text-white/90">{c.short}</span>
-                <span className="text-[10px] md:text-[11px] font-extrabold tabular-nums text-[#f5c84c]">{c.price}</span>
-                <span className="hidden sm:inline text-[10px] tabular-nums text-white/40 line-through">
+                <span className="text-[10.5px] md:text-[12px] font-bold text-[#0b1f3a]">{c.short}</span>
+                <span className="text-[10.5px] md:text-[12px] font-extrabold tabular-nums text-[#0067b8]">{c.price}</span>
+                <span className="hidden sm:inline text-[10px] md:text-[11px] tabular-nums text-slate-400 line-through">
                   <span className="sr-only">Regular price </span>
                   {c.was}
                 </span>

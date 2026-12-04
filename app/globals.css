@@ -414,7 +414,8 @@ h1, h2, h3, h4, .font-display {
   will-change: transform;
   padding-left: 2.5rem;
 }
-.group:hover .okh-feat-marquee {
+.group:hover .okh-feat-marquee,
+.group:focus-within .okh-feat-marquee {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
