@@ -5,7 +5,7 @@ import { getProductByName } from "../lib/blogAds";
 import { getProductBoxImage, getProductIcon } from "../lib/productImage";
 import LineIcon from "./LineIcon";
 import PriceTag, { currentPrice } from "./PriceTag";
-import AddToCartButton from "./AddToCartButton";
+import CardBuyButtons from "./CardBuyButtons";
 import LaptopShowcase from "./LaptopShowcase";
 
 // Homepage top: a clean, product-first storefront. Intro + quick category
@@ -63,7 +63,7 @@ function ProductCard({ p }: { p: Product }) {
       <div className="mt-auto pt-3">
         <PriceTag price={p.price} className="text-3xl font-extrabold tabular-nums text-[#0b1f3a]" />
       </div>
-      <AddToCartButton name={p.name} price={p.price} originalPrice={p.originalPrice} className="mt-3 w-full py-3.5 text-base" />
+      <CardBuyButtons name={p.name} price={p.price} originalPrice={p.originalPrice} />
     </div>
   );
 }

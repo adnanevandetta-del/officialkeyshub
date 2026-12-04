@@ -479,3 +479,8 @@ h1, h2, h3, h4, .font-display {
 }
 @keyframes okh-box-gloss { 0%,55% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
 @media (prefers-reduced-motion: reduce) { .okh-box-gloss { animation: none; } }
+
+/* "+1" bubble on the small cart button */
+@keyframes okh-pop { 0% { transform: translateY(4px) scale(0.4); opacity: 0; } 35% { transform: translateY(-3px) scale(1.15); opacity: 1; } 100% { transform: translateY(-10px) scale(1); opacity: 0; } }
+.okh-pop { animation: okh-pop 1.1s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .okh-pop { animation-duration: 0.01s; } }
