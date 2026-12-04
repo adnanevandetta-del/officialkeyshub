@@ -4,6 +4,7 @@
 // help conversion and SEO. Compact single-line items on a continuous,
 // auto-scrolling marquee (pauses on hover / for reduced-motion users).
 
+import Link from "next/link";
 import { HEADER_THEME } from "../lib/headerTheme";
 import { getProductByName } from "../lib/blogAds";
 import { BF_PERCENT, bfPrice, blackFridayActive } from "../lib/promo";
@@ -32,56 +33,87 @@ function Item({ icon, title }: Item) {
   );
 }
 
-// While the Black Friday sale is on, the strip alternates one gold Black
-// Friday item with one of the usual emerald trust items, scrolling across the
-// full width. Twelve different items fill even very wide screens, so the
-// seamless loop never shows the same item twice at once.
+// While the Black Friday sale is on, the strip is a compact scrolling shelf of
+// hot products (icon, short name, sale price, regular price struck through),
+// with the Black Friday offer repeated between them. Every price comes from
+// the catalog, so it matches the product page and checkout. Pauses on hover.
+const HOT: { name: string; short: string; icon: string; color: string }[] = [
+  { name: "Windows 11 Pro", short: "Win 11 Pro", icon: "fab fa-windows", color: "bg-[#0067b8]" },
+  { name: "Office 2024 Professional Plus", short: "Office 2024 Pro Plus", icon: "fas fa-file-word", color: "bg-[#e3611f]" },
+  { name: "Windows 11 Pro + Office 2024 Pro Plus Bundle", short: "Win 11 + Office 2024", icon: "fas fa-box-open", color: "bg-emerald-600" },
+  { name: "Windows 11 Home", short: "Win 11 Home", icon: "fab fa-windows", color: "bg-[#0a78d6]" },
+  { name: "Office Home 2024", short: "Office Home 2024", icon: "fas fa-file-word", color: "bg-[#cf4f14]" },
+  { name: "Windows Server 2025 Standard", short: "Server 2025", icon: "fas fa-server", color: "bg-[#4f46e5]" },
+  { name: "Visio Professional 2024", short: "Visio 2024", icon: "fas fa-diagram-project", color: "bg-[#2563eb]" },
+  { name: "Project Professional 2024", short: "Project 2024", icon: "fas fa-list-check", color: "bg-[#15803d]" },
+  { name: "SQL Server 2022 Standard", short: "SQL Server 2022", icon: "fas fa-database", color: "bg-[#b91c1c]" },
+  { name: "Windows 10 Pro", short: "Win 10 Pro", icon: "fab fa-windows", color: "bg-[#0058a3]" },
+];
+
+type Chip =
+  | { kind: "bf"; text: string; short: string }
+  | { kind: "product"; short: string; slug: string; icon: string; color: string; price: string; was: string };
+
+const money = (p: string) => "$" + (parseFloat(p.replace(/[^0-9.]/g, "")) || 0).toFixed(2);
+
 function BlackFridayStrip() {
-  const price = (name: string) => {
-    const p = getProductByName(name);
-    return p ? bfPrice(p.price) : null;
-  };
-  const bundle = price("Windows 11 Pro + Office 2024 Pro Plus Bundle");
-  const win = price("Windows 11 Pro");
-  const office = price("Office 2024 Professional Plus");
-  const visio = price("Visio Professional 2024");
-
-  const bf: Item[] = [
-    { icon: "fas fa-tags", title: `Black Friday: ${BF_PERCENT}% off everything`, short: `Black Friday -${BF_PERCENT}%` },
-    { icon: "fas fa-ticket", title: "Code applied at checkout", short: "Code auto-applied" },
-    ...(bundle ? [{ icon: "fas fa-box-open", title: `Windows 11 Pro + Office 2024 bundle ${bundle}`, short: `Win 11 + Office ${bundle}` }] : []),
-    ...(win ? [{ icon: "fab fa-windows", title: `Windows 11 Pro ${win}`, short: `Win 11 Pro ${win}` }] : []),
-    ...(office ? [{ icon: "fas fa-file-word", title: `Office 2024 Pro Plus ${office}`, short: `Office 2024 ${office}` }] : []),
-    ...(visio ? [{ icon: "fas fa-diagram-project", title: `Visio & Project 2024 ${visio}`, short: `Visio/Project ${visio}` }] : []),
+  const products: Chip[] = HOT.flatMap((h) => {
+    const p = getProductByName(h.name);
+    if (!p || p.outOfStock) return [];
+    return [{ kind: "product" as const, short: h.short, slug: p.slug, icon: h.icon, color: h.color, price: money(bfPrice(p.price)), was: money(p.price) }];
+  });
+  const bfChips: Chip[] = [
+    { kind: "bf", text: `Black Friday: ${BF_PERCENT}% off everything`, short: `Black Friday -${BF_PERCENT}%` },
+    { kind: "bf", text: "Code applied at checkout", short: "Code auto-applied" },
   ];
-  const green: Item[] = items.filter((it) => !/Save up to/.test(it.title));
-
-  const mixed: (Item & { gold: boolean })[] = [];
-  for (let i = 0; i < Math.max(bf.length, green.length); i++) {
-    if (bf[i]) mixed.push({ ...bf[i], gold: true });
-    if (green[i]) mixed.push({ ...green[i], gold: false });
-  }
+  // Black Friday chip, then a run of products, repeated.
+  const mixed: Chip[] = [];
+  products.forEach((c, i) => {
+    if (i % 4 === 0) mixed.push(bfChips[(i / 4) % bfChips.length]);
+    mixed.push(c);
+  });
   const loop = [...mixed, ...mixed];
 
   return (
     <div className="group relative overflow-hidden border-b border-[#f2c94c]/25 bg-[#0d1017]">
       <div className="py-1.5">
-        <div className="flex w-max gap-3 md:gap-4 okh-feat-marquee [animation-duration:45s]">
-          {loop.map((it, i) => (
-            <div
-              key={`${it.title}-${i}`}
-              aria-hidden={i >= mixed.length ? true : undefined}
-              className={`flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 border ${
-                it.gold ? "border-[#f2c94c]/60 bg-[#f2c94c]/10" : "border-emerald-400/40 bg-emerald-600"
-              }`}
-            >
-              <i className={`${it.icon} text-[9px] md:text-[11px] ${it.gold ? "text-[#f5d77a]" : "text-white"}`}></i>
-              <span className={`text-[10px] md:text-[11px] font-bold ${it.gold ? "text-[#ffe9a8]" : "text-white"}`}>
-                <span className="sm:hidden">{it.short ?? it.title}</span>
-                <span className="hidden sm:inline">{it.title}</span>
-              </span>
-            </div>
-          ))}
+        <div className="flex w-max gap-2 md:gap-2.5 okh-feat-marquee [animation-duration:60s]">
+          {loop.map((c, i) => {
+            const dup = i >= mixed.length;
+            if (c.kind === "bf")
+              return (
+                <div
+                  key={i}
+                  aria-hidden={dup || undefined}
+                  className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#f2c94c]/70 bg-[#f2c94c]/15 px-2.5 py-0.5"
+                >
+                  <i className="fas fa-tags text-[9px] md:text-[11px] text-[#f5d77a]" aria-hidden="true"></i>
+                  <span className="text-[10px] md:text-[11px] font-extrabold text-[#ffe9a8]">
+                    <span className="sm:hidden">{c.short}</span>
+                    <span className="hidden sm:inline">{c.text}</span>
+                  </span>
+                </div>
+              );
+            return (
+              <Link
+                key={i}
+                href={`/products/${c.slug}`}
+                aria-hidden={dup || undefined}
+                tabIndex={dup ? -1 : undefined}
+                className="flex flex-shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.06] py-0.5 pl-0.5 pr-2.5 hover:border-[#f2c94c]/50 hover:bg-white/10 transition-colors"
+              >
+                <span className={`flex h-[18px] w-[18px] md:h-5 md:w-5 items-center justify-center rounded-full ${c.color}`}>
+                  <i className={`${c.icon} text-[8px] md:text-[9px] text-white`} aria-hidden="true"></i>
+                </span>
+                <span className="text-[10px] md:text-[11px] font-semibold text-white/90">{c.short}</span>
+                <span className="text-[10px] md:text-[11px] font-extrabold tabular-nums text-[#f5c84c]">{c.price}</span>
+                <span className="hidden sm:inline text-[10px] tabular-nums text-white/40 line-through">
+                  <span className="sr-only">Regular price </span>
+                  {c.was}
+                </span>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </div>
