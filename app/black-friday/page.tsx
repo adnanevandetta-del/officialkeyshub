@@ -13,8 +13,8 @@ import { BF_CODE, BF_PERCENT, bfPrice, blackFridayActive } from "../lib/promo";
 // Shows the deals while BF_ON is true (no end date), and a "sale ended" note after.
 
 export const metadata: Metadata = {
-  title: `Black Friday & Cyber Monday Windows & Office Key Deals: ${BF_PERCENT}% Off | Official Keys Hub`,
-  description: `Black Friday and Cyber Monday sale: ${BF_PERCENT}% off every genuine Windows and Office key with code ${BF_CODE}. Windows 11 Pro, Office 2024 and bundles, emailed after payment, 30-day money-back guarantee.`,
+  title: `Black Friday: ${BF_PERCENT}% Off Windows & Office Keys | Official Keys Hub`,
+  description: `${BF_PERCENT}% off every genuine Windows and Office key with code ${BF_CODE}. Windows 11 Pro, Office 2024 and bundles, emailed after payment, 30-day money-back guarantee.`,
   keywords: [
     "black friday windows 11 key",
     "black friday windows key deal",

@@ -46,7 +46,7 @@ export async function generateMetadata({
   const url = `${SITE}/blog/${slug}`;
   return {
     // Brand suffix only when the full title still fits in ~60 characters.
-    title: data.title.length <= 40 ? `${data.title} | Official Keys Hub` : data.title,
+    title: data.seoTitle ?? (data.title.length <= 40 ? `${data.title} | Official Keys Hub` : data.title),
     description: data.description ?? data.excerpt,
     keywords: data.keywords,
     alternates: { canonical: url },

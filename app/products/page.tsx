@@ -11,7 +11,7 @@ const SITE = "https://www.officialkeyshub.com";
 export const metadata: Metadata = {
   title: "All Products — Genuine Microsoft Keys",
   description:
-    "Browse keys for Windows 11 & 10, Office 2024 & 2021, Windows Server, Visio, Project, SQL Server and Visual Studio. Emailed after payment, 30-day money-back guarantee.",
+    "Keys for Windows 11 & 10, Office 2024 & 2021, Server, Visio, Project, SQL Server and Visual Studio. Emailed after payment, 30-day money-back guarantee.",
   keywords:
     "buy windows key, buy office key, cheap microsoft keys, software licenses, windows 11 pro key, office 2021 key, windows server key, all products",
   alternates: { canonical: `${SITE}/products` },

@@ -96,7 +96,7 @@ export default function EndOfSupportPage() {
         name: "Microsoft End of Support Dates",
         url: URL,
         description:
-          "End of support dates for Windows, Office, Windows Server, SQL Server, Visio, Project and Visual Studio, based on Microsoft's lifecycle pages.",
+          "End of support dates for Windows, Office, Windows Server, SQL Server, SharePoint Server, Visio, Project and Visual Studio, based on Microsoft's lifecycle pages.",
         dateModified: LIFECYCLE_CHECKED,
         publisher: { "@type": "Organization", name: "Official Keys Hub", url: "https://www.officialkeyshub.com" },
       },
@@ -132,7 +132,7 @@ export default function EndOfSupportPage() {
               Microsoft End of Support &amp; End of Life Dates
             </h1>
             <p className="text-lg text-gray-600 max-w-3xl">
-              Windows, Office, Windows Server, SQL Server, Visio, Project and Visual Studio end of support (end of life) dates in
+              Windows, Office, Windows Server, SQL Server, SharePoint Server, Visio, Project and Visual Studio end of support (end of life) dates in
               one place, with days left and what to move to. Dates come from Microsoft&apos;s official lifecycle pages.
             </p>
 

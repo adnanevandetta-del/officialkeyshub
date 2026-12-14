@@ -23,6 +23,8 @@ const includeDrafts = process.env.VERCEL_ENV !== "production";
 
 export interface MdxFrontmatter {
   title: string;
+  /** Shorter title for search results (max ~60 chars). The page H1 keeps `title`. */
+  seoTitle?: string;
   description?: string;
   excerpt?: string;
   category?: string;

@@ -119,6 +119,19 @@ export const lifecycleGroups: LifecycleGroup[] = [
     ],
   },
   {
+    // Checked 14 Dec 2026 on learn.microsoft.com/lifecycle/products/{sharepoint,project}-server-{2016,2019}.
+    id: "sharepoint-project-server",
+    title: "SharePoint Server & Project Server",
+    intro:
+      "Dates are the end of extended support. Microsoft's upgrade path for both is SharePoint Server Subscription Edition (Project Server runs inside SharePoint).",
+    rows: [
+      { product: "SharePoint Server 2016", end: "2026-07-14" },
+      { product: "SharePoint Server 2019", end: "2026-07-14" },
+      { product: "Project Server 2016", end: "2026-07-14" },
+      { product: "Project Server 2019", end: "2026-07-14" },
+    ],
+  },
+  {
     id: "visual-studio",
     title: "Visual Studio",
     intro: "Dates are the end of extended support for the final release of each version.",
